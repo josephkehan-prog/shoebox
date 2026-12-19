@@ -6,7 +6,7 @@ A static web app that teaches K-5 English learners concrete vocabulary and its p
 
 - `just serve`: <http://localhost:8137> (the app needs HTTP; `file://` blocks modules and fetch).
 - `just test`: checks every scene against its word list, clips, sounds and sentences, and the scheduler.
-- `just audio`: builds the missing clips in `audio/` and lists the recorded sounds (macOS only).
+- `just audio`: builds the missing clips in `audio/` with Kokoro through the local VoiceStudio app (it must be running), and lists the recorded sounds. Delete a clip to rebuild it.
 - `.claude/skills/verify-shoebox/verify.sh`: drives the app in a browser and prints `PASS`. Run it before a commit.
 
 ## Layout

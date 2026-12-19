@@ -5,6 +5,6 @@ serve:
 test:
     node --test
 
-# Build the missing clips in audio/ from scenes/*/words.js and list the recorded sounds (macOS only)
+# Build the missing clips in audio/ with the local VoiceStudio app and list the recorded sounds
 audio:
     scripts/make-audio.sh

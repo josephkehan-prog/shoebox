@@ -40,7 +40,7 @@ The scene gives the meaning; the strip gives the print. Shoebox is a supplement 
 - Home language: off by default. A grown-up opens the page once with `?home=fr` or `?home=es` (`?home=off` to stop); the home word then follows the English.
 - Calm motion: one small move replaces each animation.
 - No accounts, no analytics, no network calls after load. Only `localStorage` on the device.
-- Open decision: who records the voice. See `docs/decisions.md`.
+- The voice is synthetic (Kokoro, made locally). Open decision: who records a human voice, and the single sounds. See `docs/decisions.md`.
 - Open decision: hosting.
 
 ## Evidence on Hand
