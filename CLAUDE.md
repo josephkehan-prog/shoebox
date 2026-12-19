@@ -7,6 +7,7 @@ A static web app that teaches K-5 English learners (French or Spanish at home) c
 - `just serve`: <http://localhost:8137> (the app needs HTTP; `file://` blocks modules and fetch).
 - `just test`: checks that scene, word list and audio match.
 - `just audio`: rebuilds `audio/` from `js/words.js` (macOS only).
+- `.claude/skills/verify-shoebox/verify.sh`: drives the app in a browser and prints `PASS`. Run it before a commit.
 
 ## Layout
 

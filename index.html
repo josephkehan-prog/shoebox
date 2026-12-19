@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoebox: the park</title>
+<link rel="preload" href="assets/fonts/andika-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main id="stage">
+  <h1 class="sr">The park in a shoebox</h1>
+  <div id="scene"></div>
+  <output id="strip" hidden><b></b><i></i></output>
+
+  <button id="lang" class="tag" type="button">
+    <svg viewBox="0 0 120 84" aria-hidden="true"><polygon points="4,6 116,3 118,60 62,63 40,82 42,62 3,60" fill="#2e6fbd"/></svg>
+    <span></span>
+  </button>
+  <button id="find" class="tag" type="button" aria-pressed="false" aria-label="Find it game">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="60,58 70,50 97,80 86,92" fill="#ef8a2b"/><circle cx="42" cy="40" r="31" fill="#2b2622"/><circle cx="42" cy="40" r="21" fill="#bfe1f6"/><polygon points="30,30 40,24 43,29 33,35" fill="#fbf8f0"/></svg>
+  </button>
+  <button id="calm" class="tag" type="button" aria-pressed="false" aria-label="Calm motion">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="6,78 88,78 96,60 92,34 82,34 80,58 70,64 14,64" fill="#3f9447"/><path d="M84 36 78 16M92 36 96 17" stroke="#3f9447" stroke-width="5" stroke-linecap="round"/><circle cx="42" cy="48" r="27" fill="#ef8a2b"/><path d="M42 48c0-7 10-7 10 1 0 10-17 11-18-1-1-15 25-17 27 0" fill="none" stroke="#2b2622" stroke-width="5" stroke-linecap="round"/></svg>
+  </button>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
