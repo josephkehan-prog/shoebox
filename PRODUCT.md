@@ -8,50 +8,54 @@ web
 
 ## Stack
 
-Static HTML, inline SVG, CSS and the Web Animations API. No framework, no bundler, no npm dependencies. The owner chose this over native iOS and over a Capacitor wrapper on 2026-12-19.
+Static HTML, inline SVG, CSS and the Web Animations API. No framework, no bundler, no npm dependencies.
 
 ## Users
 
-Children in kindergarten to grade 5 who learn English at school and speak French or Spanish at home. Many cannot read yet. They use a school Chromebook, an iPad or a classroom smartboard, alone or with a teacher. Any young learner of English can use it too.
+Children in kindergarten to grade 5 who learn English at school. Many cannot read yet. They use a school Chromebook, an iPad or a classroom smartboard, alone or with a teacher. French and Spanish are the first home languages served.
 
 ## Product Purpose
 
-Teach the concrete words of a kindergarten vocabulary list (about 110 words in 9 lists: park, farm, actions, toys, school, food, family, household, social). Each list is one diorama scene. A child touches a thing and it moves, its English word is spoken and shown, and the home-language word can follow.
+Teach the concrete words of a kindergarten vocabulary list (about 110 words in 9 lists), and show how each word is written. Each list is one diorama scene. A child touches a thing: it moves, its English word is spoken, and the sentence strip shows the word cut into its sounds, then in a short sentence built from sight words.
 
 ## Positioning
 
-The scene is the lesson: every moving thing in it is a target word, and nothing else moves.
+The scene gives the meaning; the strip gives the print. Shoebox is a supplement for a teacher's reading lessons. It is not a phonics program: the words come from the scenes, not from a letter-sound sequence.
 
 ## Operating Context
 
-- Version 1 holds one scene, the park (14 words). Six more scenes follow the same pattern.
+- One scene exists: the park (14 words). Each new scene is a folder in `scenes/`.
 - Source list: the owner's "K Vocabulary Lists" document.
 - Classroom use: short sessions, shared devices, weak wifi.
 
 ## Capabilities and Constraints
 
-- Explore: touch a cutout, see its motion, hear and see the word. Verbs show the base form, then the -ing form.
-- Home language: off, French or Spanish, spoken after the English word.
-- Find it: a voice asks for a word; the child touches it. No score, no fail sound.
+- Explore: touch a cutout, see its motion, hear the word, see it in sound tiles, then hear and see its sentence. Verbs show the base form, then the -ing form.
+- Sound tiles: each sound of the word is one paper scrap, yellow for a vowel sound, blue for a consonant, grey for a silent letter. A tile speaks its sound when a recording exists in `audio/sounds/`. No recording exists yet.
+- Sight words: the sentence uses eight high-frequency words. A touch speaks one. A red heart marks only the part that breaks the letter-sound rules.
+- Find it: a voice asks for a word; the child touches it. Read it: the strip shows a word with no voice; the child reads it and touches it. No score, no fail sound.
+- Words come back after 1, 2, 4 and 7 days, counted from first-try answers, for hearing and for reading apart.
+- Home language: off by default. A grown-up opens the page once with `?home=fr` or `?home=es` (`?home=off` to stop); the home word then follows the English.
 - Calm motion: one small move replaces each animation.
 - No accounts, no analytics, no network calls after load. Only `localStorage` on the device.
-- Audio is made with macOS system voices. Open decision: a teacher records the clips before any public release.
+- Open decision: who records the voice. See `docs/decisions.md`.
 - Open decision: hosting.
 
 ## Evidence on Hand
 
-- `docs/research.md`: sources for the stack, audio and teaching choices.
-- No user testing yet. Do not claim learning results.
+- `docs/research.md`: sources for the stack, audio, teaching, literacy and competitor choices.
+- No user testing. Do not claim learning results. The two competitors with an ESSA "Moderate" rating report average effects of +0.15 and +0.16.
 
 ## Product Principles
 
 1. Audio first: a child who cannot read can use every part.
-2. Only target words move or make sound.
+2. Only target words move. Only target words and the print on the strip make sound.
 3. No penalty and no reward loop.
 4. One uniform touch for every word.
+5. Print is never a guess: every word on the strip is cut into sounds, and no game shows a picture cue before the print.
 
 ## Accessibility & Inclusion
 
 - WCAG 2.2: motion from interaction can be turned off (2.3.3); no motion starts by itself.
-- Every cutout is a keyboard-reachable button with its word as the name.
-- Touch targets are at least 44 px on a 1024 px wide screen.
+- Every cutout, sight word and sound tile is a keyboard-reachable button with its word or spelling as the name.
+- Cutout touch targets are at least 44 px on a 1024 px wide screen. A one-letter sound tile is about 36 px wide there (above the 24 px minimum of SC 2.5.8).

@@ -3,21 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shoebox: the park</title>
+<title>Shoebox</title>
 <link rel="preload" href="assets/fonts/andika-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
 <main id="stage">
-  <h1 class="sr">The park in a shoebox</h1>
+  <h1 class="sr">Words in a shoebox</h1>
   <div id="scene"></div>
-  <output id="strip" hidden><b></b><i></i></output>
+  <output id="strip" hidden><p></p><i></i></output>
 
-  <button id="lang" class="tag" type="button">
-    <svg viewBox="0 0 120 84" aria-hidden="true"><polygon points="4,6 116,3 118,60 62,63 40,82 42,62 3,60" fill="#2e6fbd"/></svg>
-    <span></span>
+  <button id="read" class="tag" type="button" data-mode="read" aria-pressed="false" aria-label="Read it game">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="3,16 98,10 97,84 4,90" fill="#fbf8f0" stroke="#8d8376" stroke-width="2.5"/><path d="M5 28 97 23M5 78 97 73" stroke="#3d7bc4" stroke-width="2.5"/><polygon points="11,34 36,31 37,68 12,71" fill="#bfe1f6"/><polygon points="39,32 62,34 61,70 38,68" fill="#f6c531"/><polygon points="65,31 89,30 90,66 66,69" fill="#bfe1f6"/></svg>
   </button>
-  <button id="find" class="tag" type="button" aria-pressed="false" aria-label="Find it game">
+  <button id="find" class="tag" type="button" data-mode="find" aria-pressed="false" aria-label="Find it game">
     <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="60,58 70,50 97,80 86,92" fill="#ef8a2b"/><circle cx="42" cy="40" r="31" fill="#2b2622"/><circle cx="42" cy="40" r="21" fill="#bfe1f6"/><polygon points="30,30 40,24 43,29 33,35" fill="#fbf8f0"/></svg>
   </button>
   <button id="calm" class="tag" type="button" aria-pressed="false" aria-label="Calm motion">

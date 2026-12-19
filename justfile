@@ -5,6 +5,6 @@ serve:
 test:
     node --test
 
-# Rebuild audio/ from js/words.js (macOS only)
+# Build the missing clips in audio/ from scenes/*/words.js and list the recorded sounds (macOS only)
 audio:
     scripts/make-audio.sh

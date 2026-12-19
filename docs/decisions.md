@@ -25,6 +25,36 @@ French is France French ("toboggan"), Spanish is Mexican ("resbaladilla", "pasto
 
 No service worker and no hosting in version 1. Add both together when the owner picks a host.
 
-## 2026-12-19: repo retired
+## 2026-12-19: version 1 code retired, remake in this repo
 
-The owner retired this repo. A remake in a new repo replaces it: the same diorama form, new code, with phonics and sight words on the sentence strip and French and Spanish moved out of the main screen. The park scene, the audio clips and `DESIGN.md` stay here as the source for the remake's assets. The GitHub repo is archived (read-only).
+The owner retired the version 1 code (tag `v1-park`) and asked for a remake inside this repo that keeps the form: one diorama, touch a cutout, hear the word. The art, the motions and the clips stay as assets. The JavaScript and the file layout are new. Two entries above no longer hold: the language tag is gone from the stage, and the park is no longer wired into the code.
+
+## 2026-12-19: a supplement, not a phonics program
+
+The evidence for phonics is for systematic teaching in a fixed letter-sound order (WWC guide 21, Rec. 2 and 3; EEF). A scene picks its words by meaning, so the app cannot be systematic. It does what Ehri (2014) describes: it shows the spelling with the sound and the meaning, which helps a child keep a new word. No text may call it a phonics program or claim results.
+
+## 2026-12-19: print on the strip, cut into sounds
+
+Each word is cut into its spellings in `words.js` (`s w i ng`). The strip shows one paper tile per sound and lifts them left to right while the word is spoken. Read it shows the print with no voice and no picture cue, so the child decodes; the voice comes only after a miss. Three-cueing (guessing from the picture) was rejected: Castles, Rastle and Nation (2018).
+
+## 2026-12-19: sight words by their sounds
+
+Sentences use eight high-frequency words. Each is cut into sounds like any other word, and a heart marks only the irregular part (`the`, `a`, `to`). This follows Miles, Rubin and Gonzalez-Frey (2018), not the whole-word advice in WWC guide 21. A test rejects a sentence that holds a word the strip cannot explain (idea from the MIT-licensed `finereli/yarareads`; no code copied).
+
+## 2026-12-19: home language behind an address
+
+The owner asked to de-emphasise French and Spanish. The tag left the stage. A grown-up opens `?home=fr` or `?home=es` once; the choice stays on the device.
+`shortcut:` no on-screen control, so a teacher must know the address; add a grown-up panel when a teacher asks for one.
+
+## 2026-12-19: words come back after 1, 2, 4, 7 days
+
+Only a Find it or Read it answer moves a word; a touch in Explore does not. A first-try answer moves it one box up; a miss sends it back to today. Hearing and reading keep separate boxes. The games ask only words the child has touched, so the child sets the size of the set. The day gaps are the builder's choice: Vlach and Sandhofer (2012) support spacing, not these numbers.
+
+## 2026-12-19: single sounds need a person's voice
+
+macOS `say` reads phoneme markup aloud (2.5 s for `[[inpt PHON]]s` against 0.5 s for "s", three voices tested), so it cannot make a clean /s/. A tile stays silent until `audio/sounds/<id>.m4a` exists.
+Open: the owner pointed to VoiceStudio (local, 0.6.1). Its default model `k2-fsa/OmniVoice` is 2.4 GB with CC-BY-NC weights and is not installed; it needs the owner's consent, and a non-commercial licence limits where the clips may ship. It is a text-to-speech model, so it may fail on single sounds as `say` does.
+
+## 2026-12-19: no scene shelf yet
+
+One scene exists, so there is no picker. `?scene=<name>` selects a scene. Build the shelf of box lids with the second scene.
