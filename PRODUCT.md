@@ -41,7 +41,7 @@ The scene gives the meaning; the strip gives the print. Shoebox is a supplement 
 - Calm motion: one small move replaces each animation.
 - No accounts, no analytics, no network calls after load. Only `localStorage` on the device.
 - The voice is synthetic: Kokoro (`af_heart`; French `ff_siwis`, Spanish `ef_dora`), made locally, every clip at the same loudness. Open decision: who records a human voice, and the single sounds. See `docs/decisions.md`.
-- Hosting: static for now, on GitHub Pages at https://josephkehan-prog.github.io/shoebox/ (public repo, `main`, root). Any static file host works; a server may come later.
+- Hosting: static for now, on GitHub Pages at <https://josephkehan-prog.github.io/shoebox/> (public repo, `main`, root). Any static file host works; a server may come later.
 
 ## Evidence on Hand
 

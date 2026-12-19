@@ -93,4 +93,4 @@ GitHub refused Pages for this repo (HTTP 422: the plan does not support Pages fo
 
 ## 2026-12-19: public repo, GitHub Pages for now
 
-The owner made the repo public and chose GitHub Pages "for now". Pages serves `main` from the root at https://josephkehan-prog.github.io/shoebox/. Every path in the app is relative, so the `/shoebox/` sub-path works. The site stays static; a server may come later.
+The owner made the repo public and chose GitHub Pages "for now". Pages serves `main` from the root at <https://josephkehan-prog.github.io/shoebox/>. Every path in the app is relative, so the `/shoebox/` sub-path works. The site stays static; a server may come later.
