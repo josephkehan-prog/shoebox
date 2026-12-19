@@ -25,6 +25,7 @@ test('the list of recorded sounds matches the files', () => {
   for (const id of listed) assert.ok(id in sounds, id);
 });
 
+const owner = new Map();
 for (const dir of readdirSync(new URL('scenes/', root))) {
   const { default: scene } = await import(new URL(`scenes/${dir}/words.js`, root));
   const svg = readFileSync(new URL(`scenes/${dir}/scene.svg`, root), 'utf8');
@@ -36,12 +37,25 @@ for (const dir of readdirSync(new URL('scenes/', root))) {
     assert.deepEqual(drawn.toSorted(), scene.words.map(w => w.id).toSorted());
   });
 
-  test(`${dir}: every word has a motion, three languages and its clips`, () => {
+  test(`${dir}: every word has a motion and three languages`, () => {
     for (const w of scene.words) {
       assert.ok(css.includes(`[data-word=${w.id}].go`), `${w.id} has no motion`);
       for (const l of ['en', 'fr', 'es']) assert.ok(w[l]?.trim(), `${w.id} has no ${l}`);
+    }
+  });
+
+  test(`clips for ${dir}: every clip the app can play exists and holds sound`, () => {
+    for (const w of scene.words) {
       for (const c of [`en/${w.id}`, `en/q-${w.id}`, `en/s-${w.id}`, `fr/${w.id}`, `es/${w.id}`]) clip(c);
       if (w.ing) clip(`en/${w.id}-ing`);
+    }
+  });
+
+  // Clips are filed by word id alone, so two scenes cannot share one.
+  test(`${dir}: no word id is used by another scene`, () => {
+    for (const w of scene.words) {
+      assert.ok(!owner.has(w.id) || owner.get(w.id) === dir, `${w.id} is in ${owner.get(w.id)} too`);
+      owner.set(w.id, dir);
     }
   });
 
