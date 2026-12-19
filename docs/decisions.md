@@ -90,3 +90,7 @@ The owner chose GitHub Pages: the app is static files, so the repo is the site. 
 ## 2026-12-19: hosting is open again
 
 GitHub refused Pages for this repo (HTTP 422: the plan does not support Pages for a private repo). The owner withdrew the GitHub Pages choice in the entry above; hosting is an open decision.
+
+## 2026-12-19: public repo, GitHub Pages for now
+
+The owner made the repo public and chose GitHub Pages "for now". Pages serves `main` from the root at https://josephkehan-prog.github.io/shoebox/. Every path in the app is relative, so the `/shoebox/` sub-path works. The site stays static; a server may come later.
