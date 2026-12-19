@@ -86,3 +86,7 @@ A scene's `motion.css` loads after the shared stylesheet, so a calm rule of equa
 ## 2026-12-19: hosting is GitHub Pages; translations checked
 
 The owner chose GitHub Pages: the app is static files, so the repo is the site. The owner confirmed that the French and Spanish words and the sound cuts of the six new packs are checked; the open item in "seven scenes, one next box tag" is closed.
+
+## 2026-12-19: hosting is open again
+
+GitHub refused Pages for this repo (HTTP 422: the plan does not support Pages for a private repo). The owner withdrew the GitHub Pages choice in the entry above; hosting is an open decision.
