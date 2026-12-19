@@ -8,6 +8,7 @@ const audio = new Audio();
 // Sound clips come from a person's voice and arrive one by one; a box with no clip yet shows the spelling and stays silent.
 const recorded = new Set(await fetch('audio/sounds/index.json').then(r => r.json()).catch(() => []));
 let turn = 0;
+const GAP = 450;   // ms between spoken lines
 
 const play = name => new Promise(done => {
   audio.onended = audio.onerror = done;
@@ -43,6 +44,9 @@ export async function say(lines) {
     print.animate({ opacity: [.15, 1] }, 150);
     sub.textContent = under;
     if (src) await play(src);
+    if (mine !== turn) return false;
+    // Clips have no silence of their own; a short breath keeps one line from running into the next.
+    if (src) await new Promise(done => setTimeout(done, GAP));
     if (mine !== turn) return false;
   }
   return true;
