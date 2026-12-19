@@ -1,0 +1,84 @@
+/* The food's motions. One motion per word, started by .go; each ends by itself at the rest pose.
+   Every animated part sits inside .move, so calm mode's nod replaces it all. */
+
+/* a hanging thing swings or bounces from the top of its thread, which is the local origin */
+/* --a scales the swing so a short thread can swing wide and a long one not collide with its neighbour */
+@keyframes pendulum {
+  12% { transform: rotate(calc(24deg * var(--a, 1))); } 30% { transform: rotate(calc(-20deg * var(--a, 1))); } 48% { transform: rotate(calc(14deg * var(--a, 1))); }
+  64% { transform: rotate(calc(-9deg * var(--a, 1))); } 80% { transform: rotate(calc(4deg * var(--a, 1))); }
+}
+@keyframes spring {
+  25% { transform: translateY(46px); } 45% { transform: translateY(-14px); }
+  65% { transform: translateY(24px); } 82% { transform: translateY(-5px); }
+}
+@keyframes flutter { 30% { transform: rotate(-28deg); } 60% { transform: rotate(14deg); } }
+@keyframes fan {
+  30% { transform: rotate(var(--f)); } 55% { transform: rotate(calc(var(--f) * -.45)); } 80% { transform: rotate(calc(var(--f) * .2)); }
+}
+@keyframes tip { 28%, 62% { transform: rotate(-28deg); } }
+@keyframes fall {
+  0%, 25% { opacity: 0; transform: translateY(0); }
+  35% { opacity: 1; }
+  85% { opacity: 1; transform: translateY(170px); }
+  100% { opacity: 0; transform: translateY(176px); }
+}
+@keyframes sip { 30%, 48% { transform: scaleY(.5); } 62%, 70% { transform: scaleY(.8); } }
+@keyframes bob { 25% { transform: rotate(7deg); } 55% { transform: rotate(-5deg); } 80% { transform: rotate(2deg); } }
+@keyframes slosh { 20% { transform: rotate(-10deg) translateY(-4px); } 45% { transform: rotate(9deg); } 70% { transform: rotate(-5deg); } }
+@keyframes pull { 30%, 62% { transform: translate(52px, -38px) rotate(9deg); } }
+@keyframes toss { 40% { transform: translateY(-70px) rotate(var(--t)); } 75% { transform: translateY(4px) rotate(calc(var(--t) * -.3)); } }
+@keyframes lift { 30%, 60% { transform: translateY(-72px) rotate(-5deg); } }
+@keyframes rock { 20% { transform: rotate(-14deg); } 50% { transform: rotate(11deg); } 80% { transform: rotate(-4deg); } }
+@keyframes hop { 40% { transform: translateY(-16px); } }
+@keyframes squish { 25% { transform: scale(1.08, .86); } 50% { transform: scale(.94, 1.1); } 75% { transform: scale(1.03, .97); } }
+@keyframes pop { 50% { transform: scale(1.6); } }
+@keyframes roll {
+  35% { transform: translateX(-52px) rotate(-230deg); } 70% { transform: translateX(10px) rotate(-330deg); }
+  100% { transform: translateX(0) rotate(-360deg); }
+}
+@keyframes jump { 25% { transform: translateY(-48px); } 50% { transform: translateY(0); } 70% { transform: translateY(-20px); } 88% { transform: translateY(0); } }
+@keyframes wave { 25% { transform: rotate(-16deg); } 55% { transform: rotate(12deg); } 80% { transform: rotate(-5deg); } }
+
+[data-word=apple].go .move { animation: pendulum 3.2s ease-in-out; --a: .6; }
+[data-word=orange].go .move { animation: spring 2s ease-in-out; }
+[data-word=orange].go .leaf { animation: flutter 2s ease-in-out; transform-origin: 6px -64px; }
+
+[data-word=banana].go .move { animation: pendulum 2.4s ease-in-out; --a: .4; }
+[data-word=banana].go .b { animation: fan 1.6s ease-in-out; transform-origin: 0 0; }
+[data-word=banana].go .b1 { --f: 22deg; } [data-word=banana].go .b2 { --f: -10deg; } [data-word=banana].go .b3 { --f: -24deg; }
+
+.tilt { transform-origin: -48px 0; }
+[data-word=milk].go .tilt { animation: tip 2.4s ease-in-out; }
+.drop { opacity: 0; }
+[data-word=milk].go .drop { animation: fall .75s ease-in backwards; }
+[data-word=milk].go g:nth-of-type(2) > .drop { animation-delay: .9s; }
+[data-word=milk].go g:nth-of-type(3) > .drop { animation-delay: 1.05s; }
+[data-word=milk].go g:nth-of-type(4) > .drop { animation-delay: 1.2s; }
+
+.liq { transform-origin: 0 -6px; }
+.straw { transform-origin: 8px -112px; }
+[data-word=juice].go .liq { animation: sip 2.4s ease-in-out; }
+[data-word=juice].go .straw { animation: bob 2.4s ease-in-out; }
+
+.wat { transform-origin: 0 -60px; }
+[data-word=water].go .wat { animation: slosh 1.8s ease-in-out; }
+
+[data-word=pizza].go .slice { animation: pull 2.4s ease-in-out; }
+
+[data-word=salad].go .bit { animation: toss .9s ease-in-out var(--d, 0s) 2; }
+
+[data-word=sandwich] .top { transform-origin: 0 -90px; }
+[data-word=sandwich].go .top { animation: lift 2.4s ease-in-out; }
+
+[data-word=cookie].go .move { animation: rock 1.4s ease-in-out; }
+[data-word=cookie].go .chip { animation: hop .5s ease-out var(--d, 0s) 2; }
+
+[data-word=cheese].go .move { animation: squish 1.4s ease-in-out; }
+.hole { transform-box: fill-box; transform-origin: center; }
+[data-word=cheese].go .hole { animation: pop .6s ease-in-out var(--d, 0s) 2; }
+
+[data-word=tomato].go .move { animation: roll 1.8s ease-in-out; }
+
+.tops { transform-origin: 84px 0; }
+[data-word=carrot].go .move { animation: jump 1.6s ease-in-out; }
+[data-word=carrot].go .tops { animation: wave 1.6s ease-in-out; }

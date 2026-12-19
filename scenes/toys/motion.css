@@ -1,0 +1,74 @@
+/* The toys' motions. One motion per word, started by .go; each ends by itself at the rest pose. */
+
+.bhead { transform-origin: 0 -112px; }
+.bwave { transform-origin: 0 0; }
+.dl { transform-origin: 0 0; }
+
+@keyframes drive {
+  0% { transform: translateX(0) scaleX(1); }
+  42% { transform: translateX(240px) scaleX(1); }
+  50% { transform: translateX(240px) scaleX(-1); }
+  92% { transform: translateX(0) scaleX(-1); }
+  100% { transform: translateX(0) scaleX(1); }
+}
+@keyframes roll-wheel { to { transform: rotate(1440deg); } }
+@keyframes sail {
+  12% { transform: translate(11px, -4px) rotate(-5deg); }
+  28% { transform: translate(48px, -2px) rotate(4deg); }
+  45% { transform: translate(92px, -5px) rotate(-4deg); }
+  58% { transform: translate(92px, -2px) rotate(3deg); }
+  74% { transform: translate(42px, -4px) rotate(-3deg); }
+  90% { transform: translate(7px, -2px) rotate(2deg); }
+}
+@keyframes fly {
+  15% { transform: rotate(19deg); } 38% { transform: rotate(-16deg); } 58% { transform: rotate(11deg); }
+  78% { transform: rotate(-5deg); }
+}
+@keyframes climb { 15% { transform: rotate(-12deg); } 38% { transform: rotate(9deg); } 58% { transform: rotate(-6deg); } 78% { transform: rotate(3deg); } }
+@keyframes buzz { 50% { transform: scaleY(.12); } }
+@keyframes rock { 20% { transform: rotate(5deg); } 45% { transform: rotate(-5deg); } 70% { transform: rotate(4deg); } 90% { transform: rotate(-2deg); } }
+@keyframes cheer {
+  20%, 60% { transform: rotate(calc(var(--s) * 140deg)); }
+  40%, 80% { transform: rotate(calc(var(--s) * 95deg)); }
+}
+@keyframes wave { 15%, 55% { transform: rotate(-135deg); } 35%, 75% { transform: rotate(-105deg); } }
+@keyframes tilt { 20% { transform: rotate(-7deg); } 50% { transform: rotate(5deg); } 80% { transform: rotate(-3deg); } }
+@keyframes popup { 30% { transform: translateY(-80px); } 55% { transform: translateY(-8px); } 75% { transform: translateY(-34px); } }
+@keyframes whirl { to { transform: rotate(720deg); } }
+@keyframes bounce {
+  0% { transform: translateY(0) scale(1, 1); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  28% { transform: translateY(-190px) scale(1, 1); animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
+  52% { transform: translateY(0) scale(1.1, .86); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  74% { transform: translateY(-90px) scale(1, 1); animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
+  90% { transform: translateY(0) scale(1.06, .92); }
+}
+@keyframes tumble { to { transform: rotate(720deg); } }
+@keyframes bhop { 45% { transform: translateY(-38px); } }
+
+[data-word=car].go .move { animation: drive 3.4s ease-in-out; }
+[data-word=car].go .wheel { animation: roll-wheel 3.4s ease-in-out; }
+
+[data-word=boat].go .move { animation: sail 4s ease-in-out; }
+
+/* the plane swings from the point where its thread is taped to the ceiling */
+[data-word=plane] .move { transform-origin: 0 -286px; }
+[data-word=plane].go .move { animation: fly 3.4s ease-in-out; }
+[data-word=plane].go .tilt { animation: climb 3.4s ease-in-out; }
+[data-word=plane].go .prop { animation: buzz .09s linear 38; }
+
+[data-word=doll].go .move { animation: rock 2.4s ease-in-out; }
+[data-word=doll].go .dl { animation: cheer 2.4s ease-in-out; }
+
+[data-word=bear].go .bwave { animation: wave 2.4s ease-in-out; }
+[data-word=bear].go .bhead { animation: tilt 2.4s ease-in-out; }
+
+[data-word=toy].go .pop { animation: popup 1s ease-out var(--d); }
+[data-word=toy].go .pw { animation: whirl 1s ease-in-out; }
+
+[data-word=ball].go .move { animation: bounce 1.6s linear; }
+[data-word=ball].go .spin { transform-origin: 0 -56px; animation: tumble 1.6s linear; }
+
+[data-word=blocks].go .blk { animation: bhop .55s ease-in-out 2; }
+[data-word=blocks].go .blk:nth-child(2) { animation-delay: .1s; }
+[data-word=blocks].go .blk:nth-child(3) { animation-delay: .2s; }
+[data-word=blocks].go .blk:nth-child(4) { animation-delay: .3s; }

@@ -24,7 +24,9 @@ The scene gives the meaning; the strip gives the print. Shoebox is a supplement 
 
 ## Operating Context
 
-- One scene exists: the park (14 words). Each new scene is a folder in `scenes/`.
+- Seven scenes exist, 94 words: park (14), farm (20), toys (8), school (18), food (13), family (10), home (11). Each scene is a folder in `scenes/`. The "next box" tag opens the next one.
+- The action list is part of the park. "friend" from the social list is in the school. Mom, dad and couch are in the home; mother, father and sofa are in the family, so near-synonyms are not side by side.
+- The French and Spanish words and the sound cuts of the six new scenes were written by an agent. A speaker of each language has not checked them.
 - Source list: the owner's "K Vocabulary Lists" document.
 - Classroom use: short sessions, shared devices, weak wifi.
 
@@ -32,7 +34,7 @@ The scene gives the meaning; the strip gives the print. Shoebox is a supplement 
 
 - Explore: touch a cutout, see its motion, hear the word, see it in sound tiles, then hear and see its sentence. Verbs show the base form, then the -ing form.
 - Sound tiles: each sound of the word is one paper scrap, yellow for a vowel sound, blue for a consonant, grey for a silent letter. A tile speaks its sound when a recording exists in `audio/sounds/`. No recording exists yet.
-- Sight words: the sentence uses eight high-frequency words. A touch speaks one. A red heart marks only the part that breaks the letter-sound rules.
+- Sight words: the sentences use eleven high-frequency words. A touch speaks one. A red heart marks only the part that breaks the letter-sound rules.
 - Find it: a voice asks for a word; the child touches it. Read it: the strip shows a word with no voice; the child reads it and touches it. No score, no fail sound.
 - Words come back after 1, 2, 4 and 7 days, counted from first-try answers, for hearing and for reading apart.
 - Home language: off by default. A grown-up opens the page once with `?home=fr` or `?home=es` (`?home=off` to stop); the home word then follows the English.

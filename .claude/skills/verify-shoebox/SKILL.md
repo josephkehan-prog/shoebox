@@ -26,7 +26,7 @@ One command runs launch (if needed), doctor, the data tests, one real touch, a s
 For other features use `agent-browser` with these handles (see `features/`):
 
 - A word: `[data-word="tree"]`. For a puppet click `[data-word="run"] .paper`: the centre of its box is the empty floor slot.
-- Tags: `#read`, `#find`, `#calm`. Home language: open `/?home=fr`, `/?home=es` or `/?home=off`.
+- Tags: `#read`, `#next` (opens the next scene), `#find`, `#calm`. A scene: `/?scene=farm`. Home language: open `/?home=fr`, `/?home=es` or `/?home=off`.
 - Strip: `#strip p` (the line), `#strip .boxed .c` (sound tiles, classes `vowel`, `mute`, `heart`), `#strip button.w` (sight words), `#strip i` (home language).
 - A motion is running while the cutout has class `go`; a Find-it hint uses class `hint`.
 - Audio: wrap `HTMLMediaElement.prototype.play` and record `this.src`, as `verify.sh` does.

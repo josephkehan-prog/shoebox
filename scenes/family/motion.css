@@ -1,0 +1,84 @@
+/* The family's poses and motions. One motion per word, started by .go; each ends by itself at the rest pose. */
+/* long enough to stay in the slot while the body rises */
+[data-word=brother] .stick { height: 175px; }
+[data-word=father] .stick { height: 130px; }
+[data-word=uncle] .stick { height: 110px; }
+
+/* Positive turns a limb in across the body, negative turns it out. */
+[data-word=mother] .arm { --r: -18deg; }
+[data-word=father] .arm.l { --r: -14deg; } [data-word=father] .arm.r { --r: -14deg; }
+[data-word=brother] .arm.l { --r: -24deg; } [data-word=brother] .arm.r { --r: -8deg; }
+[data-word=sister] .arm { --r: -20deg; }
+[data-word=grandma] .arm.l { --r: -30deg; } [data-word=grandma] .arm.r { --r: -30deg; }
+[data-word=grandpa] .arm { --r: -30deg; }
+[data-word=aunt] .arm.l { --r: -12deg; } [data-word=aunt] .arm.r { --r: -22deg; }
+[data-word=uncle] .arm.l { --r: -20deg; } [data-word=uncle] .arm.r { --r: -20deg; }
+[data-word=cousin] .arm.l { --r: -35deg; } [data-word=cousin] .arm.r { --r: 15deg; }
+[data-word=cousin] .leg.l { --r: -6deg; }
+
+.pillow { transform-origin: -164px -108px; }
+
+/* both start and end at the rest pose, so a limb never snaps */
+@keyframes swing { 25% { transform: rotate(var(--a)); } 75% { transform: rotate(var(--b)); } }
+@keyframes reach { 12% { transform: rotate(var(--a)); } 52% { transform: rotate(var(--b)); } }
+@keyframes there-and-back {
+  6% { transform: rotate(var(--lean)); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  47% { transform: translateX(var(--travel)) rotate(var(--lean)); }
+  53% { transform: translateX(var(--travel)) rotate(calc(var(--lean) * -1)); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94% { transform: rotate(calc(var(--lean) * -1)); }
+}
+@keyframes hop {
+  12% { transform: scaleY(.92); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  52% { transform: translateY(-95px); animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
+  92% { transform: scaleY(.95); }
+}
+@keyframes sway { 25% { transform: rotate(-11deg); } 75% { transform: rotate(11deg) translateY(-12px); } }
+@keyframes rise { 30%, 60% { transform: translateY(-34px); } }
+@keyframes lean-in { 25% { transform: rotate(-5deg) translateY(-6px); } 75% { transform: rotate(5deg) translateY(-6px); } }
+@keyframes rock { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+@keyframes laugh { 50% { transform: translateY(-9px); } }
+@keyframes twirl { 25% { transform: scaleX(.04); } 50% { transform: scaleX(-1); } 75% { transform: scaleX(-.04); } }
+@keyframes march { 50% { transform: translateY(-12px); } }
+@keyframes plump { 40% { transform: translateY(-20px); } 65% { transform: translateY(3px); } }
+@keyframes pop { 40% { transform: translateY(-26px) rotate(14deg); } 70% { transform: translateY(2px) rotate(-4deg); } }
+
+[data-word=mother].go .move { animation: lean-in 1.3s ease-in-out 2; }
+[data-word=mother].go .limb { animation: swing 1.3s ease-in-out 2; }
+[data-word=mother].go .arm.l, [data-word=mother].go .arm.r { --a: -105deg; --b: 38deg; }
+
+[data-word=father].go .move { animation: rise 1.8s ease-in-out; }
+[data-word=father].go .arm { animation: reach 1.8s ease-in-out; --a: -120deg; --b: -170deg; }
+[data-word=father].go .leg { animation: reach 1.8s ease-in-out; --a: -6deg; --b: -10deg; }
+
+[data-word=brother].go .move { animation: hop .62s linear 3; }
+[data-word=brother].go .limb { animation: reach .62s ease-in-out 3; }
+[data-word=brother].go .arm { --a: -60deg; --b: -165deg; } [data-word=brother].go .leg { --a: 0deg; --b: -30deg; }
+
+[data-word=sister].go .move { animation: sway 1s ease-in-out 3; }
+[data-word=sister].go .limb { animation: swing 1s ease-in-out 3; }
+[data-word=sister].go .arm.l { --a: -155deg; --b: -40deg; } [data-word=sister].go .arm.r { --a: -40deg; --b: -155deg; }
+[data-word=sister].go .leg.l { --a: -26deg; --b: 0deg; }    [data-word=sister].go .leg.r { --a: 0deg; --b: -26deg; }
+
+[data-word=grandma].go .move { animation: rock 3s ease-in-out; }
+[data-word=grandma].go .arm.l { animation: swing .6s ease-in-out 4; --a: -135deg; --b: -170deg; }
+
+[data-word=grandpa].go .move { animation: laugh .35s ease-out 6; }
+[data-word=grandpa].go .arm.r { animation: reach 2.1s ease-in-out; --a: -110deg; --b: -125deg; }
+
+[data-word=aunt].go .move { animation: twirl 1.8s ease-in-out; }
+[data-word=aunt].go .arm { animation: swing 1.8s ease-in-out; --a: -100deg; --b: -100deg; }
+
+[data-word=uncle].go .move { animation: march .5s ease-in-out 5; }
+[data-word=uncle].go .limb { animation: swing .5s ease-in-out 5; }
+[data-word=uncle].go .leg.l { --a: -34deg; --b: 6deg; } [data-word=uncle].go .leg.r { --a: 6deg; --b: -34deg; }
+[data-word=uncle].go .arm.l { --a: -70deg; --b: 30deg; } [data-word=uncle].go .arm.r { --a: 30deg; --b: -70deg; }
+
+[data-word=cousin] { --lean: 9deg; }
+[data-word=cousin].go .move { animation: there-and-back 2.2s linear; }
+[data-word=cousin].go .limb { animation: swing .4s ease-in-out 5; }
+[data-word=cousin].go .leg.l { --a: -42deg; --b: 8deg; } [data-word=cousin].go .leg.r { --a: 8deg; --b: -42deg; }
+[data-word=cousin].go .arm.l { --a: -60deg; --b: 40deg; } [data-word=cousin].go .arm.r { --a: 40deg; --b: -60deg; }
+
+[data-word=sofa].go .cush { animation: plump .7s cubic-bezier(.3, .6, .4, 1); }
+[data-word=sofa].go .cush + .cush { animation-delay: .14s; }
+[data-word=sofa].go .pillow { animation: pop .8s ease-out .1s; }

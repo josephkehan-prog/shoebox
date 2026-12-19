@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { segment, spell } from '../js/learn.js';
 import { sight, sounds } from '../js/sight.js';
+import { scenes } from '../js/scenes.js';
 
 const root = new URL('../', import.meta.url);
 const clip = name => assert.ok(statSync(new URL(`audio/${name}.m4a`, root)).size > 1000, name);
@@ -23,6 +24,10 @@ test('the list of recorded sounds matches the files', () => {
   const files = readdirSync(new URL('audio/sounds/', root)).filter(f => f.endsWith('.m4a')).map(f => f.slice(0, -4));
   assert.deepEqual(listed.toSorted(), files.toSorted());
   for (const id of listed) assert.ok(id in sounds, id);
+});
+
+test('the next-box order names every scene folder', () => {
+  assert.deepEqual(scenes.toSorted(), readdirSync(new URL('scenes/', root)).toSorted());
 });
 
 const owner = new Map();

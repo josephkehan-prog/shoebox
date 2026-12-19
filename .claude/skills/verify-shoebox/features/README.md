@@ -8,3 +8,4 @@
 | Read it | [read-it.md](read-it.md) | print with no clip, voice after a miss, saved card |
 | Home language | [home-language.md](home-language.md) | last clip and `#strip i` text |
 | Calm motion | [calm.md](calm.md) | only the `nod` animation runs |
+| Next box | (in `verify.sh`) | `#next` on the park gives the title "Shoebox: the farm"; every scene opens with `?scene=<name>` and each word starts a motion |

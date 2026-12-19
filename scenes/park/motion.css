@@ -124,4 +124,4 @@
 [data-word=playground].go ~ :is([data-word=swing], [data-word=slide]) .move { animation: lift .5s ease-out 2; }
 [data-word=playground].go ~ [data-word=slide] .move { animation-delay: .12s; }
 
-[data-calm] [data-word=playground].go ~ [data-word] .move { animation: nod .4s ease-out; }
+html[data-calm] [data-word=playground].go ~ [data-word] .move { animation: nod .4s ease-out; }

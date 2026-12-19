@@ -55,6 +55,15 @@ Only a Find it or Read it answer moves a word; a touch in Explore does not. A fi
 macOS `say` reads phoneme markup aloud (2.5 s for `[[inpt PHON]]s` against 0.5 s for "s", three voices tested), so it cannot make a clean /s/. A tile stays silent until `audio/sounds/<id>.m4a` exists.
 Open: the owner pointed to VoiceStudio (local, 0.6.1). Its default model `k2-fsa/OmniVoice` is 2.4 GB with CC-BY-NC weights and is not installed; it needs the owner's consent, and a non-commercial licence limits where the clips may ship. It is a text-to-speech model, so it may fail on single sounds as `say` does.
 
-## 2026-12-19: no scene shelf yet
+## 2026-12-19: seven scenes, one "next box" tag
 
-One scene exists, so there is no picker. `?scene=<name>` selects a scene. Build the shelf of box lids with the second scene.
+The owner asked for graphics for every scene. Six packs were added from the "K Vocabulary Lists" document: farm, toys, school, food, family, home. One Sonnet agent built each pack and checked it in a browser; the main session reviewed each picture.
+
+- The action list was already in the park. The social list has one word, "friend"; it went to the school.
+- Near-synonyms are split: mother, father and sofa are in the family; mom, dad and couch are in the home.
+- A shelf of box lids was planned. One tag that opens the next box does the same job with no new screen and no reading. `?scene=<name>` still opens a scene directly.
+- Open: the French and Spanish words and the sound cuts of the six packs need a check by a speaker and by a reading teacher. Known choices: "poule" and "pollo" for chicken, "mamie" and "papi" for the grandparents, "jitomate" for tomato, "sillón" for couch.
+
+## 2026-12-19: calm mode must outrank a scene's motions
+
+A scene's `motion.css` loads after the shared stylesheet, so a calm rule of equal weight lost. The shared calm rules now start with `html`. `verify.sh` checks that a touch in calm mode runs only `nod`.

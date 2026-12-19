@@ -145,7 +145,7 @@ A warm cardboard and cream-paper neutral set under saturated primary constructio
 
 One 16:10 stage (width min(100vw, 160dvh)), centred on the mat, set as a container (container-type: inline-size). The scene is a single SVG on a 1600 by 1000 viewBox. Strip and tags use cqw so they scale with the box.
 
-The strip sits top centre on the box rim at 1.7cqw from the top, tilted -1.2deg, with a minimum width of 32cqw so it does not resize between a verb and its -ing form. Tags sit on the walls: Read it left (2.7cqw, 23cqw), Find it right (16cqw), calm right (30cqw). In a portrait orientation the stage rotates 90deg and fills the screen, so the box lies on its side.
+The strip sits top centre on the box rim at 1.7cqw from the top, tilted -1.2deg, with a minimum width of 32cqw so it does not resize between a verb and its -ing form. Tags sit on the walls: Read it left (2.7cqw, 23cqw), next box left (37cqw), Find it right (16cqw), calm right (30cqw). In a portrait orientation the stage rotates 90deg and fills the screen, so the box lies on its side.
 
 The scene reads back wall, then side walls, then floor in perspective. Seven puppets stand on the floor, each in a slot cut in the floor unless it is free (hide, swim).
 
@@ -194,7 +194,7 @@ A red paper heart (#d8473a, an angular ten-point polygon, 1.5cqw) sits above the
 
 ### Paper Tags
 
-Three tags: Read it (a scrap of the ruled strip with three sound tiles), Find it (magnifier), calm (orange snail). Each is a cream paper square (8.4cqw, aspect 1:1.08) with a tape strip, tilted a few degrees. Pressed state (aria-pressed true) turns the paper marker yellow and straightens the tag. Focus is a dashed cream outline (.35cqw, offset .5cqw). Transition: rotate .2s and background-color .2s, cubic-bezier(.16, 1, .3, 1).
+Four tags: Read it (a scrap of the ruled strip with three sound tiles), next box (two stacked cardboard boxes with an ink arrow), Find it (magnifier), calm (orange snail). The next-box tag is not a toggle and has no pressed state. Each is a cream paper square (8.4cqw, aspect 1:1.08) with a tape strip, tilted a few degrees. Pressed state (aria-pressed true) turns the paper marker yellow and straightens the tag. Focus is a dashed cream outline (.35cqw, offset .5cqw). Transition: rotate .2s and background-color .2s, cubic-bezier(.16, 1, .3, 1).
 
 ### Focus Ring on Cutouts
 

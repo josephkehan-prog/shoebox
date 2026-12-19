@@ -2,6 +2,7 @@ import { mount } from './stage.js';
 import { say, hush } from './strip.js';
 import { grade, pick, today, question, spell } from './learn.js';
 import { sight } from './sight.js';
+import { scenes } from './scenes.js';
 
 const $ = s => document.querySelector(s);
 const load = k => JSON.parse(localStorage.getItem(k) ?? 'null');
@@ -85,6 +86,11 @@ for (const tag of games) {
     else hush();
   };
 }
+
+// One touch opens the next box; a child needs no menu and no reading to change scene.
+$('#next').onclick = () => {
+  location.search = new URLSearchParams({ scene: scenes[(scenes.indexOf(scene.id) + 1) % scenes.length] });
+};
 
 const root = document.documentElement;
 const calm = $('#calm');

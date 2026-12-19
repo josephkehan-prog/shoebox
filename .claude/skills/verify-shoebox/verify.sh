@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Proves the app end to end in a real browser: data tests, a touch (motion, sound boxes, clips), a sight word, Read it, home language.
+# Proves the app end to end in a real browser: data tests, a touch (motion, sound tiles, clips), a sight word, Read it,
+# home language, calm mode, the next-box tag, and in every scene that each word moves when touched.
 set -euo pipefail
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 port=8137
@@ -55,9 +56,33 @@ sleep 6
 home=$(js 'document.querySelector("#strip i").textContent')
 js 'localStorage.clear()' >/dev/null
 
+agent-browser open "http://localhost:$port/" >/dev/null
+sleep 1
+agent-browser click '#calm' >/dev/null
+agent-browser click '[data-word="jump"] .paper' >/dev/null
+calm=$(js 'JSON.stringify([...new Set(document.querySelector("[data-word=jump]").getAnimations({subtree:true}).map(a=>a.animationName))])')
+js 'localStorage.clear()' >/dev/null
+agent-browser reload >/dev/null
+sleep 1
+agent-browser click '#next' >/dev/null
+sleep 1
+next=$(js 'document.title')
+
+# every scene: a picture for the eye, and a touch on every word must start a motion
+scenes=
+for s in $(node --input-type=module -e 'import { scenes } from "./js/scenes.js"; console.log(scenes.join(" "))'); do
+  agent-browser open "http://localhost:$port/?scene=$s" >/dev/null
+  sleep 1
+  agent-browser screenshot "$PWD/$out/scene-$s.png" >/dev/null
+  still=$(js '[...document.querySelectorAll("[data-word]")].filter(el => { el.dispatchEvent(new MouseEvent("click", { bubbles: true })); return !el.getAnimations({ subtree: true }).length; }).map(el => el.dataset.word).join(",")')
+  scenes="$scenes$(printf 'scene %s: title=%s words=%s still=%s' "$s" "$(js 'document.title')" "$(js 'document.querySelectorAll("[data-word]").length')" "$still")"$'\n'
+done
+sleep 1
+js 'localStorage.clear()' >/dev/null
+
 errors=$(agent-browser errors)
-printf 'moving: %s\ntouch: %s\nsight: %s\nread: %s\ncard: %s\nhome: %s\nerrors: %s\n' \
-  "$moving" "$touch" "$sight" "$read" "$card" "$home" "${errors:-none}" | tee "$out/result.txt"
+printf 'moving: %s\ntouch: %s\nsight: %s\nread: %s\ncard: %s\nhome: %s\ncalm: %s\nnext: %s\n%serrors: %s\n' \
+  "$moving" "$touch" "$sight" "$read" "$card" "$home" "$calm" "$next" "$scenes" "${errors:-none}" | tee "$out/result.txt"
 
 ok() { rg -q "$1" "$out/result.txt" || { echo "FAIL: no match for $1"; exit 1; }; }
 ok '^moving: 1'
@@ -66,4 +91,8 @@ ok 'sight: .*en/w-see\.m4a'
 ok 'read: .*strip.*swing.*spoken.*en/w-see\.m4a'
 ok 'card: .*swing.*box.*:1'
 ok 'home: .*arbre'
+ok 'calm: .*\[.*nod.*\]'
+rg -q 'calm: .*,' "$out/result.txt" && { echo "FAIL: calm mode runs more than the nod"; exit 1; }
+ok 'next: .*the farm'
+[ "$(rg -c '^scene .*still=""$' "$out/result.txt")" = "$(fd -t d -d 1 . scenes | wc -l | tr -d ' ')" ] || { echo "FAIL: a word does not move, or a scene is missing"; exit 1; }
 [ -z "$errors" ] && echo "PASS: evidence in $out/"

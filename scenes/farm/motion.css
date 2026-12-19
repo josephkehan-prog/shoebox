@@ -1,0 +1,54 @@
+/* The farm's poses and motions. One motion per word, started by .go; each ends by itself at the rest pose. */
+/* Every moving piece sits inside .move, so calm mode swaps it all for one nod. A pivot is the local origin of the animated group. */
+
+/* Positive turns a limb in across the body, negative turns it out. */
+[data-word=farmer] .arm.l { --r: 6deg; }  [data-word=farmer] .arm.r { --r: -14deg; }
+[data-word=farmer] .leg.l { --r: -3deg; } [data-word=farmer] .leg.r { --r: 2deg; }
+
+@keyframes wave {
+  14% { transform: rotate(-150deg); } 26% { transform: rotate(-118deg); } 38% { transform: rotate(-160deg); }
+  50% { transform: rotate(-118deg); } 62% { transform: rotate(-160deg); } 74% { transform: rotate(-124deg); } 86% { transform: rotate(-150deg); }
+}
+@keyframes open { 22%, 62% { transform: scaleX(.14); } }
+@keyframes swish { 22% { transform: rotate(16deg); } 48% { transform: rotate(-14deg); } 74% { transform: rotate(9deg); } }
+@keyframes toss { 30% { transform: rotate(-13deg); } 52% { transform: rotate(-5deg); } 74% { transform: rotate(-12deg); } }
+@keyframes moo { 25%, 65% { transform: rotate(-11deg); } }
+@keyframes jingle { 12% { transform: rotate(5deg); } 30% { transform: rotate(-5deg); } 48% { transform: rotate(4deg); } 66% { transform: rotate(-3deg); } 84% { transform: rotate(2deg); } }
+@keyframes dangle { 15% { transform: rotate(30deg); } 40% { transform: rotate(-26deg); } 62% { transform: rotate(18deg); } 82% { transform: rotate(-8deg); } }
+@keyframes shake { 20% { transform: rotate(-16deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-16deg); } 80% { transform: rotate(10deg); } }
+@keyframes twitch { 25% { transform: rotate(9deg); } 50% { transform: rotate(-8deg); } 75% { transform: rotate(5deg); } }
+@keyframes flick { 20% { transform: rotate(-16deg); } 45% { transform: rotate(10deg); } 70% { transform: rotate(-6deg); } }
+@keyframes blink { 35%, 55% { transform: scaleY(.12); } }
+@keyframes flop { 25% { transform: rotate(-14deg); } 50% { transform: rotate(9deg); } 75% { transform: rotate(-5deg); } }
+@keyframes fluff { 22% { transform: scale(1.1, .92); } 46% { transform: scale(.94, 1.1); } 70% { transform: scale(1.06, .97); } }
+@keyframes nibble { 25% { transform: rotate(9deg); } 50% { transform: rotate(-2deg); } 75% { transform: rotate(8deg); } }
+@keyframes sniff { 20% { transform: scale(1.18, .88); } 40% { transform: scale(.92, 1.1); } 60% { transform: scale(1.14, .9); } 80% { transform: scale(.96, 1.05); } }
+@keyframes peck { 30% { transform: rotate(26deg); } 50% { transform: rotate(-2deg); } }
+@keyframes fan { 25% { transform: rotate(-9deg) scale(1.1); } 55% { transform: rotate(6deg) scale(1.04); } 80% { transform: rotate(-3deg) scale(1.05); } }
+@keyframes raise { 30%, 65% { transform: rotate(-20deg); } 45% { transform: rotate(-12deg); } }
+@keyframes bob { 25% { transform: rotate(14deg); } 50% { transform: rotate(-4deg); } 75% { transform: rotate(12deg); } }
+@keyframes flap { 18% { transform: rotate(-72deg); } 36% { transform: rotate(10deg); } 54% { transform: rotate(-72deg); } 72% { transform: rotate(10deg); } }
+
+[data-word=farmer].go .arm.r { animation: wave 2.6s ease-in-out; }
+[data-word=barn].go .door { animation: open 2.8s ease-in-out; }
+[data-word=tail].go .move { animation: swish 1.8s ease-in-out; }
+[data-word=horse].go .head { animation: toss 1.8s ease-in-out; }
+[data-word=cow].go .head { animation: moo 2s ease-in-out; }
+[data-word=collar].go .jig { animation: jingle 1.6s ease-in-out; }
+[data-word=collar].go .tag { animation: dangle 1.6s ease-in-out; }
+[data-word=dog].go .head { animation: bob .6s ease-in-out 2; }
+[data-word=paw].go .move { animation: shake 1.8s ease-in-out; }
+[data-word=cat].go .ear { animation: flick .7s ease-in-out 2; }
+[data-word=cat].go .eye { animation: blink 1.2s ease-in-out; }
+[data-word=whiskers].go .move { animation: twitch .5s ease-in-out 3; }
+[data-word=rabbit].go .head { animation: nibble .8s ease-in-out 2; }
+[data-word=ears].go .ear { animation: flop 1.4s ease-in-out; }
+[data-word=ears].go .move > g > g:nth-child(2) .ear { animation-delay: .15s; }
+[data-word=fur].go .move { animation: fluff 1.4s ease-in-out; }
+[data-word=pig].go .ear { animation: flop 1.1s ease-in-out 2; }
+[data-word=nose].go .move { animation: sniff 1.4s ease-in-out; }
+[data-word=chicken].go .head { animation: peck .55s ease-in 3; }
+[data-word=feathers].go .move { animation: fan 1.6s ease-in-out; }
+[data-word=skunk].go .tail { animation: raise 2s ease-in-out; }
+[data-word=duck].go .head { animation: bob .7s ease-in-out 3; }
+[data-word=wings].go .move { animation: flap 2s ease-in-out; }
