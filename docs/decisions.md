@@ -24,3 +24,7 @@ French is France French ("toboggan"), Spanish is Mexican ("resbaladilla", "pasto
 ## 2026-12-19: no offline install yet
 
 No service worker and no hosting in version 1. Add both together when the owner picks a host.
+
+## 2026-12-19: repo retired
+
+The owner retired this repo. A remake in a new repo replaces it: the same diorama form, new code, with phonics and sight words on the sentence strip and French and Spanish moved out of the main screen. The park scene, the audio clips and `DESIGN.md` stay here as the source for the remake's assets. The GitHub repo is archived (read-only).
