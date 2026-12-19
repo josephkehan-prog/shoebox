@@ -59,6 +59,12 @@ The owner found the macOS `say` clips robotic, then Kokoro "better, not great", 
 - `shortcut:` a synthetic voice, checked for length and loudness, not by ear; a retry uses another seed, so a few clips can sound like a slightly different speaker. Record a teacher before a public release.
 - OmniVoice was not used: its weights are CC-BY-NC and its licence is not accepted.
 
+## 2026-12-19: the voice is Kokoro again
+
+The owner heard the designed voice in the app: it moaned on single words, its intonation was odd and it breathed. Measured, its median pitch moved from 176 to 379 Hz between clips of the same speaker. Kokoro `af_heart` (French `ff_siwis`, Spanish `ef_dora`) at normal speed with no effect holds one pitch and has no breath, so it replaces the designed voice above. A lone word is sent with a full stop so it falls at its end. `.verify/pitch.py` prints the pitch of any clip.
+
+- `shortcut:` still a synthetic voice, and the owner called it "better, not great"; a teacher's recordings replace it clip by clip.
+
 ## 2026-12-19: single sounds need a person's voice
 
 macOS `say` reads phoneme markup aloud (2.5 s for `[[inpt PHON]]s` against 0.5 s for "s", three voices tested), so it cannot make a clean /s/. A tile stays silent until `audio/sounds/<id>.m4a` exists.
