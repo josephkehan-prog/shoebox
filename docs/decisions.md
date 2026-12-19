@@ -82,3 +82,7 @@ The owner asked for graphics for every scene. Six packs were added from the "K V
 ## 2026-12-19: calm mode must outrank a scene's motions
 
 A scene's `motion.css` loads after the shared stylesheet, so a calm rule of equal weight lost. The shared calm rules now start with `html`. `verify.sh` checks that a touch in calm mode runs only `nod`.
+
+## 2026-12-19: hosting is GitHub Pages; translations checked
+
+The owner chose GitHub Pages: the app is static files, so the repo is the site. The owner confirmed that the French and Spanish words and the sound cuts of the six new packs are checked; the open item in "seven scenes, one next box tag" is closed.

@@ -26,7 +26,7 @@ The scene gives the meaning; the strip gives the print. Shoebox is a supplement 
 
 - Seven scenes exist, 94 words: park (14), farm (20), toys (8), school (18), food (13), family (10), home (11). Each scene is a folder in `scenes/`. The "next box" tag opens the next one.
 - The action list is part of the park. "friend" from the social list is in the school. Mom, dad and couch are in the home; mother, father and sofa are in the family, so near-synonyms are not side by side.
-- The French and Spanish words and the sound cuts of the six new scenes were written by an agent. A speaker of each language has not checked them.
+- The French and Spanish words and the sound cuts of all seven scenes are checked; the owner confirmed this on 2026-12-19.
 - Source list: the owner's "K Vocabulary Lists" document.
 - Classroom use: short sessions, shared devices, weak wifi.
 
@@ -40,8 +40,8 @@ The scene gives the meaning; the strip gives the print. Shoebox is a supplement 
 - Home language: off by default. A grown-up opens the page once with `?home=fr` or `?home=es` (`?home=off` to stop); the home word then follows the English.
 - Calm motion: one small move replaces each animation.
 - No accounts, no analytics, no network calls after load. Only `localStorage` on the device.
-- The voice is synthetic (a designed voice, made locally) and every clip has the same loudness. Open decision: who records a human voice, and the single sounds. See `docs/decisions.md`.
-- Open decision: hosting.
+- The voice is synthetic: Kokoro (`af_heart`; French `ff_siwis`, Spanish `ef_dora`), made locally, every clip at the same loudness. Open decision: who records a human voice, and the single sounds. See `docs/decisions.md`.
+- Hosting: GitHub Pages, a static site from the repo.
 
 ## Evidence on Hand
 
