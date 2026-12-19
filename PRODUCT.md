@@ -41,7 +41,7 @@ The scene gives the meaning; the strip gives the print. Shoebox is a supplement 
 - Calm motion: one small move replaces each animation.
 - No accounts, no analytics, no network calls after load. Only `localStorage` on the device.
 - The voice is synthetic: Kokoro (`af_heart`; French `ff_siwis`, Spanish `ef_dora`), made locally, every clip at the same loudness. Open decision: who records a human voice, and the single sounds. See `docs/decisions.md`.
-- Open decision: hosting.
+- Hosting: any static file host works (plain files over HTTPS, no server code). None is chosen; GitHub Pages needs a public repo on the current plan.
 
 ## Evidence on Hand
 
