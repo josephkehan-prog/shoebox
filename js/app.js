@@ -31,20 +31,24 @@ const body = hair => `
   ${HAIR[hair]}
   <circle class="ink" cx="-11" cy="-189" r="3.4"/><circle class="ink" cx="11" cy="-190" r="3.4"/>
   <path class="smile" d="M-9 -176Q0 -167 10 -177"/>
-  <circle class="brad" cx="-24" cy="-146" r="3.2"/><circle class="brad" cx="24" cy="-146" r="3.2"/>
-  <circle class="brad" cx="-14" cy="-76" r="3.2"/><circle class="brad" cx="14" cy="-76" r="3.2"/>`;
+  <circle class="brad" cx="-24" cy="-146" r="4.6"/><circle class="brad" cx="24" cy="-146" r="4.6"/>
+  <circle class="brad" cx="-14" cy="-76" r="4.6"/><circle class="brad" cx="14" cy="-76" r="4.6"/>`;
 
 for (const kid of document.querySelectorAll('.kid')) {
   const free = 'free' in kid.dataset, travel = +kid.dataset.travel || 0;
   kid.style.setProperty('--travel', travel + 'px');
   kid.insertAdjacentHTML('afterbegin',
-    (free ? '' : `<rect class="slot" x="-30" y="2" width="${travel + 60}" height="8" rx="4"/>`) +
+    (free ? '' : `<rect class="slot" x="-30" y="5" width="${travel + 60}" height="9" rx="4.5"/>`) +
     `<g${free ? '' : ' clip-path="url(#slot)"'}><g class="move">${free ? '' : STICK}<g class="paper" filter="url(#paper)">${body(kid.dataset.hair)}</g></g></g>`);
 }
 for (const el of document.querySelectorAll('[data-word]')) {
   el.setAttribute('role', 'button');
   el.setAttribute('aria-label', words[el.dataset.word].en);
   el.tabIndex = 0;
+  // The focus ring is measured once at rest, so it does not grow with a moving puppet or falling leaves.
+  const { x, y, width, height } = (el.querySelector('.paper') ?? el.querySelector('.move')).getBBox();
+  const ring = `<rect class="ring" x="${x - 12}" y="${y - 12}" width="${width + 24}" height="${height + 24}" rx="10"/>`;
+  el.insertAdjacentHTML('beforeend', ring + ring);
 }
 
 let lang = load('lang') ?? '';   // home language spoken after the English word: '' | 'fr' | 'es'
@@ -73,6 +77,7 @@ async function say(lines) {
   strip.classList.add('on');
   for (const { src, text, sub = '' } of lines) {
     strip.firstElementChild.textContent = text;
+    strip.firstElementChild.animate({ opacity: [.15, 1] }, 150);
     strip.lastElementChild.textContent = sub;
     audio.src = src;
     await new Promise(done => {
@@ -92,7 +97,7 @@ function present(id) {
   return say([
     { src: clip('en', id), text: w.en },
     w.ing && { src: clip('en', id + '-ing'), text: w.ing },
-    lang && { src: clip(lang, id), text: w.ing ?? w.en, sub: w[lang] },
+    lang && { src: clip(lang, id), text: w.en, sub: w[lang] },
   ].filter(Boolean));
 }
 
@@ -103,6 +108,7 @@ function ask(id = park.map(w => w.id).sort((a, b) => (heard[a] ?? 0) - (heard[b]
 }
 
 async function tap(id) {
+  $('#hint')?.remove();
   if (!game) return present(id);
   if (!wanted) return;
   if (id !== wanted) {
