@@ -1,5 +1,7 @@
 # Shoebox
 
+Retired on 2026-12-19; see `docs/decisions.md`. Do not add features here.
+
 A static web app that teaches K-5 English learners (French or Spanish at home) concrete vocabulary through paper-cutout diorama scenes. Read `PRODUCT.md` for the product, `docs/decisions.md` for why things are the way they are.
 
 ## Commands
