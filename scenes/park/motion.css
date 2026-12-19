@@ -1,0 +1,127 @@
+/* The park's poses and motions. One motion per word, started by .go; each ends by itself at the rest pose. */
+/* long enough to stay in the slot at the top of the jump */
+[data-word=jump] .stick { height: 175px; }
+
+/* Positive turns a limb in across the body, negative turns it out. */
+[data-word=run] .arm.l { --r: -55deg; }  [data-word=run] .arm.r { --r: 35deg; }
+[data-word=run] .leg.l { --r: -32deg; }  [data-word=run] .leg.r { --r: -14deg; }
+[data-word=walk] .arm.l { --r: 12deg; }  [data-word=walk] .arm.r { --r: -20deg; }
+[data-word=walk] .leg.l { --r: -14deg; } [data-word=walk] .leg.r { --r: -5deg; }
+[data-word=jump] .arm { --r: -150deg; }  [data-word=jump] .leg { --r: -18deg; }
+[data-word=dance] .arm.l { --r: -155deg; } [data-word=dance] .arm.r { --r: -55deg; }
+[data-word=dance] .leg.l { --r: -26deg; }
+[data-word=hide] .arm { --r: 8deg; }
+[data-word=swim] .arm.l { --r: -170deg; } [data-word=swim] .arm.r { --r: -140deg; }
+[data-word=swim] .leg.l { --r: -9deg; }   [data-word=swim] .leg.r { --r: 7deg; }
+[data-word=play] .arm.l { --r: -150deg; } [data-word=play] .arm.r { --r: -140deg; }
+
+.canopy { transform-origin: 0 -240px; }
+.seat { transform-origin: 0 -250px; }
+.sign { transform-origin: 0 -110px; }
+
+/* both start and end at the rest pose, so a limb never snaps */
+@keyframes swing { 25% { transform: rotate(var(--a)); } 75% { transform: rotate(var(--b)); } }
+@keyframes reach { 12% { transform: rotate(var(--a)); } 52% { transform: rotate(var(--b)); } }
+@keyframes wheel { to { transform: rotate(calc(var(--r) + 360deg)); } }
+@keyframes there-and-back {
+  6% { transform: rotate(var(--lean)); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  47% { transform: translateX(var(--travel)) rotate(var(--lean)); }
+  53% { transform: translateX(var(--travel)) rotate(calc(var(--lean) * -1)); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94% { transform: rotate(calc(var(--lean) * -1)); }
+}
+@keyframes hop {
+  12% { transform: scaleY(.92); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  52% { transform: translateY(-95px); animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
+  92% { transform: scaleY(.95); }
+}
+@keyframes sway { 25% { transform: rotate(-11deg); } 75% { transform: rotate(11deg) translateY(-12px); } }
+@keyframes go-hide {
+  15%, 45% { transform: translateX(-105px); }
+  56%, 72% { transform: translateX(-22px) rotate(12deg); }
+  82%, 90% { transform: translateX(-105px); }
+}
+@keyframes lap { 50% { transform: translate(5px, -120px); } }
+@keyframes toss {
+  0% { animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  50% { transform: translateY(-140px) rotate(160deg); animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
+  100% { transform: rotate(320deg); }
+}
+@keyframes roll {
+  20% { transform: translate(40px, 34px) rotate(120deg); }
+  40% { transform: translate(84px, 106px) rotate(300deg); }
+  60% { transform: translate(128px, 188px) rotate(500deg); }
+  75%, 86% { transform: translate(176px, 212px) rotate(680deg); opacity: 1; }
+  90% { transform: translate(176px, 212px) rotate(680deg); opacity: 0; }
+  91% { transform: none; opacity: 0; }
+}
+@keyframes pendulum {
+  12% { transform: rotate(26deg); } 30% { transform: rotate(-22deg); } 48% { transform: rotate(17deg); }
+  64% { transform: rotate(-12deg); } 80% { transform: rotate(6deg); }
+}
+@keyframes rustle { 25% { transform: rotate(3.5deg); } 50% { transform: rotate(-3deg); } 75% { transform: rotate(2deg); } }
+@keyframes fall {
+  85% { transform: translate(var(--drift), 255px) rotate(220deg); opacity: 1; }
+  100% { transform: translate(var(--drift), 255px) rotate(220deg); opacity: 0; }
+}
+@keyframes ripple { 20% { transform: skewX(-14deg); } 45% { transform: skewX(10deg); } 70% { transform: skewX(-6deg); } }
+@keyframes grow { 22% { transform: scale(.8, .3); } 70% { transform: scale(1.03, 1.12); } }
+@keyframes letter { 40% { transform: translateY(-20px); } }
+@keyframes lift { 40% { transform: translateY(-16px); } }
+
+[data-word=run] { --lean: 9deg; }
+[data-word=run].go .move { animation: there-and-back 2.4s linear; }
+[data-word=run].go .limb { animation: swing .4s ease-in-out 6; }
+[data-word=run].go .leg.l { --a: -42deg; --b: 8deg; } [data-word=run].go .leg.r { --a: 8deg; --b: -42deg; }
+[data-word=run].go .arm.l { --a: -60deg; --b: 40deg; } [data-word=run].go .arm.r { --a: 40deg; --b: -60deg; }
+
+[data-word=walk] { --lean: 2deg; }
+[data-word=walk].go .move { animation: there-and-back 4.2s linear; }
+[data-word=walk].go .limb { animation: swing 1.05s ease-in-out 4; }
+[data-word=walk].go .leg.l { --a: -18deg; --b: 4deg; } [data-word=walk].go .leg.r { --a: 4deg; --b: -18deg; }
+[data-word=walk].go .arm.l { --a: 14deg; --b: -18deg; } [data-word=walk].go .arm.r { --a: -18deg; --b: 14deg; }
+
+[data-word=jump].go .move { animation: hop .62s linear 3; }
+[data-word=jump].go .limb { animation: reach .62s ease-in-out 3; }
+[data-word=jump].go .arm { --a: -60deg; --b: -165deg; } [data-word=jump].go .leg { --a: 0deg; --b: -30deg; }
+
+[data-word=dance].go .move { animation: sway 1s ease-in-out 3; }
+[data-word=dance].go .limb { animation: swing 1s ease-in-out 3; }
+[data-word=dance].go .arm.l { --a: -155deg; --b: -40deg; } [data-word=dance].go .arm.r { --a: -40deg; --b: -155deg; }
+[data-word=dance].go .leg.l { --a: -26deg; --b: 0deg; }    [data-word=dance].go .leg.r { --a: 0deg; --b: -26deg; }
+
+[data-word=hide].go .move { animation: go-hide 4.2s ease-in-out; }
+
+[data-word=swim].go .move { animation: lap 3.6s ease-in-out; }
+[data-word=swim].go .arm { animation: wheel .9s linear 4; }
+[data-word=swim].go .arm.r { animation-delay: -.45s; }
+[data-word=swim].go .leg { animation: swing .3s ease-in-out 12; --a: -12deg; --b: 10deg; }
+[data-word=swim].go .leg.r { --a: 10deg; --b: -12deg; }
+
+[data-word=play].go .toy { animation: toss .9s linear 3; }
+[data-word=play].go .arm { animation: swing .9s ease-in-out 3; --a: -135deg; --b: -172deg; }
+
+[data-word=slide].go .roll { animation: roll 2s linear; }
+[data-word=swing].go .seat { animation: pendulum 3.2s ease-in-out; }
+
+[data-word=tree].go .canopy { animation: rustle 1.6s ease-in-out; }
+[data-word=tree].go .leaf { animation: fall 1.6s cubic-bezier(.4, 0, .9, .6); --drift: -26px; }
+[data-word=tree].go .leaf:nth-of-type(4) { --drift: 18px; animation-delay: .15s; }
+[data-word=tree].go .leaf:nth-of-type(5) { --drift: 30px; animation-delay: .3s; }
+
+[data-word=grass].go .move { animation: ripple 1.2s ease-in-out; }
+[data-word=flower].go .bloom { animation: grow .9s cubic-bezier(.16, 1, .3, 1); }
+[data-word=flower].go g:nth-child(2) > .bloom { animation-delay: .12s; }
+[data-word=flower].go g:nth-child(3) > .bloom { animation-delay: .24s; }
+
+[data-word=park].go .move { animation: rustle 1.8s ease-in-out; }
+[data-word=park].go .ltr { animation: letter .45s ease-out; }
+[data-word=park].go .ltr:nth-of-type(2) { animation-delay: .12s; }
+[data-word=park].go .ltr:nth-of-type(3) { animation-delay: .24s; }
+[data-word=park].go .ltr:nth-of-type(4) { animation-delay: .36s; }
+
+/* the playground is the mat with everything on it */
+[data-word=playground].go .move,
+[data-word=playground].go ~ :is([data-word=swing], [data-word=slide]) .move { animation: lift .5s ease-out 2; }
+[data-word=playground].go ~ [data-word=slide] .move { animation-delay: .12s; }
+
+html[data-calm] [data-word=playground].go ~ [data-word] .move { animation: nod .4s ease-out; }

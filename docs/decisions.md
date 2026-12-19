@@ -25,6 +25,64 @@ French is France French ("toboggan"), Spanish is Mexican ("resbaladilla", "pasto
 
 No service worker and no hosting in version 1. Add both together when the owner picks a host.
 
-## 2026-12-19: repo retired
+## 2026-12-19: version 1 code retired, remake in this repo
 
-The owner retired this repo. A remake in a new repo replaces it: the same diorama form, new code, with phonics and sight words on the sentence strip and French and Spanish moved out of the main screen. The park scene, the audio clips and `DESIGN.md` stay here as the source for the remake's assets. The GitHub repo is archived (read-only).
+The owner retired the version 1 code (tag `v1-park`) and asked for a remake inside this repo that keeps the form: one diorama, touch a cutout, hear the word. The art, the motions and the clips stay as assets. The JavaScript and the file layout are new. Two entries above no longer hold: the language tag is gone from the stage, and the park is no longer wired into the code.
+
+## 2026-12-19: a supplement, not a phonics program
+
+The evidence for phonics is for systematic teaching in a fixed letter-sound order (WWC guide 21, Rec. 2 and 3; EEF). A scene picks its words by meaning, so the app cannot be systematic. It does what Ehri (2014) describes: it shows the spelling with the sound and the meaning, which helps a child keep a new word. No text may call it a phonics program or claim results.
+
+## 2026-12-19: print on the strip, cut into sounds
+
+Each word is cut into its spellings in `words.js` (`s w i ng`). The strip shows one paper tile per sound and lifts them left to right while the word is spoken. Read it shows the print with no voice and no picture cue, so the child decodes; the voice comes only after a miss. Three-cueing (guessing from the picture) was rejected: Castles, Rastle and Nation (2018).
+
+## 2026-12-19: sight words by their sounds
+
+Sentences use eight high-frequency words. Each is cut into sounds like any other word, and a heart marks only the irregular part (`the`, `a`, `to`). This follows Miles, Rubin and Gonzalez-Frey (2018), not the whole-word advice in WWC guide 21. A test rejects a sentence that holds a word the strip cannot explain (idea from the MIT-licensed `finereli/yarareads`; no code copied).
+
+## 2026-12-19: home language behind an address
+
+The owner asked to de-emphasise French and Spanish. The tag left the stage. A grown-up opens `?home=fr` or `?home=es` once; the choice stays on the device.
+`shortcut:` no on-screen control, so a teacher must know the address; add a grown-up panel when a teacher asks for one.
+
+## 2026-12-19: words come back after 1, 2, 4, 7 days
+
+Only a Find it or Read it answer moves a word; a touch in Explore does not. A first-try answer moves it one box up; a miss sends it back to today. Hearing and reading keep separate boxes. The games ask only words the child has touched, so the child sets the size of the set. The day gaps are the builder's choice: Vlach and Sandhofer (2012) support spacing, not these numbers.
+
+## 2026-12-19: the voice is designed, made on this Mac
+
+The owner found the macOS `say` clips robotic, then Kokoro "better, not great", and picked by ear a voice designed from a description: Qwen3-TTS VoiceDesign (`mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit`, Apache-2.0 on its model card) through the local VoiceStudio app. The description is in `scripts/make-audio.sh`. `just audio` needs VoiceStudio running; it takes the app's model choice for the run and puts it back. This replaces the `say` entry above; clips are still files.
+
+- The model sometimes talks on after a short word (one take of "arbre" ran 20 s). The script rejects a take that is too long for its text and tries the next seed.
+- The owner asked for one volume. The script cuts the silence at both ends and levels the spoken part of every clip to -20 dB (measured spread after: 2.1 dB).
+- `shortcut:` a synthetic voice, checked for length and loudness, not by ear; a retry uses another seed, so a few clips can sound like a slightly different speaker. Record a teacher before a public release.
+- OmniVoice was not used: its weights are CC-BY-NC and its licence is not accepted.
+
+## 2026-12-19: the voice is Kokoro again
+
+The owner heard the designed voice in the app: it moaned on single words, its intonation was odd and it breathed. Measured, its median pitch moved from 176 to 379 Hz between clips of the same speaker. Kokoro `af_heart` (French `ff_siwis`, Spanish `ef_dora`) at normal speed with no effect holds one pitch and has no breath, so it replaces the designed voice above. A lone word is sent with a full stop so it falls at its end. `.verify/pitch.py` prints the pitch of any clip.
+
+- `shortcut:` still a synthetic voice, and the owner called it "better, not great"; a teacher's recordings replace it clip by clip.
+
+## 2026-12-19: single sounds need a person's voice
+
+macOS `say` reads phoneme markup aloud (2.5 s for `[[inpt PHON]]s` against 0.5 s for "s", three voices tested), so it cannot make a clean /s/. A tile stays silent until `audio/sounds/<id>.m4a` exists.
+Open: the owner pointed to VoiceStudio (local, 0.6.1). Its default model `k2-fsa/OmniVoice` is 2.4 GB with CC-BY-NC weights and is not installed; it needs the owner's consent, and a non-commercial licence limits where the clips may ship. It is a text-to-speech model, so it may fail on single sounds as `say` does.
+
+## 2026-12-19: seven scenes, one "next box" tag
+
+The owner asked for graphics for every scene. Six packs were added from the "K Vocabulary Lists" document: farm, toys, school, food, family, home. One Sonnet agent built each pack and checked it in a browser; the main session reviewed each picture.
+
+- The action list was already in the park. The social list has one word, "friend"; it went to the school.
+- Near-synonyms are split: mother, father and sofa are in the family; mom, dad and couch are in the home.
+- A shelf of box lids was planned. One tag that opens the next box does the same job with no new screen and no reading. `?scene=<name>` still opens a scene directly.
+- Open: the French and Spanish words and the sound cuts of the six packs need a check by a speaker and by a reading teacher. Known choices: "poule" and "pollo" for chicken, "mamie" and "papi" for the grandparents, "jitomate" for tomato, "sillón" for couch.
+
+## 2026-12-19: calm mode must outrank a scene's motions
+
+A scene's `motion.css` loads after the shared stylesheet, so a calm rule of equal weight lost. The shared calm rules now start with `html`. `verify.sh` checks that a touch in calm mode runs only `nod`.
+
+## 2026-12-19: hosting is GitHub Pages; translations checked
+
+The owner chose GitHub Pages: the app is static files, so the repo is the site. The owner confirmed that the French and Spanish words and the sound cuts of the six new packs are checked; the open item in "seven scenes, one next box tag" is closed.

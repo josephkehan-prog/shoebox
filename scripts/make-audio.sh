@@ -1,24 +1,65 @@
 #!/usr/bin/env bash
-# Builds every clip the app plays from js/words.js with the macOS voices.
-# shortcut: system TTS, robotic and with an unclear redistribution licence; replace with a teacher's recordings before a public release.
+# Builds the missing word, question and sentence clips from scenes/*/words.js and js/sight.js.
+# The voice is Kokoro (Apache-2.0) in the local VoiceStudio app, which must be running on this Mac.
+# A voice designed from a description (Qwen3-TTS) was tried: its pitch moved 176 to 379 Hz from clip to clip and it breathed.
+# shortcut: a synthetic voice; a teacher's recordings replace it clip by clip (an existing clip is never overwritten).
+# It does not make single sounds: audio/sounds/<id>.m4a must be a person's voice; this script only lists them.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+studio=${VOICESTUDIO:-http://127.0.0.1:3900}
+xh --ignore-stdin --quiet --check-status GET "$studio/health" || { echo "VoiceStudio is not running at $studio"; exit 1; }
+
+# The model is an app-wide choice in VoiceStudio: take it for this run, then put the owner's choice back.
+choose() { xh --ignore-stdin --quiet --check-status POST "$studio/engines/select" family=tts backend_id="$1" ${2:+model_id="$2"}; }
+was=$(xh --ignore-stdin --print=b GET "$studio/engines/tts")
+trap 'choose mlx-audio "$(jq -r ".backends[] | select(.id == \"mlx-audio\") | .active_model_id" <<<"$was")"; choose "$(jq -r .active <<<"$was")"' EXIT
+choose mlx-audio kokoro
 
 node --input-type=module -e '
-import { park, question, langs } from "./js/words.js";
-const voice = { en: "Samantha", fr: "Thomas", es: "Paulina" };
-const out = (l, file, text) => console.log([voice[l], "audio/" + file + ".m4a", text].join("\t"));
-for (const l in langs) out(l, "ui/" + l, langs[l]);
-for (const w of park) {
-  out("en", "en/" + w.id, w.en);
-  if (w.ing) out("en", "en/" + w.id + "-ing", w.ing);
-  out("en", "en/q-" + w.id, question(w));
-  out("fr", "fr/" + w.id, w.fr);
-  out("es", "es/" + w.id, w.es);
-}' | while IFS=$'\t' read -r voice path text; do
+import { readdirSync } from "node:fs";
+import { question, spell } from "./js/learn.js";
+import { sight } from "./js/sight.js";
+const voice = { en: "af_heart\tEnglish", fr: "ff_siwis\tFrench", es: "ef_dora\tSpanish" };
+// The full stop makes a lone word fall at its end, as a person names a thing.
+const out = (l, file, text) => console.log([voice[l], "audio/" + file + ".m4a", /[.?]$/.test(text) ? text : text + "."].join("\t"));
+// Alone, "a" is read as the letter name; the sentences use the weak form.
+for (const w in sight) out("en", "en/w-" + w, w === "a" ? "uh" : w);
+for (const dir of readdirSync("scenes")) {
+  const { default: scene } = await import("./scenes/" + dir + "/words.js");
+  for (const w of scene.words) {
+    out("en", "en/" + w.id, w.en);
+    if (w.ing) out("en", "en/" + w.id + "-ing", spell(w.ing));
+    out("en", "en/q-" + w.id, question(w));
+    out("en", "en/s-" + w.id, w.say + ".");
+    out("fr", "fr/" + w.id, w.fr);
+    out("es", "es/" + w.id, w.es);
+  }
+}' | while IFS=$'\t' read -r voice language path text; do
+  # An existing clip stays, so a teacher's recording is never overwritten. Delete a clip to rebuild it.
+  [ -f "$path" ] && continue
   mkdir -p "$(dirname "$path")"
-  say -v "$voice" -r 150 -o "$path.aiff" "$text"
-  # say's own AAC writer pads each clip to 36 KB; afconvert gives about a fifth of that
-  afconvert -f m4af -d aac -b 48000 "$path.aiff" "$path"
-  rm "$path.aiff"
+  id=$(xh --ignore-stdin --check-status --pretty=none --print=h --timeout 120 --multipart --download -o "$path.wav" \
+    POST "$studio/generate" text="$text" language="$language" engine=mlx-audio preset_voice="$voice" effect_preset=raw 2>&1 |
+    rg -o -i '^x-audio-id: *(\S+)' -r '$1')
+  # cut the silence at both ends; js/strip.js adds the pause between lines
+  ffmpeg -nostdin -loglevel error -y -i "$path.wav" -c:a aac -b:a 64k \
+    -af silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse "$path"
+  rm "$path.wav"
+  # keep the app's own history clean of these 500 clips
+  xh --ignore-stdin --quiet DELETE "$studio/history/$id" || true
 done
+
+# Every clip plays at the same loudness, a teacher's recording included. The spoken part is measured without its
+# silence; a clip more than 1 dB from the target is written again with the gain it needs, kept under clipping.
+shopt -s nullglob
+for f in audio/en/*.m4a audio/fr/*.m4a audio/es/*.m4a audio/sounds/*.m4a; do
+  read -r mean peak < <(ffmpeg -nostdin -hide_banner -nostats -i "$f" \
+    -af silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_threshold=-45dB,volumedetect -f null - 2>&1 |
+    rg -o '(mean|max)_volume: (-?[0-9.]+)' -r '$2' | tr '\n' ' '; echo)
+  gain=$(jq -n --argjson mean "$mean" --argjson peak "$peak" '[-20 - $mean, -1 - $peak] | min | . * 10 | round / 10')
+  jq -ne --argjson g "$gain" '$g > -1 and $g < 1' >/dev/null && continue
+  ffmpeg -nostdin -loglevel error -y -i "$f" -af "volume=${gain}dB" -c:a aac -b:a 64k "$f.level.m4a"
+  mv "$f.level.m4a" "$f"
+done
+
+fd -e m4a . audio/sounds -x basename {} .m4a | jq -Rn '[inputs] | sort' > audio/sounds/index.json

@@ -29,7 +29,7 @@ colors:
 typography:
   strip-word:
     fontFamily: "Andika, sans-serif"
-    fontSize: "5.1cqw"
+    fontSize: "4.6cqw"
     fontWeight: 700
     lineHeight: "8cqw"
   strip-sub:
@@ -133,9 +133,8 @@ A warm cardboard and cream-paper neutral set under saturated primary constructio
 
 ### Hierarchy
 
-- **Strip word** (700, 5.1cqw, line-height 8cqw): the English word and its -ing form on the sentence strip.
-- **Strip sub** (400, 3.1cqw, line-height 1, Pencil Blue): the French or Spanish word.
-- **Tag label** (700, clamp(13px, 1.3cqw, 22px)): the language name on the language tag.
+- **Strip word** (700, 4.6cqw, line-height 8cqw): the English word and its -ing form on the sentence strip.
+- **Strip sub** (400, 3.1cqw, line-height 1, Pencil Blue): the French or Spanish word, shown only when a grown-up has set a home language.
 - **Sign letter** (700, 84px in scene units): the four letters of the hanging "park" sign, each in its own paper colour.
 
 ### Type Rules
@@ -146,7 +145,7 @@ A warm cardboard and cream-paper neutral set under saturated primary constructio
 
 One 16:10 stage (width min(100vw, 160dvh)), centred on the mat, set as a container (container-type: inline-size). The scene is a single SVG on a 1600 by 1000 viewBox. Strip and tags use cqw so they scale with the box.
 
-The strip sits top centre on the box rim at 1.7cqw from the top, tilted -1.2deg, with a minimum width of 32cqw so it does not resize between a verb and its -ing form. Tags sit on the walls: language left (2.7cqw, 23cqw), Find it right (16cqw), calm right (30cqw). In a portrait orientation the stage rotates 90deg and fills the screen, so the box lies on its side.
+The strip sits top centre on the box rim at 1.7cqw from the top, tilted -1.2deg, with a minimum width of 32cqw so it does not resize between a verb and its -ing form. Tags sit on the walls: Read it left (2.7cqw, 23cqw), next box left (37cqw), Find it right (16cqw), calm right (30cqw). In a portrait orientation the stage rotates 90deg and fills the screen, so the box lies on its side.
 
 The scene reads back wall, then side walls, then floor in perspective. Seven puppets stand on the floor, each in a slot cut in the floor unless it is free (hide, swim).
 
@@ -183,11 +182,19 @@ One template builds all seven children in JavaScript, so every child has the sam
 
 ### Sentence Strip
 
-A cream paper strip with a primary handwriting ruling: blue head line and base line (#3d7bc4, .16cqw) and a red dashed midline (#d8473a, .13cqw). Masking tape (#ead9a2d9) holds both ends. It stays hidden until the first touch. It enters by dropping in from above and tilting (tape animation, .45s). The word fades in over 150ms.
+A cream paper strip with a primary handwriting ruling: blue head line and base line (#3d7bc4, .16cqw) and a red dashed midline (#d8473a, .13cqw). Masking tape (#ead9a2d9) holds both ends. It stays hidden until the first touch. It enters by dropping in from above and tilting (tape animation, .45s). Each line fades in over 150ms. A line is a word, its -ing form, or a short sentence. A sight word in a sentence is plain ink and is a button that speaks the word.
+
+### Sound Tiles
+
+The scene's word is laid on the strip as scraps of construction paper, one scrap per sound, the way a child lays out cut letters. The colour carries the sound class and nothing else: Marker Yellow (#f6c531) for a vowel sound, Lens Blue (#bfe1f6) for a consonant sound, plain grey paper (#e6e2d8, grey letter) for a silent letter. Scraps are cut crooked (two clip-path quadrilaterals) and tilted between -1.4deg and 1.6deg, with one cast shadow under the whole word. While the word is spoken, each scrap is picked up in turn, left to right (.5s, .16s apart). In calm mode the scraps stay down. A scrap is a button and speaks its sound when a recording exists; without one it is disabled and keeps full ink.
+
+### Heart Mark
+
+A red paper heart (#d8473a, an angular ten-point polygon, 1.5cqw) sits above the part of a word that breaks the letter-sound rules. It marks one spelling, never a whole word.
 
 ### Paper Tags
 
-Three tags: language (blue speech-bubble), Find it (magnifier), calm (orange snail). Each is a cream paper square (8.4cqw, aspect 1:1.08) with a tape strip, tilted a few degrees. Pressed state (aria-pressed true) turns the paper marker yellow and straightens the tag. Focus is a dashed cream outline (.35cqw, offset .5cqw). Transition: rotate .2s and background-color .2s, cubic-bezier(.16, 1, .3, 1).
+Four tags: Read it (a scrap of the ruled strip with three sound tiles), next box (two stacked cardboard boxes with an ink arrow), Find it (magnifier), calm (orange snail). The next-box tag is not a toggle and has no pressed state. Each is a cream paper square (8.4cqw, aspect 1:1.08) with a tape strip, tilted a few degrees. Pressed state (aria-pressed true) turns the paper marker yellow and straightens the tag. Focus is a dashed cream outline (.35cqw, offset .5cqw). Transition: rotate .2s and background-color .2s, cubic-bezier(.16, 1, .3, 1).
 
 ### Focus Ring on Cutouts
 
@@ -211,6 +218,7 @@ Motion lives with the words. Each word has one named keyframe set, started by ad
 - **Do** build a new child from the puppet template; set only position, scale, --skin, --shirt, --pants, --hair and data-hair.
 - **Do** put one motion on one word. Start it with .go and let it end by itself at the rest pose.
 - **Do** keep text in Andika, and put new words on the sentence strip.
+- **Do** give a sound tile its colour from the sound class only: yellow vowel, blue consonant, grey silent.
 - **Do** add a calm-mode nod for any new motion, through the [data-calm] rule.
 - **Do** make every target word a role="button" cutout with its word as its name.
 
@@ -221,3 +229,5 @@ Motion lives with the words. Each word has one named keyframe set, started by ad
 - **Don't** add a score, a fail sound or a reward effect.
 - **Don't** use a shadow in any hue except warm brown, or in any direction except down and right.
 - **Don't** use a second typeface.
+- **Don't** draw the sounds as outlined boxes or a table. They are loose paper scraps.
+- **Don't** put a heart on a whole word, or on a spelling that follows a rule the child will meet later.

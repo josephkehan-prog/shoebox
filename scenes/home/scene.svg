@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="group" aria-label="A home built inside a shoebox, with a door, a window, a fridge, a couch and a family">
+<defs>
+  <!-- paper cutout: white cut margin, grey cut edge, cast shadow on the box -->
+  <filter id="paper" x="-30%" y="-20%" width="165%" height="145%" color-interpolation-filters="sRGB">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="m"/>
+    <feFlood flood-color="#fbf8f0"/><feComposite in2="m" operator="in" result="margin"/>
+    <feMorphology in="SourceAlpha" operator="dilate" radius="6.2" result="e"/>
+    <feFlood flood-color="#8d8376"/><feComposite in2="e" operator="in" result="edge"/>
+    <feGaussianBlur in="e" stdDeviation="5"/><feOffset dx="11" dy="13" result="b"/>
+    <feFlood flood-color="#2b1d0e" flood-opacity=".38"/><feComposite in2="b" operator="in" result="shadow"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="edge"/><feMergeNode in="margin"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <!-- cut straight from coloured paper: a shadow and no white margin -->
+  <filter id="cut" x="-10%" y="-20%" width="125%" height="150%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dx="9" dy="10" result="b"/>
+    <feFlood flood-color="#2b1d0e" flood-opacity=".38"/><feComposite in2="b" operator="in"/>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <!-- a stick puppet shows only above its slot in the floor -->
+  <clipPath id="slot"><rect x="-700" y="-600" width="1400" height="610"/></clipPath>
+  <!-- construction-paper tooth on the flat sheets -->
+  <filter id="tooth" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .17  0 0 0 0 .12  0 0 0 0 .07  0 0 0 .6 -.2"/></filter>
+  <clipPath id="waterline"><rect x="0" y="921" width="700" height="80"/></clipPath>
+  <pattern id="flute" width="14" height="24" patternUnits="userSpaceOnUse"><rect width="14" height="24" fill="#cfa676"/><path d="M0 12Q3.5 1 7 12T14 12" fill="none" stroke="#9a7447" stroke-width="2.2"/><path d="M0 2.5H14M0 21.5H14" stroke="#b08655" stroke-width="2"/></pattern>
+  <pattern id="flute-side" width="14" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(90)"><rect width="14" height="24" fill="#cfa676"/><path d="M0 12Q3.5 1 7 12T14 12" fill="none" stroke="#9a7447" stroke-width="2.2"/><path d="M0 2.5H14M0 21.5H14" stroke="#b08655" stroke-width="2"/></pattern>
+  <linearGradient id="ceil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bb8f60"/><stop offset="1" stop-color="#8d6841"/></linearGradient>
+  <linearGradient id="wall-l" x1="0" x2="1"><stop offset="0" stop-color="#c99d6d"/><stop offset="1" stop-color="#a47b4f"/></linearGradient>
+  <linearGradient id="wall-r" x1="1" x2="0"><stop offset="0" stop-color="#b98d5e"/><stop offset="1" stop-color="#91693d"/></linearGradient>
+</defs>
+
+<!-- the box -->
+<rect x="200" y="120" width="1200" height="570" fill="#a57c50"/>
+<polygon points="28,24 1572,24 1400,120 200,120" fill="url(#ceil)"/>
+<polygon points="28,24 200,120 200,690 28,976" fill="url(#wall-l)"/>
+<polygon points="1572,24 1400,120 1400,690 1572,976" fill="url(#wall-r)"/>
+<polygon points="200,690 1400,690 1572,976 28,976" fill="#b58a5a"/>
+
+<!-- back wall: yellow paper with glued stripes, a baseboard, things hung on thread -->
+<polygon points="211,130 1392,127 1389,664 209,661" fill="#f6c531"/>
+<rect x="28" y="24" width="1544" height="586" filter="url(#tooth)" pointer-events="none"/>
+<polygon points="261,130 313,129 317,661 264,662" fill="#fad65e"/><polygon points="385,132 429,127 432,663 389,659" fill="#fad65e"/><polygon points="600,132 657,128 657,661 600,661" fill="#fad65e"/><polygon points="790,131 838,130 841,660 793,659" fill="#fad65e"/><polygon points="1012,129 1073,127 1077,662 1015,661" fill="#fad65e"/><polygon points="1118,132 1157,129 1162,661 1120,658" fill="#fad65e"/><polygon points="1296,133 1349,128 1355,663 1299,659" fill="#fad65e"/>
+<g filter="url(#cut)"><path d="M305 92 306 244" stroke="#f3ead7" stroke-width="3.5" fill="none"/><polygon points="300,240 312,237 316,246 297,248" fill="#d4ad3c"/><polygon points="281,248 330,247 352,305 264,311" fill="#e86a92"/><polygon points="275,279 339,279 346,293 269,295" fill="#fbf8f0"/></g>
+<g filter="url(#cut)"><path d="M1215 98 1216 187" stroke="#f3ead7" stroke-width="3" fill="none"/><polygon points="1215,185 1220,195 1237,197 1224,206 1229,224 1215,216 1202,221 1203,207 1194,199 1208,196" fill="#d8473a"/></g><g filter="url(#cut)"><path d="M1280 98 1281 240" stroke="#f3ead7" stroke-width="3" fill="none"/><polygon points="1279,234 1286,253 1306,254 1293,266 1295,282 1280,273 1263,284 1268,267 1255,254 1272,252" fill="#d8473a"/></g><g filter="url(#cut)"><path d="M1342 98 1343 172" stroke="#f3ead7" stroke-width="3" fill="none"/><polygon points="1340,167 1348,180 1359,181 1349,190 1354,203 1340,198 1330,206 1333,192 1322,181 1335,179" fill="#d8473a"/></g>
+<polygon points="200,645 420,640 701,650 1000,642 1248,648 1398,639 1399,690 201,691" fill="#8a4b2a"/>
+
+<!-- floor: wood-brown paper with plank seams -->
+<polygon points="216,693 1386,691 1556,974 46,975" fill="#d99a55"/>
+<polygon points="259,694 261,694 108,974 98,975" fill="#b57a3a"/><polygon points="419,694 421,694 314,976 306,975" fill="#b57a3a"/><polygon points="578,694 582,694 549,848 541,848" fill="#b57a3a"/><polygon points="738,694 742,695 733,848 727,848" fill="#b57a3a"/><polygon points="897,695 902,695 932,975 925,976" fill="#b57a3a"/><polygon points="1058,694 1062,694 1106,847 1097,849" fill="#b57a3a"/><polygon points="1217,695 1222,695 1346,975 1338,975" fill="#b57a3a"/><polygon points="1348,695 1353,694 1441,849 1433,849" fill="#b57a3a"/><rect x="28" y="610" width="1544" height="366" filter="url(#tooth)" pointer-events="none"/>
+
+<g data-word="door" class="cutout" transform="translate(298 690) scale(.94 1)"><g class="move">
+<polygon points="-68,2 -65,-342 71,-340 73,2" fill="#34285f"/><polygon points="-61,0 68,0 59,-23 -51,-21" fill="#f6c531"/>
+<g filter="url(#paper)"><path fill-rule="evenodd" fill="#fbf8f0" d="M-83 0L-81 -358L87 -353L88 0Z M-63 -2L-62 -336L67 -336L69 -1Z"/></g>
+<g class="dleaf"><g filter="url(#cut)"><polygon points="-65,-1 -62,-337 66,-334 67,-1" fill="#d8473a"/><polygon points="-43,-313 45,-317 48,-205 -44,-198" fill="#b83a2e"/><polygon points="-45,-176 50,-179 48,-31 -44,-27" fill="#b83a2e"/><circle cx="52" cy="-166" r="8" fill="#d4ad3c" stroke="#7d6117" stroke-width="2"/></g></g>
+</g></g>
+<g data-word="refrigerator" class="cutout" transform="translate(484 690) scale(.9 1)"><g class="move">
+<g filter="url(#paper)"><polygon points="-71,1 -69,-407 69,-411 72,0" fill="#fbf8f0"/><polygon points="-58,-10 -57,-397 58,-397 59,-9" fill="#fdf0b0"/>
+<polygon points="-56,-318 59,-317 57,-311 -56,-310" fill="#b9b09c"/><polygon points="-58,-208 58,-208 58,-200 -56,-200" fill="#b9b09c"/><polygon points="-58,-105 57,-104 59,-95 -58,-97" fill="#b9b09c"/>
+<polygon points="-45,-318 -19,-319 -18,-377 -27,-389 -45,-375" fill="#2e6fbd"/><polygon points="-46,-373 -26,-389 -17,-377" fill="#fbf8f0"/>
+<polygon points="38,-336 31,-324 19,-322 8,-329 8,-342 16,-351 26,-354 34,-347" fill="#d8473a"/><polygon points="24,-356 34,-366 36,-354" fill="#3f9447"/>
+<polygon points="-44,-207 16,-211 22,-246" fill="#f6c531"/><polygon points="46,-225 40,-215 29,-211 21,-218 19,-232 24,-241 32,-242 43,-235" fill="#3f9447"/>
+<polygon points="-41,-103 9,-107 10,-151 -38,-147" fill="#ef8a2b"/><polygon points="44,-119 37,-109 31,-107 22,-112 20,-125 24,-141 35,-140 43,-134" fill="#7b4fa3"/>
+</g>
+<g class="fdoor"><g filter="url(#paper)"><polygon points="-70,-1 -69,-408 70,-412 71,0" fill="#fbf8f0"/>
+<polygon points="-69,-303 70,-307 72,-297 -68,-296" fill="#8d8376"/>
+<polygon points="51,-388 59,-389 58,-322 50,-322" fill="#d8473a"/><polygon points="49,-282 58,-283 57,-149 50,-150" fill="#d8473a"/>
+<polygon points="-52,-245 -15,-251 -10,-213 -49,-208" fill="#bfe1f6"/><polygon points="-24,-232 -27,-224 -35,-225 -41,-231 -38,-236 -33,-241 -24,-238" fill="#f6c531"/>
+<polygon points="-29,-369 -32,-363 -40,-363 -48,-364 -50,-372 -47,-380 -38,-383 -32,-377" fill="#e86a92"/><polygon points="-5,-381 -3,-370 7,-370 0,-363 1,-355 -7,-360 -14,-356 -13,-364 -18,-370 -9,-371" fill="#f6c531"/><polygon points="33,-261 28,-253 20,-254 13,-256 12,-266 17,-271 22,-273 30,-268" fill="#2e6fbd"/>
+<polygon points="-31,-118 21,-123 27,-60 -28,-55" fill="#fbf8f0"/><polygon points="-24,-111 15,-116 17,-90 -23,-87" fill="#58aee0"/><polygon points="-23,-87 18,-91 20,-67 -21,-63" fill="#56a546"/>
+</g></g>
+</g></g>
+<g data-word="window" class="cutout" transform="translate(684 300)"><g class="move">
+<g filter="url(#paper)"><polygon points="-104,-104 102,-108 106,100 -103,105" fill="#fbf8f0"/>
+<polygon points="-92,-92 -7,-96 -5,-8 -90,-5" fill="#58aee0"/><polygon points="8,-95 93,-91 93,-7 8,-8" fill="#58aee0"/><polygon points="-92,5 -6,7 -6,91 -90,92" fill="#7cc4ee"/><polygon points="9,8 93,7 93,93 6,90" fill="#7cc4ee"/>
+<polygon points="46,-51 36,-41 25,-38 16,-42 7,-53 12,-66 17,-75 30,-74 44,-65" fill="#f6c531"/><polygon points="-31,49 -36,58 -50,57 -70,53 -72,46 -64,40 -48,37 -30,43" fill="#fdfdfb"/><polygon points="-14,41 -21,50 -31,52 -44,45 -46,40 -41,31 -29,30 -15,34" fill="#fdfdfb"/>
+<polygon points="-122,99 121,96 127,119 -128,122" fill="#7a4a2a"/></g>
+<polygon points="-122,-124 121,-127 122,-117 -120,-114" fill="#d4ad3c"/>
+<g class="cl"><g filter="url(#cut)"><polygon points="-119,-121 -60,-116 -50,29 -72,106 -114,109" fill="#e86a92"/><polygon points="-100,-116 -87,-115 -74,41 -95,99 -109,99" fill="#c9547a"/></g></g>
+<g class="cr"><g filter="url(#cut)"><polygon points="119,-119 64,-118 52,28 72,106 117,110" fill="#e86a92"/><polygon points="99,-115 86,-115 73,39 95,98 108,101" fill="#c9547a"/></g></g>
+</g></g>
+<g data-word="television" class="cutout" transform="translate(978 392)"><g class="move">
+<g class="ant l"><g filter="url(#cut)"><polygon points="-8,-74 -1,-75 -50,-146 -58,-144" fill="#2b2622"/><polygon points="-46,-149 -50,-142 -59,-143 -63,-151 -57,-157 -48,-155" fill="#d4ad3c"/></g></g>
+<g class="ant r"><g filter="url(#cut)"><polygon points="8,-74 1,-76 52,-142 60,-140" fill="#2b2622"/><polygon points="63,-145 59,-139 52,-140 48,-148 52,-153 61,-153" fill="#d4ad3c"/></g></g>
+<g filter="url(#cut)"><polygon points="-114,-78 116,-82 119,78 -116,79" fill="#2b2622"/><polygon points="-97,-60 81,-62 85,59 -99,61" fill="#3b3631"/>
+<g class="bars"><polygon points="-97,-57 -69,-58 -66,58 -99,60" fill="#fbf8f0" class="bar"/><polygon points="-68,-58 -40,-58 -39,58 -68,61" fill="#f6c531" class="bar"/><polygon points="-35,-58 -9,-59 -8,59 -40,58" fill="#58aee0" class="bar"/><polygon points="-7,-59 20,-58 23,58 -9,58" fill="#56a546" class="bar"/><polygon points="23,-58 51,-59 53,58 23,60" fill="#e86a92" class="bar"/><polygon points="52,-57 81,-58 81,57 51,58" fill="#d8473a" class="bar"/></g>
+<polygon points="91,-55 108,-57 107,-7 91,-5" fill="#4a443f"/><polygon points="107,-30 103,-24 97,-25 94,-31 98,-35 104,-35" fill="#d8473a"/><polygon points="105,-11 101,-7 96,-8 96,-12 98,-17 102,-16" fill="#f6c531"/><polygon points="94,20 108,20 108,22 94,22" fill="#d4ad3c"/><polygon points="94,30 108,30 108,32 94,32" fill="#d4ad3c"/><polygon points="94,40 108,40 108,42 94,42" fill="#d4ad3c"/></g>
+<path d="M-142 -92 -100 -80 -112 -58 -148 -66Z M120 -90 156 -96 160 -66 124 -62Z M-136 52 -96 58 -102 84 -140 76Z" fill="#ead9a2" fill-opacity=".85"/>
+</g></g>
+<g data-word="bed" class="cutout" transform="translate(1258 690)"><g class="move">
+<g filter="url(#cut)"><polygon points="-126,-208 122,-214 127,-25 -121,-16" fill="#7a4a2a"/><polygon points="-106,-193 103,-201 106,-122 -104,-115" fill="#965d33"/></g>
+<g class="pil p1"><g filter="url(#paper)"><polygon points="-103,-182 -16,-185 -9,-126 -108,-121" fill="#fbf8f0"/></g></g>
+<g class="pil p2"><g filter="url(#paper)"><polygon points="9,-185 100,-181 104,-126 5,-118" fill="#fbf8f0"/></g></g>
+<g filter="url(#cut)"><polygon points="-128,-130 124,-136 132,-38 -130,-33" fill="#2e6fbd"/><polygon points="-127,-131 125,-136 126,-112 -129,-108" fill="#fbf8f0"/><polygon points="-113,-61 -93,-95 -71,-61" fill="#f6c531"/><polygon points="-71,-61 -52,-95 -32,-62" fill="#f6c531"/><polygon points="-32,-63 -12,-96 7,-62" fill="#f6c531"/><polygon points="8,-61 27,-96 49,-61" fill="#f6c531"/><polygon points="48,-61 69,-97 88,-62" fill="#f6c531"/><polygon points="88,-62 109,-97 127,-61" fill="#f6c531"/>
+<polygon points="-133,-57 128,-60 131,-17 -136,-13" fill="#7a4a2a"/><polygon points="-126,-13 -104,-14 -105,2 -126,1" fill="#5c3519"/><polygon points="105,-13 127,-15 126,1 103,2" fill="#5c3519"/></g>
+</g></g>
+<g data-word="rug" class="cutout" transform="translate(955 968) scale(1.08 .86)"><g class="move"><g filter="url(#cut)">
+<polygon points="-125,-116 -126,-100 -149,-107" fill="#f6c531"/><polygon points="-131,-98 -132,-79 -156,-87" fill="#f6c531"/><polygon points="-138,-79 -137,-61 -162,-66" fill="#f6c531"/><polygon points="-143,-57 -144,-40 -168,-49" fill="#f6c531"/><polygon points="-150,-39 -149,-21 -171,-28" fill="#f6c531"/><polygon points="-156,-19 -155,-2 -176,-9" fill="#f6c531"/><polygon points="126,-117 126,-100 147,-108" fill="#f6c531"/><polygon points="133,-98 131,-79 155,-91" fill="#f6c531"/><polygon points="138,-77 138,-60 162,-67" fill="#f6c531"/><polygon points="144,-57 144,-40 164,-51" fill="#f6c531"/><polygon points="149,-39 150,-21 172,-33" fill="#f6c531"/><polygon points="154,-18 155,-1 178,-10" fill="#f6c531"/>
+<polygon points="-124,-120 126,-119 162,-4 -158,1" fill="#2e6fbd"/><polygon points="-109,-102 107,-105 140,-14 -138,-14" fill="#fbf8f0"/><polygon points="-96,-96 95,-98 122,-20 -119,-22" fill="#e86a92"/>
+<polygon points="-11,-90 38,-60 -3,-27 -59,-57" fill="#f6c531"/><polygon points="-3,-76 18,-60 -1,-42 -26,-58" fill="#d8473a"/>
+<polygon points="-101,-88 -81,-91 -87,-41 -108,-33" fill="#7b4fa3"/><polygon points="100,-91 81,-87 89,-38 112,-33" fill="#7b4fa3"/>
+</g></g></g>
+<g data-word="chair" class="cutout" transform="translate(250 898)"><g class="move"><g filter="url(#cut)">
+<polygon points="-35,-79 -26,-81 -25,-23 -34,-22" fill="#2f7d3a"/><polygon points="26,-81 33,-80 34,-22 27,-23" fill="#2f7d3a"/>
+<polygon points="-46,-195 -33,-194 -33,-83 -49,-85" fill="#2f7d3a"/><polygon points="33,-195 48,-195 50,-84 37,-84" fill="#2f7d3a"/>
+<polygon points="-45,-189 49,-189 49,-169 -46,-167" fill="#3f9447"/><polygon points="-48,-151 50,-153 49,-133 -48,-133" fill="#3f9447"/><polygon points="-49,-117 50,-117 51,-99 -48,-95" fill="#3f9447"/>
+<polygon points="-57,-92 57,-95 67,-78 -67,-73" fill="#6dbb5b"/><polygon points="-67,-76 65,-79 65,-61 -65,-59" fill="#3f9447"/>
+<polygon points="-62,-61 -46,-62 -48,0 -63,0" fill="#2f7d3a"/><polygon points="47,-61 61,-62 64,0 48,-1" fill="#2f7d3a"/>
+</g></g></g>
+<g data-word="table" class="cutout" transform="translate(458 892) scale(1 1.2)"><g class="move"><g filter="url(#cut)">
+<polygon points="-99,-80 -87,-79 -87,-28 -100,-28" fill="#27589a"/><polygon points="88,-79 102,-79 103,-29 89,-28" fill="#27589a"/>
+<polygon points="-121,-124 115,-128 129,-103 -129,-100" fill="#5b97dd"/><polygon points="-127,-101 127,-107 125,-81 -127,-78" fill="#2e6fbd"/>
+<polygon points="-120,-79 -100,-78 -102,0 -122,0" fill="#2e6fbd"/><polygon points="102,-80 123,-80 124,1 103,0" fill="#2e6fbd"/>
+</g>
+<g class="it i1"><g filter="url(#paper)"><polygon points="-84,-129 -26,-132 -19,-121 -89,-120" fill="#fbf8f0"/></g><g filter="url(#cut)"><polygon points="-41,-144 -47,-136 -55,-133 -64,-138 -68,-147 -63,-155 -52,-157 -42,-154" fill="#d8473a"/><polygon points="-54,-158 -48,-168 -44,-160" fill="#2f7d3a"/></g></g>
+<g class="it i2"><g filter="url(#cut)"><polygon points="17,-127 47,-130 44,-164 20,-163" fill="#f6c531"/><path d="M30 -163 28 -196M36 -163 44 -194" stroke="#2f7d3a" stroke-width="3" fill="none"/><polygon points="37,-203 33,-194 24,-195 15,-201 20,-208 26,-214 34,-211" fill="#e86a92"/><polygon points="54,-200 49,-191 43,-192 36,-197 36,-206 44,-209 51,-206" fill="#d8473a"/></g></g>
+<g class="it i3"><g filter="url(#cut)"><polygon points="68,-128 100,-129 97,-146 70,-145" fill="#fbf8f0"/><polygon points="98,-143 108,-141 106,-130 98,-132" fill="#fbf8f0"/></g></g>
+</g></g>
+<g data-word="couch" class="cutout" transform="translate(962 890)"><g class="move"><g filter="url(#cut)">
+<polygon points="-137,-9 -116,-10 -116,5 -138,3" fill="#5c3519"/><polygon points="116,-11 138,-10 138,3 116,4" fill="#5c3519"/>
+<polygon points="-118,-168 114,-172 120,-67 -124,-62" fill="#7b4fa3"/><polygon points="-149,-122 -112,-124 -107,-9 -152,-8" fill="#5e3a85"/><polygon points="111,-123 149,-119 153,-8 107,-10" fill="#5e3a85"/>
+<polygon points="-112,-63 111,-66 113,-13 -112,-13" fill="#6a4192"/>
+<g class="cush"><g><polygon points="-108,-80 -3,-83 0,-45 -109,-44" fill="#9467c0"/></g></g><g class="cush"><g><polygon points="3,-82 109,-80 107,-45 5,-46" fill="#9467c0"/></g></g>
+<g class="pil p1"><g><polygon points="-102,-127 -63,-134 -55,-91 -100,-86" fill="#e86a92"/></g></g><g class="pil p2"><g><polygon points="59,-130 100,-122 92,-85 53,-91" fill="#f6c531"/></g></g>
+</g></g></g>
+<g data-word="mom" class="cutout kid" transform="translate(690 932) scale(1.2)" style="--skin:#c98d5e;--shirt:#e86a92;--pants:#2e6fbd;--hair:#2a1c14" data-hair="1"></g>
+<g data-word="dad" class="cutout kid" transform="translate(1272 950) scale(1.3)" style="--skin:#8d5a3b;--shirt:#3f9447;--pants:#2b3a67;--hair:#1f1713" data-hair="0"></g>
+
+<!-- corrugated front edge of the box -->
+<rect width="1600" height="24" fill="url(#flute)"/><rect y="976" width="1600" height="24" fill="url(#flute)"/>
+<rect y="24" width="28" height="952" fill="url(#flute-side)"/><rect x="1572" y="24" width="28" height="952" fill="url(#flute-side)"/>
+</svg>

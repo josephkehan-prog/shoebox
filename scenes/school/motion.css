@@ -1,0 +1,93 @@
+/* The school's poses and motions. One motion per word, started by .go; each ends by itself at the rest pose. */
+/* long enough that a lifted or hopping puppet keeps its stick in the slot */
+.kid .stick { height: 130px; }
+
+/* Positive turns a limb in across the body, negative turns it out. */
+[data-word=teacher] .arm.l { --r: -150deg; } [data-word=teacher] .arm.r { --r: 12deg; }
+[data-word=read] .arm { --r: 38deg; }
+[data-word=write] .arm.l { --r: -86deg; } [data-word=write] .arm.r { --r: 8deg; }
+[data-word=friend] .kid:nth-of-type(1) .arm.r, [data-word=friend] .kid:nth-of-type(2) .arm.l { --r: -62deg; }
+[data-word=friend] .kid:nth-of-type(1) .arm.l, [data-word=friend] .kid:nth-of-type(2) .arm.r { --r: -14deg; }
+
+/* these turn about the hinge, the spine, the base or the pivot of the thing */
+.flap { transform-origin: 0 -82px; }
+.cover { transform-origin: -4px 0; }
+.lean { transform-origin: 0 0; }
+[data-word=read] .flap { transform-origin: 0 0; }
+.pen { transform-origin: -108px 3px; }
+.cap { transform-origin: 50px 0; }
+
+.chalk, .line, .scrib { stroke-dasharray: 1; }
+
+/* both start and end at the rest pose, so a limb never snaps */
+@keyframes swing { 25% { transform: rotate(var(--a)); } 75% { transform: rotate(var(--b)); } }
+@keyframes reach { 12% { transform: rotate(var(--a)); } 52% { transform: rotate(var(--b)); } }
+@keyframes lift { 40% { transform: translateY(-16px); } }
+@keyframes bounce { 40% { transform: translateY(-22px); } }
+@keyframes hop {
+  12% { transform: scaleY(.94); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  52% { transform: translateY(-46px); animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
+  92% { transform: scaleY(.96); }
+}
+@keyframes lean-in { 50% { transform: rotate(var(--lean)); } }
+@keyframes flip {
+  40% { transform: scaleX(-1); opacity: 1; }
+  55% { transform: scaleX(-1); opacity: 0; }
+  56% { transform: none; opacity: 0; }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes spin { to { transform: rotate(720deg); } }
+@keyframes flutter { 30% { transform: translateY(-16px) rotate(-6deg); } 65% { transform: translateY(-8px) rotate(4deg); } }
+@keyframes grow { from { transform: scaleY(.08); } }
+@keyframes open { 30%, 70% { transform: scaleX(.14); } }
+@keyframes drawer { 30%, 70% { transform: translate(14px, 24px) scale(1.05); } }
+@keyframes pop { 30%, 60% { transform: translate(30px, -46px) rotate(16deg); } }
+@keyframes peek { 35%, 65% { transform: translateY(-38px); } }
+@keyframes flap { 35%, 65% { transform: scaleY(.1); } }
+@keyframes write { 50% { transform: rotate(5deg); } }
+@keyframes scribble { 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
+@keyframes tilt { 25% { transform: rotate(-12deg); } 75% { transform: rotate(10deg); } }
+
+[data-word=teacher].go .arm.l { animation: swing .7s ease-in-out 3; --a: -134deg; --b: -158deg; }
+
+[data-word=class].go .doll { animation: bounce .5s ease-out; animation-delay: calc(var(--i) * .14s); }
+
+/* the classroom is the rug with everything on it */
+[data-word=classroom].go .move,
+[data-word=classroom].go ~ [data-word] .move { animation: lift .5s ease-out 2; }
+[data-word=classroom].go ~ [data-word=desk] .move { animation-delay: .1s; }
+[data-word=classroom].go ~ [data-word=friend] .move { animation-delay: .1s; }
+
+[data-word=read] { --lean: 3deg; }
+[data-word=read].go .move { animation: lean-in 2.8s ease-in-out; }
+[data-word=read].go .bk { animation: scribble 2.8s ease-in-out; }
+[data-word=read].go .flap { animation: flip 1.4s ease-in-out 2; }
+
+[data-word=write].go .arm.l { animation: swing .24s ease-in-out 10; --a: -80deg; --b: -94deg; }
+[data-word=write].go .move { animation: write 2.4s ease-in-out; }
+
+[data-word=paper].go .move { animation: flutter 1.1s ease-in-out; }
+[data-word=book].go .cover { animation: open 2s ease-in-out; }
+[data-word=math].go .dot { animation: bounce .45s ease-out; animation-delay: calc(var(--i) * .15s); }
+[data-word=pencil].go .pen { animation: write .22s ease-in-out 7; }
+[data-word=pencil].go .line { animation: draw 1.6s linear backwards; }
+[data-word=desk].go .drawer { animation: drawer 1.8s ease-in-out; }
+[data-word=chart].go .bar { animation: grow .8s cubic-bezier(.16, 1, .3, 1) backwards; animation-delay: calc(var(--i) * .15s); }
+[data-word=board].go .chalk { animation: draw 1s ease-out backwards; }
+[data-word=board].go .chalk:nth-of-type(2) { animation-delay: .5s; }
+[data-word=board].go .chalk:nth-of-type(3) { animation-delay: .9s; }
+[data-word=board].go .chalk:nth-of-type(4) { animation-delay: 1.4s; }
+[data-word=board].go .chalk:nth-of-type(5) { animation-delay: 2s; }
+[data-word=clock].go .minute { animation: spin 2.8s ease-in-out; }
+[data-word=backpack].go .flap { animation: flap 1.6s ease-in-out; }
+[data-word=folder].go .sheet { animation: peek 1.6s ease-in-out; }
+[data-word=marker].go .cap { animation: pop 1.8s ease-in-out; }
+[data-word=crayon].go .lean { animation: tilt 1.4s ease-in-out; }
+[data-word=crayon].go .scrib { animation: draw 1.4s linear backwards; }
+
+[data-word=friend].go .move { animation: hop .8s linear 2; }
+[data-word=friend].go .kid:nth-of-type(1) .arm.r, [data-word=friend].go .kid:nth-of-type(2) .arm.l { animation: reach .8s ease-in-out 2; --a: -62deg; --b: -128deg; }
+
+/* a prop outside .move keeps its own animation in calm mode unless we stop it */
+[data-calm] [data-word].go .prop.limb, [data-calm] [data-word].go .prop .bk { animation: none; }
+[data-calm] [data-word=classroom].go ~ [data-word] .move { animation: nod .4s ease-out; }

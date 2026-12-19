@@ -5,6 +5,6 @@ serve:
 test:
     node --test
 
-# Rebuild audio/ from js/words.js (macOS only)
+# Build the missing clips in audio/ with the local VoiceStudio app and list the recorded sounds
 audio:
     scripts/make-audio.sh

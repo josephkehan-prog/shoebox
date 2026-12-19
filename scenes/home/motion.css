@@ -1,0 +1,67 @@
+/* The home's poses and motions. One motion per word, started by .go; each ends by itself at the rest pose. */
+[data-word=mom] .arm.l { --r: -4deg; }  [data-word=mom] .arm.r { --r: -8deg; }
+[data-word=dad] .arm { --r: -6deg; }  [data-word=dad] .leg.l { --r: 2deg; }
+
+.dleaf { transform-origin: -64px -170px; }
+.fdoor { transform-origin: -70px -200px; }
+.cl { transform-origin: -120px -118px; }
+.cr { transform-origin: 120px -118px; }
+.ant.l { transform-origin: -4px -75px; }
+.ant.r { transform-origin: 4px -75px; }
+.cush { transform-origin: 0 -46px; }
+.pil { transform-origin: 0 -120px; }
+.it { transform-origin: 0 -125px; }
+
+/* the door and the fridge door swing toward us on their hinge and shut again */
+@keyframes h-open { 30%, 62% { transform: skewY(-6deg) scaleX(.16); } }
+@keyframes h-curtain { 34%, 62% { transform: scaleX(2.05); } }
+@keyframes h-ear-l { 20% { transform: rotate(-14deg); } 45% { transform: rotate(10deg); } 70% { transform: rotate(-6deg); } }
+@keyframes h-ear-r { 20% { transform: rotate(14deg); } 45% { transform: rotate(-10deg); } 70% { transform: rotate(6deg); } }
+@keyframes h-bar { 20% { fill: #fbf8f0; } 40% { fill: #d8473a; } 60% { fill: #2e6fbd; } 80% { fill: #f6c531; } }
+@keyframes h-bounce {
+  0% { animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  50% { transform: translateY(-34px); animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
+}
+@keyframes h-hop { 40% { transform: translateY(-34px); } }
+@keyframes h-pull { 28%, 52% { transform: translateX(-70px) rotate(-5deg); } 40% { transform: translateX(-70px) rotate(3deg); } 80% { transform: translateX(-14px) rotate(1deg); } }
+@keyframes h-sit { 30% { transform: scaleY(.7); } 55% { transform: scaleY(.92); } 75% { transform: scaleY(.8); } }
+@keyframes h-flap {
+  22% { transform: translateY(-34px) scale(1.04, .8) skewX(-6deg); }
+  44% { transform: translateY(0) scale(.98, 1.08) skewX(5deg); }
+  66% { transform: translateY(-12px) scale(1.01, .94) skewX(-3deg); }
+}
+@keyframes h-wave { 15% { transform: rotate(-150deg); } 30% { transform: rotate(-178deg); } 45% { transform: rotate(-150deg); } 60% { transform: rotate(-178deg); } 75% { transform: rotate(-150deg); } }
+@keyframes h-tilt { 20%, 80% { transform: rotate(2.5deg); } 50% { transform: rotate(-2.5deg); } }
+@keyframes h-open-arms { 25%, 70% { transform: rotate(-100deg); } }
+@keyframes h-laugh { 30% { transform: translateY(-22px); } 60% { transform: translateY(0); } 80% { transform: translateY(-12px); } }
+
+[data-word=door].go .dleaf { animation: h-open 2.6s ease-in-out; }
+[data-word=refrigerator].go .fdoor { animation: h-open 2.6s ease-in-out; }
+[data-word=window].go .cl, [data-word=window].go .cr { animation: h-curtain 2.4s ease-in-out; }
+[data-word=television].go .ant.l { animation: h-ear-l 1.2s ease-in-out; }
+[data-word=television].go .ant.r { animation: h-ear-r 1.2s ease-in-out; }
+[data-word=television].go .bar { animation: h-bar 1.2s linear; }
+[data-word=television].go .bar:nth-child(2) { animation-delay: .08s; }
+[data-word=television].go .bar:nth-child(3) { animation-delay: .16s; }
+[data-word=television].go .bar:nth-child(4) { animation-delay: .24s; }
+[data-word=television].go .bar:nth-child(5) { animation-delay: .32s; }
+[data-word=television].go .bar:nth-child(6) { animation-delay: .4s; }
+[data-word=bed].go .move { animation: h-bounce .56s linear 3; }
+[data-word=bed].go .pil { animation: h-hop .56s ease-out 3; animation-delay: .05s; }
+[data-word=bed].go .pil.p2 { animation-delay: .12s; }
+[data-word=chair].go .move { animation: h-pull 2s ease-in-out; }
+[data-word=table].go .it { animation: h-hop .6s ease-out; }
+[data-word=table].go .i2 { animation-delay: .15s; }
+[data-word=table].go .i3 { animation-delay: .3s; }
+[data-word=couch].go .cush { animation: h-sit 1.4s ease-in-out; }
+[data-word=couch].go .pil { animation: h-hop .7s ease-out 2; animation-delay: .5s; }
+[data-word=couch].go .pil.p2 { animation-delay: .62s; }
+[data-word=rug].go .move { animation: h-flap 1.5s ease-in-out; }
+[data-word=mom].go .arm.r { animation: h-wave 2s ease-in-out; }
+[data-word=mom].go .move { animation: h-tilt 2s ease-in-out; }
+[data-word=dad].go .arm { animation: h-open-arms 2s ease-in-out; }
+[data-word=dad].go .move { animation: h-laugh 1.2s ease-in-out 2; }
+
+/* the shared calm rule ties in specificity with the rules above and loses on order, so repeat it last */
+[data-calm] [data-word].go .move { animation: nod .4s ease-out; }
+[data-calm] [data-word].go .move * { animation: none; }
