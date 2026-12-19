@@ -50,11 +50,14 @@ The owner asked to de-emphasise French and Spanish. The tag left the stage. A gr
 
 Only a Find it or Read it answer moves a word; a touch in Explore does not. A first-try answer moves it one box up; a miss sends it back to today. Hearing and reading keep separate boxes. The games ask only words the child has touched, so the child sets the size of the set. The day gaps are the builder's choice: Vlach and Sandhofer (2012) support spacing, not these numbers.
 
-## 2026-12-19: the voice is Kokoro, made on this Mac
+## 2026-12-19: the voice is designed, made on this Mac
 
-The owner found the macOS `say` clips robotic. All word, question and sentence clips now come from Kokoro (`mlx-community/Kokoro-82M-bf16`, Apache-2.0 on its model card) through the local VoiceStudio app: voice `af_heart` for English, `ff_siwis` for French, `ef_dora` for Spanish, speed 0.9. `just audio` needs VoiceStudio running. This replaces the `say` entry above; clips are still files.
-`shortcut:` a synthetic voice, checked only for length and loudness, not by ear; `ef_dora` is not a Mexican voice. Record a teacher before a public release.
-OmniVoice was not used: its weights are CC-BY-NC and its licence is not accepted.
+The owner found the macOS `say` clips robotic, then Kokoro "better, not great", and picked by ear a voice designed from a description: Qwen3-TTS VoiceDesign (`mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit`, Apache-2.0 on its model card) through the local VoiceStudio app. The description is in `scripts/make-audio.sh`. `just audio` needs VoiceStudio running; it takes the app's model choice for the run and puts it back. This replaces the `say` entry above; clips are still files.
+
+- The model sometimes talks on after a short word (one take of "arbre" ran 20 s). The script rejects a take that is too long for its text and tries the next seed.
+- The owner asked for one volume. The script cuts the silence at both ends and levels the spoken part of every clip to -20 dB (measured spread after: 2.1 dB).
+- `shortcut:` a synthetic voice, checked for length and loudness, not by ear; a retry uses another seed, so a few clips can sound like a slightly different speaker. Record a teacher before a public release.
+- OmniVoice was not used: its weights are CC-BY-NC and its licence is not accepted.
 
 ## 2026-12-19: single sounds need a person's voice
 
