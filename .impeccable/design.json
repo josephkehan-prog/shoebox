@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T07:33:33.300Z",
+  "title": "Design System: Shoebox",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper Cream",
+        "canonical": "#fbf8f0",
+        "tonalRamp": [
+          "#2b2622",
+          "#5a534b",
+          "#8d8376",
+          "#b8afa2",
+          "#d6cfc2",
+          "#ebe5d8",
+          "#f5f1e6",
+          "#fbf8f0"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink Brown-Black",
+        "canonical": "#2b2622",
+        "tonalRamp": [
+          "#0f0d0b",
+          "#1d1916",
+          "#2b2622",
+          "#463f38",
+          "#625a51",
+          "#82796e",
+          "#a49c91",
+          "#c7c0b6"
+        ]
+      },
+      "mat": {
+        "role": "primary",
+        "displayName": "Mat Green",
+        "canonical": "#17574c",
+        "tonalRamp": [
+          "#06211c",
+          "#0b3a32",
+          "#17574c",
+          "#24705f",
+          "#3a8b78",
+          "#5fa593",
+          "#8cc0b2",
+          "#bcdbd2"
+        ]
+      },
+      "yellow": {
+        "role": "secondary",
+        "displayName": "Marker Yellow",
+        "canonical": "#f6c531",
+        "tonalRamp": [
+          "#5c4608",
+          "#8a6a0b",
+          "#b8900f",
+          "#d9ac1e",
+          "#f6c531",
+          "#f9d661",
+          "#fbe497",
+          "#fdf2cc"
+        ]
+      },
+      "pencil": {
+        "role": "primary",
+        "displayName": "Pencil Blue",
+        "canonical": "#1d4f91",
+        "tonalRamp": [
+          "#0a2142",
+          "#103260",
+          "#1d4f91",
+          "#2f66ae",
+          "#4e82c4",
+          "#7aa3d6",
+          "#a6c1e4",
+          "#d1def0"
+        ]
+      },
+      "cardboard": {
+        "role": "neutral",
+        "displayName": "Cardboard",
+        "canonical": "#cfa676",
+        "tonalRamp": [
+          "#5e4529",
+          "#7b5a35",
+          "#91693d",
+          "#a47b4f",
+          "#b58a5a",
+          "#cfa676",
+          "#e0c19a",
+          "#f0dfc8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "strip-word": {
+        "displayName": "Strip word",
+        "purpose": "English word and -ing form on the sentence strip."
+      },
+      "strip-sub": {
+        "displayName": "Strip sub",
+        "purpose": "Home-language word in Pencil Blue."
+      },
+      "tag-label": {
+        "displayName": "Tag label",
+        "purpose": "Language name on the language tag."
+      },
+      "sign-letter": {
+        "displayName": "Sign letter",
+        "purpose": "Letters of the hanging park sign, one paper colour each."
+      }
+    },
+    "shadows": [
+      {
+        "name": "paper-filter",
+        "value": "#paper: dilate 5 cream margin, dilate 6.2 #8d8376 edge, blur 5 offset 11 13 #2b1d0e at .38",
+        "purpose": "Cream or white paper cutouts and puppets."
+      },
+      {
+        "name": "cut-filter",
+        "value": "#cut: blur 4 offset 9 10 #2b1d0e at .38",
+        "purpose": "Shapes cut straight from coloured paper; no margin."
+      },
+      {
+        "name": "tooth-filter",
+        "value": "#tooth: feTurbulence fractalNoise baseFrequency .85, 2 octaves, seed 7",
+        "purpose": "Paper grain over the sky and floor sheets."
+      },
+      {
+        "name": "strip-and-tag",
+        "value": "drop-shadow(.3cqw .5cqw .35cqw #2b1d0e66)",
+        "purpose": "Sentence strip and tags (tags use .3cqw .45cqw .3cqw)."
+      },
+      {
+        "name": "stage",
+        "value": "drop-shadow(0 1.2cqw 1.4cqw #06211c8c)",
+        "purpose": "The box on the mat."
+      }
+    ],
+    "motion": [
+      {
+        "name": "arrive",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Strip tape-in (.45s), tag rotate (.2s), flower grow (.9s)."
+      },
+      {
+        "name": "swing",
+        "value": "ease-in-out",
+        "purpose": "Limb swings and sways; start and end at rest pose."
+      },
+      {
+        "name": "hop-up",
+        "value": "cubic-bezier(.2, .7, .4, 1)",
+        "purpose": "Rising phase of hop and toss."
+      },
+      {
+        "name": "hop-down",
+        "value": "cubic-bezier(.6, 0, .8, .3)",
+        "purpose": "Falling phase of hop and toss."
+      },
+      {
+        "name": "turn",
+        "value": "cubic-bezier(.4, 0, .2, 1)",
+        "purpose": "Lean flip at the turn of run and walk."
+      },
+      {
+        "name": "word-duration",
+        "value": "run 2.4s, walk 4.2s, jump .62s x3, dance 1s x3, hide 4.2s, swim 3.6s, play .9s x3, swing 3.2s, slide 2s, tree 1.6s, grass 1.2s, flower .9s, park .45s per letter, playground .5s x2, hint .5s x2",
+        "purpose": "One motion per word, started by .go, ended by itself."
+      },
+      {
+        "name": "calm",
+        "value": "nod .4s ease-out (translateY -10px); strip fade .14s",
+        "purpose": "[data-calm] replaces every motion; on by default under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "portrait",
+        "value": "(orientation: portrait) rotates the stage 90deg"
+      },
+      {
+        "name": "stage",
+        "value": "width min(100vw, 160dvh), aspect 16/10"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Sentence Strip",
+      "kind": "custom",
+      "refersTo": "sentence-strip",
+      "description": "Primary-ruled paper strip, taped to the box rim, showing the word.",
+      "html": "<div class=\"ds-strip\"><b>jumping</b><i>sauter</i></div>",
+      "css": ".ds-strip{position:relative;display:flex;align-items:baseline;justify-content:center;gap:24px;height:96px;min-width:380px;padding:0 36px;box-sizing:border-box;rotate:-1.2deg;color:#2b2622;font:700 60px/94px Andika,sans-serif;background:linear-gradient(#3d7bc4,#3d7bc4) 0 14%/100% 2px no-repeat,linear-gradient(#3d7bc4,#3d7bc4) 0 80%/100% 2px no-repeat,repeating-linear-gradient(90deg,#d8473a 0 13px,transparent 13px 22px) 0 47%/100% 1.5px no-repeat,#fbf8f0;filter:drop-shadow(4px 6px 4px #2b1d0e66)}.ds-strip i{font:400 36px/1 Andika,sans-serif;color:#1d4f91}.ds-strip::before,.ds-strip::after{content:\"\";position:absolute;top:-12px;left:-19px;width:60px;height:25px;background:#ead9a2d9;rotate:-7deg}.ds-strip::after{left:auto;right:-19px;rotate:6deg}"
+    },
+    {
+      "name": "Paper Tag",
+      "kind": "button",
+      "refersTo": "paper-tag",
+      "description": "Control taped to a box wall: a coloured paper shape on a cream tag.",
+      "html": "<button class=\"ds-tag\" type=\"button\"><svg viewBox=\"0 0 120 84\" aria-hidden=\"true\"><polygon points=\"4,6 116,3 118,60 62,63 40,82 42,62 3,60\" fill=\"#2e6fbd\"/></svg><span>Español</span></button>",
+      "css": ".ds-tag{position:relative;width:100px;aspect-ratio:1/1.08;display:grid;place-items:center;padding:14px 8px 8px;border:0;border-radius:5px;background:#fbf8f0;color:#fbf8f0;font:700 15px/1 Andika,sans-serif;cursor:pointer;rotate:-5deg;filter:drop-shadow(4px 5px 4px #2b1d0e66);transition:rotate .2s cubic-bezier(.16,1,.3,1),background-color .2s}.ds-tag::before{content:\"\";position:absolute;top:-11px;left:27%;width:46%;height:24px;background:#ead9a2d9;rotate:3deg}.ds-tag svg{grid-area:1/1;width:100%}.ds-tag span{grid-area:1/1;translate:0 -9px}.ds-tag:hover{rotate:-2deg}.ds-tag:active{rotate:0deg}.ds-tag:focus-visible{outline:4px dashed #fbf8f0;outline-offset:6px}.ds-tag[aria-pressed=true]{background:#f6c531;rotate:0deg}"
+    },
+    {
+      "name": "Paper Tag (pressed)",
+      "kind": "button",
+      "refersTo": "paper-tag-pressed",
+      "description": "Pressed tag: marker yellow paper, straightened.",
+      "html": "<button class=\"ds-tag\" type=\"button\" aria-pressed=\"true\"><svg viewBox=\"0 0 120 84\" aria-hidden=\"true\"><polygon points=\"4,6 116,3 118,60 62,63 40,82 42,62 3,60\" fill=\"#2e6fbd\"/></svg><span>Francais</span></button>",
+      "css": ".ds-tag{position:relative;width:100px;aspect-ratio:1/1.08;display:grid;place-items:center;padding:14px 8px 8px;border:0;border-radius:5px;background:#fbf8f0;color:#fbf8f0;font:700 15px/1 Andika,sans-serif;filter:drop-shadow(4px 5px 4px #2b1d0e66)}.ds-tag::before{content:\"\";position:absolute;top:-11px;left:27%;width:46%;height:24px;background:#ead9a2d9;rotate:3deg}.ds-tag svg{grid-area:1/1;width:100%}.ds-tag span{grid-area:1/1;translate:0 -9px}.ds-tag[aria-pressed=true]{background:#f6c531}"
+    },
+    {
+      "name": "Cutout Focus Ring",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Dashed cut-line focus ring on a word cutout: cream stroke under dashed ink.",
+      "html": "<svg class=\"ds-ring\" viewBox=\"0 0 160 100\" width=\"160\" height=\"100\"><rect x=\"20\" y=\"20\" width=\"120\" height=\"60\" rx=\"10\" fill=\"#58aee0\"/><rect class=\"r1\" x=\"8\" y=\"8\" width=\"144\" height=\"84\" rx=\"10\"/><rect class=\"r2\" x=\"8\" y=\"8\" width=\"144\" height=\"84\" rx=\"10\"/></svg>",
+      "css": ".ds-ring .r1,.ds-ring .r2{fill:none;stroke:#fbf8f0;stroke-width:10}.ds-ring .r2{stroke:#2b2622;stroke-width:4;stroke-dasharray:14 10}"
+    },
+    {
+      "name": "Paper Cutout",
+      "kind": "card",
+      "refersTo": "",
+      "description": "A shape cut from paper: cream margin, grey cut edge, blurred shadow down and right (the #paper filter, reproduced with CSS drop-shadows).",
+      "html": "<div class=\"ds-cutout\"></div>",
+      "css": ".ds-cutout{width:120px;height:70px;background:#fdfdfb;clip-path:polygon(4% 18%,30% 0,70% 6%,100% 30%,92% 86%,50% 100%,8% 84%);filter:drop-shadow(0 0 0 #fbf8f0) drop-shadow(1px 1px 0 #8d8376) drop-shadow(6px 7px 4px #2b1d0e61)}"
+    },
+    {
+      "name": "Puppet (stick and slot)",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "A craft stick rising from a slot in the floor, with a brass brad joint.",
+      "html": "<div class=\"ds-puppet\"><span class=\"ds-stick\"></span><span class=\"ds-slot\"></span><span class=\"ds-brad\"></span></div>",
+      "css": ".ds-puppet{position:relative;width:90px;height:140px}.ds-stick{position:absolute;left:36px;top:0;width:18px;height:120px;border-radius:8px;background:#e6c998}.ds-slot{position:absolute;left:10px;top:118px;width:70px;height:9px;border-radius:5px;background:#33230f;border:1.5px solid #d6b587;box-sizing:border-box}.ds-brad{position:absolute;left:40px;top:30px;width:10px;height:10px;border-radius:50%;background:#d4ad3c;border:1.6px solid #7d6117;box-sizing:border-box}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The School Shoebox",
+    "overview": "The whole app is one diorama: a corrugated cardboard box open to the viewer, sitting on a green cutting mat. Everything in it is paper. Things are cutouts with a white cut margin, a grey cut edge and a cast shadow. Children are jointed paper puppets on craft sticks, held by brass brads. There is no menu and no card. The scene is the lesson, and only target words move.\n\nThe world stays saturated and hand-made: construction-paper colours, slightly crooked polygons, tape, ruled lines. Words appear on one primary-ruled sentence strip in Andika. Three paper tags taped to the box walls hold the only controls.\n\nThe build matches the contract. One divergence: the cutouts are flat polygons with no hand-drawn wobble beyond the point lists, so the \"cut by scissors\" feel comes from the filter and the angular shapes.",
+    "keyCharacteristics": [
+      "Paper on cardboard on a mat; depth comes from one cast-shadow recipe.",
+      "Saturated flat fills with no gradients except the box walls and ceiling.",
+      "Andika only, in two weights.",
+      "Motion is stick-puppet motion on named words, and nothing else moves.",
+      "Sizes use container units (cqw) so the box scales as one object."
+    ],
+    "rules": [
+      {
+        "name": "The Paper Rule",
+        "body": "Every fill is an opaque paper colour. Transparency appears only on tape and shadows.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Shadow Hue Rule",
+        "body": "Shadows are warm brown (#2b1d0e), never black and never grey.",
+        "section": "colors"
+      },
+      {
+        "name": "The Skin Variety Rule",
+        "body": "Puppet skin, hair, shirt and trousers are set per puppet through custom properties (--skin, --shirt, --pants, --hair). Seven puppets use seven different combinations.",
+        "section": "colors"
+      },
+      {
+        "name": "The Andika Only Rule",
+        "body": "No second family. Hierarchy comes from weight and size.",
+        "section": "typography"
+      },
+      {
+        "name": "The Cast Shadow Rule",
+        "body": "The shadow always falls down and to the right, at about 11 by 13 scene units. A new cutout takes #paper or #cut and gets no other shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** make every new thing a paper cutout with filter #paper (cream or white paper) or #cut (coloured paper).",
+      "**Do** build a new child from the puppet template; set only position, scale, --skin, --shirt, --pants, --hair and data-hair.",
+      "**Do** put one motion on one word. Start it with .go and let it end by itself at the rest pose.",
+      "**Do** keep text in Andika, and put new words on the sentence strip.",
+      "**Do** add a calm-mode nod for any new motion, through the [data-calm] rule.",
+      "**Do** make every target word a role=\"button\" cutout with its word as its name."
+    ],
+    "donts": [
+      "**Don't** move or sound anything that is not a target word. Decoration stays still.",
+      "**Don't** use flat rounded vector art, pastel grounds or a card menu. The scene is the interface.",
+      "**Don't** add a score, a fail sound or a reward effect.",
+      "**Don't** use a shadow in any hue except warm brown, or in any direction except down and right.",
+      "**Don't** use a second typeface."
+    ]
+  }
+}
