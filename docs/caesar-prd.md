@@ -87,7 +87,7 @@ Scenes 2.4 and 3.3 get a two-sentence bridge, not a study.
 
 - **Motifs and symbols:** omens (1.3, 2.2, 5.1), blood (2.1, 3.1, 3.2) and the crown (1.2, 2.1, 3.2). When a motif returns, the page shows its earlier lines.
 - **Structure:** each deep study asks one question: what would change if this scene were gone?
-- **Words:** 48 in all. When a word returns, the page asks for its meaning before it shows it. Examples: tyranny (1.3, 3.1), traitors (2.3, 3.2), envy (2.1, 5.5), mutiny (3.1, 3.2), fortune (4.3, 5.3).
+- **Words:** 47 in all. When a word returns, the page asks for its meaning before it shows it. Examples: tyranny (1.3, 3.1), traitors (2.3, 3.2), envy (2.1, 5.5), mutiny (3.1, 3.2), fortune (4.3, 5.3).
 
 Every line and word here was checked against its scene in Project Gutenberg text 1522, which is in the public domain. The themes, craft terms and word meanings are our reading, and the teacher reviews them.
 
@@ -109,7 +109,7 @@ The page does not judge the writing. It cannot tell a strong answer from a weak 
 | 4 | Work can be handed in | One scene, the whole board or a set of evidence cards prints clean on paper, with a blank line for a name |
 | 5 | Shared devices are safe | "Start new" clears all companion work after a warning, and leaves Shoebox data alone |
 | 6 | No private data | No accounts, no name field, no analytics, no network calls except the site's own files |
-| 7 | Board view | Text reads from the back of a room, and steps open one at a time by key or touch |
+| 7 | Projector view | Text reads from the back of a room, and steps open one at a time by key or touch |
 | 8 | Sound is optional | It never starts by itself, and every task works without it |
 | 9 | Everyone can use it | Full keyboard use, screen reader names, WCAG 2.2 AA contrast, no motion under reduced motion |
 | 10 | It fits the devices | It works at 1366x768, on a tablet and on a phone |
@@ -140,7 +140,7 @@ Violence is shown by shadow, gesture or a fallen wreath, with no blood.
 There is no fixed date. Each step ends with the owner's approval.
 
 1. **Samples:** one page of scene 3.2 in two looks, with two or three British voices.
-2. **Pilot:** the deep study of 3.2, with the theme board, performance, printing and the board view. One class or a few scholars try it.
+2. **Pilot:** the deep study of 3.2, with the theme board, performance, printing and the projector view. One class or a few scholars try it.
 3. **The other three deep studies:** 1.2, 2.1 and 3.1.
 4. **The eight short studies.**
 5. **Finish:** the final claim, the closing debate cards and a full check on a school Chromebook.
