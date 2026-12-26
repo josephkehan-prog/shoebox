@@ -95,6 +95,8 @@ GitHub refused Pages for this repo (HTTP 422: the plan does not support Pages fo
 
 The owner made the repo public and chose GitHub Pages "for now". Pages serves `main` from the root at <https://josephkehan-prog.github.io/shoebox/>. Every path in the app is relative, so the `/shoebox/` sub-path works. The site stays static; a server may come later.
 
-## 2026-12-26: a second product, the Julius Caesar story book
+## 2026-12-26: a second product, the Julius Caesar companion
 
-The owner asked for an animated story book of Julius Caesar for a grade 6 reader, better crafted than the Shoebox art, in a folder of this repo. Its vocabulary comes from the play and its voice is British. The K-5 rules do not apply to it. The proposed plan is in `docs/caesar-plan.md`.
+The owner first asked for an animated story book of Julius Caesar for grade 6, in a folder of this repo, then for more than a small picture book: a companion to the class unit, focused on theme, literary craft and vocabulary. It covers the taught scenes of the play. The original lines stand beside a plain version that we write; the class book is not copied. A British voice reads the original. Written work stays on the scholar's device and can be printed. The K-5 rules do not apply to it. The look is open: the owner picks from samples. Details: `docs/caesar-prd.md`.
+
+The repo is public, so the class unit plan, lesson dates and school names stay out of it.
