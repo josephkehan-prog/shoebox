@@ -40,7 +40,7 @@ Two products share this repo. **Shoebox** is `scenes/` and the rules below. **Th
 
 ## Julius Caesar companion (planned)
 
-- Read `docs/caesar-prd.md` first. It is a draft until the owner approves it.
+- Read `docs/caesar-prd.md` first. Follow its steps: each one ends with the owner's approval.
 - Put it in `caesar/`, never in `scenes/`: the tests treat every folder there as a Shoebox scene.
 - Quote the play exactly from Project Gutenberg text 1522. Write the plain version ourselves; never copy the class book or another modern version.
 - Take the vocabulary from the text of the play, at grade 6 level. Narrate in a British English voice.

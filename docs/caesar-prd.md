@@ -1,6 +1,6 @@
 # Julius Caesar companion: product requirements
 
-Status: draft for approval, 2026-12-26. Nothing is built. It replaces the eight-page picture book plan.
+Status: approved by the owner, 2026-12-26. Nothing is built. It replaces the eight-page picture book plan.
 
 ## Summary
 
