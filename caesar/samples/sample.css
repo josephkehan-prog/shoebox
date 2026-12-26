@@ -1,0 +1,76 @@
+@font-face { font-family: "Andika"; font-weight: 400; font-display: swap; src: url("../../assets/fonts/andika-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "Andika"; font-weight: 700; font-display: swap; src: url("../../assets/fonts/andika-700-latin.woff2") format("woff2"); }
+:root { --roman: "Hoefler Text", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+[data-look=a] { --page: #140706; --text: #f6e3c0; --accent: #fbc763; --on: #140706; --rule: #5d2a1c; --field: #2a100c; }
+[data-look=b] { --page: #f4f5f1; --text: #191b24; --accent: #a81f1a; --on: #fff; --rule: #b9bcb6; --field: #fff; --ink: #191b24; --red: #b3261e; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 400 clamp(17px, 1.35vw, 22px)/1.5 Andika, sans-serif; }
+button, input, textarea { font: inherit; color: inherit; accent-color: var(--accent); }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+nav { padding: .5em 5vw; font-size: 15px; background: #333; color: #fff; }
+nav button { min-height: 36px; padding: .2em .8em; border: 1px solid #fff; background: none; }
+nav button[aria-pressed=true] { background: #fff; color: #222; }
+h1, h2 { margin: 0; font-family: var(--roman); line-height: 1.1; }
+h1 { font-size: 2.2em; } h2 { font-size: 1.4em; margin-bottom: .5em; }
+header p { margin: 0; color: var(--accent); font-weight: 700; }
+.art { display: none; width: 100%; font-family: var(--roman); }
+[data-look=a] .art.a, [data-look=b] .art.b { display: block; }
+ol { margin: 1em 0 0; padding: 0; list-style: none; }
+li { display: grid; grid-template-columns: 1fr auto; column-gap: 1em; align-items: center; }
+li p { margin: 0; }
+.o { font: 400 1.3em/1.5 var(--roman); }
+.p { display: none; grid-column: 1; padding-bottom: .5em; color: var(--accent); }
+[data-plain] .p { display: block; }
+.pick { grid-column: 2; grid-row: 1; min-height: 34px; padding: 0 .8em; border: 1px solid var(--rule); background: none; font-size: .85em; }
+.pick[aria-pressed=true] { background: var(--accent); color: var(--on); }
+.word { padding: 0; border: 0; border-bottom: 2px dotted var(--accent); background: none; font: inherit; }
+.meaning { max-width: 20em; margin: auto; padding: .7em 1em; border: 0; background: var(--accent); color: var(--on); }
+.meaning b { display: block; }
+@supports (position-area: top) { .meaning { position-area: top; margin: 0 0 .4em; } }
+.toggle { display: inline-flex; gap: .5em; align-items: center; min-height: 44px; }
+.toggle input { width: 1.3em; height: 1.3em; }
+blockquote { margin: 0 0 .7em; font: 400 1.3em/1.4 var(--roman); }
+summary { min-height: 44px; padding: .5em 0; cursor: pointer; font-weight: 700; }
+details { border-top: 1px solid var(--rule); } details p { margin: 0 0 .8em; }
+fieldset { margin: 0 0 .7em; padding: 0; border: 0; } legend { font-weight: 700; }
+fieldset label { display: inline-flex; gap: .4em; align-items: center; min-height: 40px; margin-right: 1.2em; }
+.why { display: block; } textarea { display: block; width: 100%; padding: .5em; border: 1px solid var(--rule); background: var(--field); }
+.note { font-size: .85em; }
+#play { min-height: 44px; padding: .3em 1.1em; border: 0; background: var(--accent); color: var(--on); font-weight: 700; }
+
+/* ---------- A: the picture leads and its black ground carries the text ---------- */
+[data-look=a] main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 5vw; }
+[data-look=a] main > * { margin-inline: 5vw; }
+[data-look=a] .pic { grid-column: 1 / -1; margin: 0; position: relative; }
+[data-look=a] .art.a { height: min(64dvh, 40vw); min-height: 300px; }
+[data-look=a] #play { position: absolute; left: 5vw; bottom: 0; }
+[data-look=a] .read { grid-row: 2 / 4; margin-right: 0; padding: 1.5em 0 3em; }
+[data-look=a] section { margin-left: 0; padding-top: 1.5em; }
+/* ---------- B: the text leads, with the print beside it ---------- */
+[data-look=b] main { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2.5em 5vw; padding: 2.5em 7vw 4em; }
+[data-look=b] .pic { grid-column: 2; grid-row: 1; }
+[data-look=b] .art.b { position: sticky; top: 1em; max-height: 92dvh; }
+[data-look=b] #play { display: none; }
+[data-look=b] .read { grid-column: 1; grid-row: 1; }
+[data-look=b] section { padding-top: 1em; border-top: 6px solid var(--text); }
+@media (max-width: 760px) {
+  [data-look] main { grid-template-columns: minmax(0, 1fr); }
+  [data-look] main > :is(.pic, .read, section) { grid-column: 1; grid-row: auto; }
+  [data-look=a] main > :is(.read, section) { margin-inline: 5vw; }
+  [data-look=a] #play { bottom: -1em; }
+  [data-look=b] .art.b { position: static; max-height: 44dvh; }
+}
+
+/* ---------- the picture at rest is the last moment; the motion runs up to it ---------- */
+.slit { fill: var(--slit, #f0a044); } .far { --slit: #a83a1c; }
+.speak { transform: rotate(-24deg); }
+.go .speak { animation: speak 4.6s ease-in-out backwards; }
+.go .leave { animation: leave 4.6s ease-out backwards; }
+.go .bob { animation: bob .5s calc(2.6s + var(--d)) ease-in-out 4 alternate backwards; }
+.go .wave { animation: hush 1.2s 2.4s cubic-bezier(.3, 1.3, .5, 1) backwards; }
+@keyframes speak { from, 12% { transform: rotate(64deg); } 45% { transform: rotate(-34deg); } 62% { transform: rotate(-14deg); } 80% { transform: rotate(-30deg); } }
+@keyframes leave { from { transform: translateX(-330px); } }
+@keyframes bob { from { transform: none; } to { transform: translateY(-9px); } }
+@keyframes hush { from { transform: translateY(150px); } }
+@media (prefers-reduced-motion: reduce) { .art * { animation: none !important; } #play { display: none; } }
