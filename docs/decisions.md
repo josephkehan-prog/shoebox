@@ -94,3 +94,7 @@ GitHub refused Pages for this repo (HTTP 422: the plan does not support Pages fo
 ## 2026-12-19: public repo, GitHub Pages for now
 
 The owner made the repo public and chose GitHub Pages "for now". Pages serves `main` from the root at <https://josephkehan-prog.github.io/shoebox/>. Every path in the app is relative, so the `/shoebox/` sub-path works. The site stays static; a server may come later.
+
+## 2026-12-26: a second product, the Julius Caesar story book
+
+The owner asked for an animated story book of Julius Caesar for a grade 6 reader, better crafted than the Shoebox art, in a folder of this repo. Its vocabulary comes from the play and its voice is British. The K-5 rules do not apply to it. The proposed plan is in `docs/caesar-plan.md`.
