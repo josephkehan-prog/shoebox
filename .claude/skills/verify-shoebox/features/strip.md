@@ -6,7 +6,7 @@ The scene's word is one paper tile per sound: class `vowel` (yellow), no class (
 
 ## How to get to it (user POV)
 
-Touch a cutout, then touch a word or a tile on the strip.
+Touch a cutout, then touch a sight word on the strip.
 
 ## Driving it with agent-browser
 
@@ -14,5 +14,5 @@ After a touch on `[data-word="hide"] .paper`, `[...document.querySelectorAll('#s
 
 ## Gotchas
 
-- A tile is `disabled` until `audio/sounds/<id>.m4a` exists and `audio/sounds/index.json` lists it. None exists yet.
+- A tile is a plain `span`: it cannot be touched and has no sound.
 - In calm mode the tiles do not lift.

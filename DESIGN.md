@@ -186,7 +186,7 @@ A cream paper strip with a primary handwriting ruling: blue head line and base l
 
 ### Sound Tiles
 
-The scene's word is laid on the strip as scraps of construction paper, one scrap per sound, the way a child lays out cut letters. The colour carries the sound class and nothing else: Marker Yellow (#f6c531) for a vowel sound, Lens Blue (#bfe1f6) for a consonant sound, plain grey paper (#e6e2d8, grey letter) for a silent letter. Scraps are cut crooked (two clip-path quadrilaterals) and tilted between -1.4deg and 1.6deg, with one cast shadow under the whole word. While the word is spoken, each scrap is picked up in turn, left to right (.5s, .16s apart). In calm mode the scraps stay down. A scrap is a button and speaks its sound when a recording exists; without one it is disabled and keeps full ink.
+The scene's word is laid on the strip as scraps of construction paper, one scrap per sound, the way a child lays out cut letters. The colour carries the sound class and nothing else: Marker Yellow (#f6c531) for a vowel sound, Lens Blue (#bfe1f6) for a consonant sound, plain grey paper (#e6e2d8, grey letter) for a silent letter. Scraps are cut crooked (two clip-path quadrilaterals) and tilted between -1.4deg and 1.6deg, with one cast shadow under the whole word. While the word is spoken, each scrap is picked up in turn, left to right (.5s, .16s apart). In calm mode the scraps stay down. A scrap shows the spelling only: it is not a button and has no sound.
 
 ### Heart Mark
 

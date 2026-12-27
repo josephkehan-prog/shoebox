@@ -1,12 +1,10 @@
-// The sentence strip: it shows a line of print and speaks it. A word in sound boxes can be touched one sound at a time.
+// The sentence strip: it shows a line of print and speaks it. The scene's word sits in sound boxes, which show its spelling.
 import { segment } from './learn.js';
 import { vowels } from './sight.js';
 
 const strip = document.querySelector('#strip');
 const [print, sub] = strip.children;
 const audio = new Audio();
-// Sound clips come from a person's voice and arrive one by one; a box with no clip yet shows the spelling and stays silent.
-const recorded = new Set(await fetch('audio/sounds/index.json').then(r => r.json()).catch(() => []));
 let turn = 0;
 const GAP = 450;   // ms between spoken lines
 
@@ -20,9 +18,7 @@ function word({ text, spec, boxed, clip }, sweep) {
   const parts = segment(spec).map(({ g, p, heart }, n) => {
     const shown = n === 0 && text[0] !== text[0].toLowerCase() ? g[0].toUpperCase() + g.slice(1) : g;
     const cls = `c${heart ? ' heart' : ''}${p === '-' ? ' mute' : ''}${vowels.has(p) ? ' vowel' : ''}`;
-    return boxed
-      ? `<button type="button" class="${cls}" style="--n:${n}" data-play="sounds/${p}"${recorded.has(p) ? '' : ' disabled'}>${shown}</button>`
-      : `<span class="${cls}">${shown}</span>`;
+    return `<span class="${cls}"${boxed ? ` style="--n:${n}"` : ''}>${shown}</span>`;
   }).join('');
   return boxed
     ? `<span class="w boxed${sweep ? ' sweep' : ''}">${parts}</span>`
@@ -59,7 +55,7 @@ export function hush() {
 }
 
 strip.addEventListener('click', e => {
-  const name = e.target.closest('[data-play]:not(:disabled)')?.dataset.play;
+  const name = e.target.closest('[data-play]')?.dataset.play;
   if (!name) return;
   turn++;
   play(name);

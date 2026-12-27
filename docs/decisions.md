@@ -107,4 +107,4 @@ The owner cut the companion to text, picture with voice, and theme. The theme bo
 
 ## 2026-12-27: no person will record a voice
 
-The owner decided that nobody will record the clips or the single sounds, ever. The synthetic voice is final, and the notes above that wait for a teacher's recordings no longer hold. The sound tiles stay silent and show the spelling only: text-to-speech cannot make a clean single sound (see "single sounds need a person's voice"), so the rule against it stays.
+The owner decided that nobody will record the clips or the single sounds, ever. The synthetic voice is final, and the notes above that wait for a teacher's recordings no longer hold. The sound tiles stay silent and show the spelling only: text-to-speech cannot make a clean single sound (see "single sounds need a person's voice"), so the rule against it stays. The code that waited for recordings (`audio/sounds/`, its list and test, the tile buttons) is removed.

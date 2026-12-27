@@ -19,13 +19,6 @@ test('every sight word is cut into known sounds and has a clip', () => {
   }
 });
 
-test('the list of recorded sounds matches the files', () => {
-  const listed = JSON.parse(readFileSync(new URL('audio/sounds/index.json', root), 'utf8'));
-  const files = readdirSync(new URL('audio/sounds/', root)).filter(f => f.endsWith('.m4a')).map(f => f.slice(0, -4));
-  assert.deepEqual(listed.toSorted(), files.toSorted());
-  for (const id of listed) assert.ok(id in sounds, id);
-});
-
 test('the next-box order names every scene folder', () => {
   assert.deepEqual(scenes.toSorted(), readdirSync(new URL('scenes/', root)).toSorted());
 });

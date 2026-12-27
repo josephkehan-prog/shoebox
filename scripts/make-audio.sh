@@ -3,7 +3,7 @@
 # The voice is Kokoro (Apache-2.0) in the local VoiceStudio app, which must be running on this Mac.
 # A voice designed from a description (Qwen3-TTS) was tried: its pitch moved 176 to 379 Hz from clip to clip and it breathed.
 # The synthetic voice is final (docs/decisions.md, 2026-12-27). An existing clip is never overwritten.
-# It does not make single sounds: audio/sounds/<id>.m4a must be a person's voice; this script only lists them.
+# It makes no single sounds: text-to-speech cannot say them cleanly, so the sound tiles are silent.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 studio=${VOICESTUDIO:-http://127.0.0.1:3900}
@@ -35,7 +35,7 @@ for (const dir of readdirSync("scenes")) {
     out("es", "es/" + w.id, w.es);
   }
 }' | while IFS=$'\t' read -r voice language path text; do
-  # An existing clip stays, so a teacher's recording is never overwritten. Delete a clip to rebuild it.
+  # An existing clip stays. Delete a clip to rebuild it.
   [ -f "$path" ] && continue
   mkdir -p "$(dirname "$path")"
   id=$(xh --ignore-stdin --check-status --pretty=none --print=h --timeout 120 --multipart --download -o "$path.wav" \
@@ -49,10 +49,10 @@ for (const dir of readdirSync("scenes")) {
   xh --ignore-stdin --quiet DELETE "$studio/history/$id" || true
 done
 
-# Every clip plays at the same loudness, a teacher's recording included. The spoken part is measured without its
+# Every clip plays at the same loudness. The spoken part is measured without its
 # silence; a clip more than 1 dB from the target is written again with the gain it needs, kept under clipping.
 shopt -s nullglob
-for f in audio/en/*.m4a audio/fr/*.m4a audio/es/*.m4a audio/sounds/*.m4a; do
+for f in audio/en/*.m4a audio/fr/*.m4a audio/es/*.m4a; do
   read -r mean peak < <(ffmpeg -nostdin -hide_banner -nostats -i "$f" \
     -af silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_threshold=-45dB,volumedetect -f null - 2>&1 |
     rg -o '(mean|max)_volume: (-?[0-9.]+)' -r '$2' | tr '\n' ' '; echo)
@@ -61,5 +61,3 @@ for f in audio/en/*.m4a audio/fr/*.m4a audio/es/*.m4a audio/sounds/*.m4a; do
   ffmpeg -nostdin -loglevel error -y -i "$f" -af "volume=${gain}dB" -c:a aac -b:a 64k "$f.level.m4a"
   mv "$f.level.m4a" "$f"
 done
-
-fd -e m4a . audio/sounds -x basename {} .m4a | jq -Rn '[inputs] | sort' > audio/sounds/index.json

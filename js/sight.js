@@ -20,7 +20,7 @@ export const vowels = new Set([
   'ar', 'or', 'aw', 'er', 'air', 'ear', 'ow', 'oi', 'uh', 'ing',
 ]);
 
-// Every sound a word here or in a scene can name, with a key word for the person who records audio/sounds/<id>.m4a.
+// Every sound a word here or in a scene can name, with a key word that holds it.
 export const sounds = {
   b: 'bat', d: 'dog', f: 'fan', g: 'go', h: 'hat', j: 'jam', k: 'kit', l: 'leg', m: 'map', n: 'net',
   p: 'pan', r: 'run', s: 'sun', t: 'tap', v: 'van', w: 'wet', y: 'yes', z: 'zip',
