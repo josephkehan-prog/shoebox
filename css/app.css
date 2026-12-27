@@ -129,8 +129,8 @@ html[data-calm] :is(.go, .hint) .move * { animation: none; }
 
 /* A word on the strip. A sight word is one button; the scene's word sits in sound boxes, one button per sound. */
 .w, .c { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; }
-button:is(.w, .c) { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-:is(.w, .c):focus-visible { outline: .25cqw dashed var(--ink); outline-offset: .25cqw; }
+button.w { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.w:focus-visible { outline: .25cqw dashed var(--ink); outline-offset: .25cqw; }
 .c { display: inline-block; position: relative; }
 /* Each sound is its own scrap of construction paper, cut a little crooked: yellow for a vowel sound, blue for a consonant. */
 .boxed { filter: drop-shadow(.14cqw .2cqw .12cqw #2b1d0e66); }
@@ -147,8 +147,6 @@ button:is(.w, .c) { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .boxed .c.vowel { background: var(--yellow); }
 /* a silent letter is on the page but has no sound: plain grey paper */
 .boxed .c.mute { background: #e6e2d8; color: #8d8376; }
-.boxed .c:disabled { color: var(--ink); cursor: default; }
-.boxed .c.mute:disabled { color: #8d8376; }
 /* a red paper heart over the part to learn by heart */
 .heart::after {
   content: "";

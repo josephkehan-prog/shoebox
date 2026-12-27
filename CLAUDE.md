@@ -8,7 +8,7 @@ Two products share this repo. **Shoebox** is `scenes/` and the rules below. **Th
 
 - `just serve`: <http://localhost:8137> (the app needs HTTP; `file://` blocks modules and fetch).
 - `just test`: checks every scene against its word list, clips, sounds and sentences, and the scheduler.
-- `just audio`: builds the missing clips in `audio/` through the local VoiceStudio app (it must be running; needs `ffmpeg`), levels every clip to one loudness, and rewrites `audio/sounds/index.json` (run it after you add a recording). Delete a clip to rebuild it.
+- `just audio`: builds the missing clips in `audio/` through the local VoiceStudio app (it must be running; needs `ffmpeg`), and levels every clip to one loudness. Delete a clip to rebuild it.
 - `.claude/skills/verify-shoebox/verify.sh`: drives the app in a browser and prints `PASS`. Run it before a commit. It reuses any Shoebox server already on port 8137, even one from another worktree: stop that server first, or it tests the wrong files.
 
 ## Layout
@@ -17,7 +17,6 @@ Two products share this repo. **Shoebox** is `scenes/` and the rules below. **Th
 - `js/scenes.js`: the order of the scenes for the "next box" tag. A test keeps it equal to the folders.
 - `js/sight.js`: the sight words and the table of sounds.
 - `js/learn.js`: no DOM. Cuts a word into sounds; decides when a word comes back.
-- `audio/sounds/`: single sounds, recorded by a person. `index.json` lists the ones present.
 
 ## Rules
 
@@ -34,7 +33,7 @@ Two products share this repo. **Shoebox** is `scenes/` and the rules below. **Th
 - A sentence (`say`) holds its own word once and only words from `js/sight.js`. The test fails otherwise.
 - A new sound goes in `sounds` in `js/sight.js`; a vowel also goes in `vowels`, which no test checks.
 - Mark `!` only on the part of a word that breaks the letter-sound rules.
-- Never make a sound clip with text-to-speech; `audio/sounds/` takes a person's voice only.
+- The sound tiles are silent for good: add no single-sound clips, by text-to-speech or otherwise.
 - Teach near-synonyms (couch/sofa, mom/mother) in different scenes or sessions, not side by side.
 - Make no learning claim in any text.
 

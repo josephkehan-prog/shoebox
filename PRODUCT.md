@@ -59,5 +59,5 @@ The scene gives the meaning; the strip gives the print. Shoebox is a supplement 
 ## Accessibility & Inclusion
 
 - WCAG 2.2: motion from interaction can be turned off (2.3.3); no motion starts by itself.
-- Every cutout, sight word and sound tile is a keyboard-reachable button with its word or spelling as the name.
-- Cutout touch targets are at least 44 px on a 1024 px wide screen. A one-letter sound tile is about 36 px wide there (above the 24 px minimum of SC 2.5.8).
+- Every cutout and sight word is a keyboard-reachable button with its word as the name.
+- Cutout touch targets are at least 44 px on a 1024 px wide screen.

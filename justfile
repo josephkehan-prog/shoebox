@@ -5,6 +5,6 @@ serve:
 test:
     node --test
 
-# Build the missing clips in audio/ with the local VoiceStudio app and list the recorded sounds
+# Build the missing clips in audio/ with the local VoiceStudio app
 audio:
     scripts/make-audio.sh
