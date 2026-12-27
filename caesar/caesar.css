@@ -1,0 +1,72 @@
+@font-face { font-family: "Andika"; font-weight: 400; font-display: swap; src: url("../assets/fonts/andika-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "Andika"; font-weight: 700; font-display: swap; src: url("../assets/fonts/andika-700-latin.woff2") format("woff2"); }
+:root { --page: #f4f5f1; --ink: #191b24; --red: #a81f1a; --dark: #140706; --gold: #fbc763; --roman: "Hoefler Text", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 clamp(17px, 1.35vw, 22px)/1.5 Andika, sans-serif; }
+h1, h2 { margin: 0; font-family: var(--roman); line-height: 1.1; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+/* The picture's black ground runs on and carries the opening words. */
+header { background: var(--dark); color: #f6e3c0; }
+.art { display: block; width: 100%; font-family: var(--roman); }
+.art.a { height: 36vw; min-height: 260px; }   /* a flatter shape would crop the speaker's head */
+header div { max-width: 46rem; margin: auto; padding: 0 1.2rem 2rem; }
+header p { margin: .4em 0; }
+header p:first-child { color: var(--gold); }
+h1 { font-size: 2.6em; }
+header :focus-visible { outline-color: #fff; }
+#line { min-height: 3.1em; }
+header button { white-space: nowrap; min-height: 44px; margin-top: .6em; padding: .3em 1.1em; border: 0; background: var(--gold); color: var(--dark); font: inherit; font-weight: 700; cursor: pointer; }
+header #play { margin-right: .5em; }
+header #pop { border: 1px solid var(--gold); background: none; color: var(--gold); font-weight: 400; }
+
+/* The play in one column; a theme note sits in the margin beside its line. */
+main { max-width: 62rem; margin: auto; padding: 1.5rem 1.2rem 4rem; }
+.toggle { display: inline-flex; gap: .5em; align-items: center; min-height: 44px; cursor: pointer; }
+.toggle input { width: 1.3em; height: 1.3em; accent-color: var(--red); }
+section { margin-top: 2.5rem; }
+h2 { font-size: 1.7em; }
+audio { display: block; width: min(100%, 26rem); height: 44px; margin: .7em 0; }
+ol { margin: 0; padding: 0; list-style: none; }
+li { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; column-gap: 2rem; }
+li p { margin: 0; }
+.o { font: 400 1.35em/1.55 var(--roman); }
+.p { display: none; grid-column: 1; padding-bottom: .6em; color: #4a4d59; }
+:root:has(#plain:checked) .p { display: block; }
+.now { background: #ffe9ae; box-shadow: 0 0 0 .3em #ffe9ae; }
+.gap { padding: .2em 0; }
+.key .o { text-decoration: underline 2px var(--red); text-underline-offset: .25em; }
+.note { grid-column: 2; grid-row: 1 / span 2; padding-top: .35em; color: var(--red); font-size: .9em; line-height: 1.4; }
+.theme { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2rem; padding-top: 2rem; border-top: 4px solid var(--ink); }
+.theme .ask { font: 700 1.35em/1.35 var(--roman); }
+figure { margin: 0; } figcaption { font-size: .85em; }
+/* The pop-out: the picture stays at the top and the lines pass under it. */
+[data-pop] header { position: sticky; top: 0; z-index: 1; }
+[data-pop] .art.a { height: 32dvh; min-height: 0; max-width: 88dvh; margin: auto; }
+[data-pop] header div { padding-bottom: .7rem; }
+[data-pop] header div > p:first-child, [data-pop] h1, [data-pop] #pop, [data-pop] #line { display: none; }   /* the lit line below is the caption */
+[data-pop] li { scroll-margin-top: 42dvh; }
+@media (max-width: 760px) {
+  li, .theme { grid-template-columns: minmax(0, 1fr); }
+  .note { grid-column: 1; grid-row: auto; padding: .2em 0 .7em; }
+  figure { max-width: 17rem; }
+}
+
+/* ---------- the picture at rest is the last moment; the motion runs up to it ---------- */
+.slit { fill: var(--slit, #f0a044); } .far { --slit: #a83a1c; }
+.brutus, [data-who=brutus] .antony { display: none; }
+[data-who=brutus] .brutus { display: inline; }
+.speak { transform: rotate(-24deg); transition: transform .8s cubic-bezier(.3, 1.2, .5, 1); }
+.lean { transition: transform .8s ease-out; }
+[data-pose=up] .speak { transform: rotate(-52deg); } [data-pose=up] .lean { transform: rotate(-1.5deg); }
+[data-pose=low] .speak { transform: rotate(48deg); }
+[data-pose=body] .speak { transform: rotate(16deg); } [data-pose=body] .lean { transform: rotate(3deg); }
+.go .speak { animation: speak 4.6s ease-in-out backwards; }
+.go .leave { animation: leave 4.6s ease-out backwards; }
+.go .bob { animation: bob .5s calc(2.6s + var(--d)) ease-in-out 4 alternate backwards; }
+.go .wave { animation: hush 1.2s 2.4s cubic-bezier(.3, 1.3, .5, 1) backwards; }
+@keyframes speak { from, 12% { transform: rotate(64deg); } 45% { transform: rotate(-34deg); } 62% { transform: rotate(-14deg); } 80% { transform: rotate(-30deg); } }
+@keyframes leave { from { transform: translateX(-330px); } }
+@keyframes bob { from { transform: none; } to { transform: translateY(-9px); } }
+@keyframes hush { from { transform: translateY(150px); } }
+@media (prefers-reduced-motion: reduce) { .art * { animation: none !important; transition: none !important; } }
