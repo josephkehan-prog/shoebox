@@ -33,6 +33,8 @@ One question runs through the play: is Brutus a hero or a traitor?
 
 Every key line was checked against its scene in Project Gutenberg text 1522 (public domain). The themes are our reading, and the teacher reviews them.
 
+The owner approves each scene before the next one is built.
+
 ## Requirements
 
 | Requirement | Done when |

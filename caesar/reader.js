@@ -6,7 +6,7 @@ const voices = [...document.querySelectorAll('audio')];
 const popped = new URLSearchParams(location.search).has('pop');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 document.documentElement.toggleAttribute('data-pop', popped);
-let now = null;
+let now = null, last = voices[0];
 
 function show(li) {
   if (li === now) return;
@@ -15,7 +15,7 @@ function show(li) {
   if (!li) return;
   li.classList.add('now');
   caption.textContent = li.querySelector('.o').textContent;
-  scene.dataset.pose = li.dataset.pose;
+  if (!still.matches) scene.dataset.pose = li.dataset.pose;
   // The crowd answers the lines that carry the theme.
   if (li.matches('.key') && !still.matches) scene.querySelectorAll('.bob').forEach((b, i) => {
     b.animate([{ transform: 'none' }, { transform: 'translateY(-14px)' }, { transform: 'none' }], { duration: 480, delay: i % 5 * 70, iterations: 3 });
@@ -30,8 +30,10 @@ voices.forEach((v, i) => {
   v.onplay = () => {
     for (const o of voices) if (o !== v) o.pause();
     const who = v.closest('section').id;
+    last = v;
+    scene.classList.remove('go');
     // Antony's first words: Brutus walks off.
-    if (who === 'antony' && v.currentTime < 1) { scene.classList.remove('go'); scene.getBoundingClientRect(); scene.classList.add('go'); }
+    if (who === 'antony' && v.currentTime < 1) { scene.getBoundingClientRect(); scene.classList.add('go'); }
     scene.dataset.who = who;
     play.textContent = 'Pause';
     sync();
@@ -47,7 +49,7 @@ voices.forEach((v, i) => {
 play.onclick = () => {
   const on = voices.find(v => !v.paused);
   if (on) on.pause();
-  else (voices.find(v => v.currentTime > 0 && !v.ended) ?? voices[0]).play();
+  else (last.ended ? voices[0] : last).play();
 };
 
 $('#pop').onclick = () => {

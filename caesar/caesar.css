@@ -17,7 +17,8 @@ h1 { font-size: 2.6em; }
 header :focus-visible { outline-color: #fff; }
 #line { min-height: 3.1em; }
 header button { white-space: nowrap; min-height: 44px; margin-top: .6em; padding: .3em 1.1em; border: 0; background: var(--gold); color: var(--dark); font: inherit; font-weight: 700; cursor: pointer; }
-header #pop { margin-left: .5em; border: 1px solid var(--gold); background: none; color: var(--gold); font-weight: 400; }
+header #play { margin-right: .5em; }
+header #pop { border: 1px solid var(--gold); background: none; color: var(--gold); font-weight: 400; }
 
 /* The play in one column; a theme note sits in the margin beside its line. */
 main { max-width: 62rem; margin: auto; padding: 1.5rem 1.2rem 4rem; }
@@ -43,8 +44,8 @@ figure { margin: 0; } figcaption { font-size: .85em; }
 [data-pop] header { position: sticky; top: 0; z-index: 1; }
 [data-pop] .art.a { height: 32dvh; min-height: 0; max-width: 88dvh; margin: auto; }
 [data-pop] header div { padding-bottom: .7rem; }
-[data-pop] header div > p:first-child, [data-pop] h1, [data-pop] #pop { display: none; }
-[data-pop] li { scroll-margin-top: 48dvh; }
+[data-pop] header div > p:first-child, [data-pop] h1, [data-pop] #pop, [data-pop] #line { display: none; }   /* the lit line below is the caption */
+[data-pop] li { scroll-margin-top: 42dvh; }
 @media (max-width: 760px) {
   li, .theme { grid-template-columns: minmax(0, 1fr); }
   .note { grid-column: 1; grid-row: auto; padding: .2em 0 .7em; }
