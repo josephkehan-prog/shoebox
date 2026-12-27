@@ -2,7 +2,7 @@
 # Builds the missing word, question and sentence clips from scenes/*/words.js and js/sight.js.
 # The voice is Kokoro (Apache-2.0) in the local VoiceStudio app, which must be running on this Mac.
 # A voice designed from a description (Qwen3-TTS) was tried: its pitch moved 176 to 379 Hz from clip to clip and it breathed.
-# shortcut: a synthetic voice; a teacher's recordings replace it clip by clip (an existing clip is never overwritten).
+# The synthetic voice is final (docs/decisions.md, 2026-12-27). An existing clip is never overwritten.
 # It does not make single sounds: audio/sounds/<id>.m4a must be a person's voice; this script only lists them.
 set -euo pipefail
 cd "$(dirname "$0")/.."

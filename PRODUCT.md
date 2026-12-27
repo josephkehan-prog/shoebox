@@ -33,14 +33,14 @@ The scene gives the meaning; the strip gives the print. Shoebox is a supplement 
 ## Capabilities and Constraints
 
 - Explore: touch a cutout, see its motion, hear the word, see it in sound tiles, then hear and see its sentence. Verbs show the base form, then the -ing form.
-- Sound tiles: each sound of the word is one paper scrap, yellow for a vowel sound, blue for a consonant, grey for a silent letter. A tile speaks its sound when a recording exists in `audio/sounds/`. No recording exists yet.
+- Sound tiles: each sound of the word is one paper scrap, yellow for a vowel sound, blue for a consonant, grey for a silent letter. The tiles are silent: no person will record the single sounds, and text-to-speech cannot make them cleanly.
 - Sight words: the sentences use eleven high-frequency words. A touch speaks one. A red heart marks only the part that breaks the letter-sound rules.
 - Find it: a voice asks for a word; the child touches it. Read it: the strip shows a word with no voice; the child reads it and touches it. No score, no fail sound.
 - Words come back after 1, 2, 4 and 7 days, counted from first-try answers, for hearing and for reading apart.
 - Home language: off by default. A grown-up opens the page once with `?home=fr` or `?home=es` (`?home=off` to stop); the home word then follows the English.
 - Calm motion: one small move replaces each animation.
 - No accounts, no analytics, no network calls after load. Only `localStorage` on the device.
-- The voice is synthetic: Kokoro (`af_heart`; French `ff_siwis`, Spanish `ef_dora`), made locally, every clip at the same loudness. Open decision: who records a human voice, and the single sounds. See `docs/decisions.md`.
+- The voice is synthetic: Kokoro (`af_heart`; French `ff_siwis`, Spanish `ef_dora`), made locally, every clip at the same loudness. This is final: no person will record a voice. See `docs/decisions.md`.
 - Hosting: static for now, on GitHub Pages at <https://josephkehan-prog.github.io/shoebox/> (public repo, `main`, root). Any static file host works; a server may come later.
 
 ## Evidence on Hand
