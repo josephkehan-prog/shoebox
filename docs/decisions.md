@@ -104,3 +104,7 @@ The repo is public, so the class unit plan, lesson dates and school names stay o
 ## 2026-12-27: the companion is a reader, not a study tool
 
 The owner cut the companion to text, picture with voice, and theme. The theme board, writing, debate, performance and vocabulary study are out. The owner chose the voice George (`bm_george`) from three samples and accepted the proposed look: shadow theatre on top, a light page for reading. The reader can pop out into its own window, and the picture moves with the voice.
+
+## 2026-12-27: no person will record a voice
+
+The owner decided that nobody will record the clips or the single sounds, ever. The synthetic voice is final, and the notes above that wait for a teacher's recordings no longer hold. The sound tiles stay silent and show the spelling only: text-to-speech cannot make a clean single sound (see "single sounds need a person's voice"), so the rule against it stays.
