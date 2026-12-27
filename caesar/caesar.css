@@ -9,14 +9,14 @@ h1, h2 { margin: 0; font-family: var(--roman); line-height: 1.1; }
 /* The picture's black ground runs on and carries the opening words. */
 header { background: var(--dark); color: #f6e3c0; }
 .art { display: block; width: 100%; font-family: var(--roman); }
-.art.a { height: min(54dvh, 40vw); min-height: 260px; }
+.art.a { height: 36vw; min-height: 260px; }   /* a flatter shape would crop the speaker's head */
 header div { max-width: 46rem; margin: auto; padding: 0 1.2rem 2rem; }
 header p { margin: .4em 0; }
 header p:first-child { color: var(--gold); }
 h1 { font-size: 2.6em; }
 header :focus-visible { outline-color: #fff; }
 #line { min-height: 3.1em; }
-header button { min-height: 44px; margin-top: .6em; padding: .3em 1.1em; border: 0; background: var(--gold); color: var(--dark); font: inherit; font-weight: 700; cursor: pointer; }
+header button { white-space: nowrap; min-height: 44px; margin-top: .6em; padding: .3em 1.1em; border: 0; background: var(--gold); color: var(--dark); font: inherit; font-weight: 700; cursor: pointer; }
 header #pop { margin-left: .5em; border: 1px solid var(--gold); background: none; color: var(--gold); font-weight: 400; }
 
 /* The play in one column; a theme note sits in the margin beside its line. */
@@ -41,7 +41,7 @@ li p { margin: 0; }
 figure { margin: 0; } figcaption { font-size: .85em; }
 /* The pop-out: the picture stays at the top and the lines pass under it. */
 [data-pop] header { position: sticky; top: 0; z-index: 1; }
-[data-pop] .art.a { height: 32dvh; min-height: 0; }
+[data-pop] .art.a { height: 32dvh; min-height: 0; max-width: 88dvh; margin: auto; }
 [data-pop] header div { padding-bottom: .7rem; }
 [data-pop] header div > p:first-child, [data-pop] h1, [data-pop] #pop { display: none; }
 [data-pop] li { scroll-margin-top: 48dvh; }

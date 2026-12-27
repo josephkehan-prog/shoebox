@@ -28,7 +28,7 @@ voices.forEach((v, i) => {
   const sync = () => { if (!v.paused) show(lines.findLast(l => l.dataset.t <= v.currentTime) ?? lines[0]); };
   v.ontimeupdate = v.onseeked = sync;
   v.onplay = () => {
-    voices.forEach(o => o !== v && o.pause());
+    for (const o of voices) if (o !== v) o.pause();
     const who = v.closest('section').id;
     // Antony's first words: Brutus walks off.
     if (who === 'antony' && v.currentTime < 1) { scene.classList.remove('go'); scene.getBoundingClientRect(); scene.classList.add('go'); }
@@ -51,7 +51,7 @@ play.onclick = () => {
 };
 
 $('#pop').onclick = () => {
-  voices.forEach(v => v.pause());
+  for (const v of voices) v.pause();
   const url = `${location.pathname}?pop`;
   if (!open(url, 'caesar-reader', 'popup,width=480,height=820')) location.href = url;   // a blocked pop-up opens here
 };
