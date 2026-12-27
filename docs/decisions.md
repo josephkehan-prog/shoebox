@@ -100,3 +100,7 @@ The owner made the repo public and chose GitHub Pages "for now". Pages serves `m
 The owner first asked for an animated story book of Julius Caesar for grade 6, in a folder of this repo, then for more than a small picture book: a companion to the class unit, focused on theme, literary craft and vocabulary. It covers the taught scenes of the play: four deep studies (1.2, 2.1, 3.1, 3.2) with a performance or debate, and eight short ones. A theme board collects evidence for one question: is Brutus a hero or a traitor? The original lines stand beside a plain version that we write; the class book is not copied. A British voice reads the original. Written work stays on the scholar's device and can be printed. The K-5 rules do not apply to it. The look is open: the owner picks from samples. Details: `docs/caesar-prd.md`.
 
 The repo is public, so the class unit plan, lesson dates and school names stay out of it.
+
+## 2026-12-27: the companion is a reader, not a study tool
+
+The owner cut the companion to text, picture with voice, and theme. The theme board, writing, debate, performance and vocabulary study are out. The owner chose the voice George (`bm_george`) from three samples and accepted the proposed look: shadow theatre on top, a light page for reading. The reader can pop out into its own window, and the picture moves with the voice.

@@ -2,7 +2,7 @@
 
 A static web app that teaches K-5 English learners concrete vocabulary and its print through paper-cutout diorama scenes. Read `PRODUCT.md` for the product, `DESIGN.md` for the look, `docs/decisions.md` for why things are the way they are (a later entry overrides an earlier one).
 
-Two products share this repo. **Shoebox** is `scenes/` and the rules below. **The Julius Caesar companion** (grade 6: theme, craft, vocabulary) is planned: see its section.
+Two products share this repo. **Shoebox** is `scenes/` and the rules below. **The Julius Caesar companion** (grade 6 reader: text, picture with voice, theme) is `caesar/`: see its section.
 
 ## Commands
 
@@ -38,11 +38,11 @@ Two products share this repo. **Shoebox** is `scenes/` and the rules below. **Th
 - Teach near-synonyms (couch/sofa, mom/mother) in different scenes or sessions, not side by side.
 - Make no learning claim in any text.
 
-## Julius Caesar companion (planned)
+## Julius Caesar companion
 
-- Read `docs/caesar-prd.md` first. Follow its steps: each one ends with the owner's approval.
-- Put it in `caesar/`, never in `scenes/`: the tests treat every folder there as a Shoebox scene.
-- Quote the play exactly from Project Gutenberg text 1522. Write the plain version ourselves; never copy the class book or another modern version.
-- Take the vocabulary from the text of the play, at grade 6 level. Narrate in a British English voice.
+- Read `docs/caesar-prd.md` first. Text, picture with voice, and theme only: add no study tasks.
+- Keep it in `caesar/`, never in `scenes/`: the tests treat every folder there as a Shoebox scene.
+- Quote the play exactly from Project Gutenberg text 1522 and store the scene in `caesar/text/`. Write the plain version ourselves; never copy the class book or another modern version.
+- The voice is Kokoro `bm_george`. Send a whole speech, not single lines. `data-t` on each line is its start in the clip.
 - This repo is public: keep out the class unit plan, lesson dates, and school, staff and student names.
 - The K-5 word, sentence and sight-word rules do not apply. The no-build, art and learning-claim rules do.
