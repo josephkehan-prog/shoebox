@@ -1,0 +1,28 @@
+/* 2.3: what only this scene has. The camera, the poses and the voice are in caesar.css. */
+/* The person who speaks takes the pose of the line and moves with the voice; the others rest. */
+.fig { --loud: 0; --arm: 76deg; --arm2: 84deg; --lean: 0deg; --bow: 0deg; --step: 0px; }
+[data-by=artemidorus] .artemidorus { --loud: inherit; --arm: inherit; --arm2: inherit; --lean: inherit; --bow: inherit; --step: inherit; }
+
+:root { --dark: #160a18; }
+.art { --slit: #ffc987; }
+[data-cam=near] { --x: -20px; --y: -20px; --zoom: 1.45; }
+[data-cam=letter] { --x: -370px; --y: -40px; --zoom: 1.4; }
+/* The letter names them one after another; then every face looks at Caesar. */
+.face, .target { opacity: 0; } .face { transform: translateY(24px); }
+[data-names] .n1, :is([data-names="2"], [data-names="3"], [data-names="4"]) .n2, :is([data-names="3"], [data-names="4"]) .n3, [data-names="4"] .n4 { opacity: 1; transform: none; }
+[data-names] .ink { opacity: .35; }
+[data-show=target] .target { opacity: 1; }
+[data-show=target] :is(.n3, .n4) { opacity: 0; }
+[data-away] .letter { opacity: 0; transform: translateY(-120px); }
+/* Caesar goes by behind him and does not stop. */
+.c1 { --arm: 74deg; --lean: 3deg; } .parade { opacity: 0; transform: translateX(-560px); }
+[data-show=parade] .parade { opacity: 1; transform: translateX(520px); }
+.fates { opacity: 0; transform: translateY(60px); } [data-show=fates] .fates { opacity: 1; transform: none; }
+.b1 { transform: rotate(-14deg); } .b2 { transform: rotate(14deg); } [data-show=fates] .b1 { transform: rotate(18deg); } [data-show=fates] .b2 { transform: rotate(-18deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .face { transition: opacity .6s, transform .8s cubic-bezier(.3, 1.4, .5, 1); }
+  .target, .ink { transition: opacity 1s; }
+  .letter { transition: opacity .8s, transform 1.2s ease-in; }
+  .parade { transition: transform 5s linear, opacity .8s; }
+  .fates { transition: opacity 1.2s, transform 1.4s; } .blade { transition: transform .6s 1.7s ease-in; }
+}

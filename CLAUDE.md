@@ -40,7 +40,7 @@ Two products share this repo. **Shoebox** is `scenes/` and the rules below. **Th
 ## Julius Caesar companion
 
 - Read `docs/caesar-prd.md` first. Text, picture with voice, and theme only: add no study tasks.
-- A scene is one page (`3-1.html`; `index.html` is 3.2), its text in `caesar/text/`, its clips, and a CSS file for what only it has. Every `data-*` on a line except `data-t` is copied to the picture, and the CSS answers it. Add the page to `test/caesar.test.js` and to the `nav` on each page.
+- A scene is one page (`3-1.html`), its text in `caesar/text/`, its clips, and a CSS file for what only it has. `index.html` is the contents page. Every `data-*` on a line except `data-t` is copied to the picture, and the CSS answers it. Add the page to `test/caesar.test.js`, the contents page, and the before and next links of its neighbours. In all scenes but 3.1 and 3.2, `data-by` names the speaker and each person is a `.fig`.
 - Keep it in `caesar/`, never in `scenes/`: the tests treat every folder there as a Shoebox scene.
 - Quote the play exactly from Project Gutenberg text 1522 and store the scene in `caesar/text/`. Write the plain version ourselves; never copy the class book or another modern version.
 - Each character has a voice made by Qwen3-TTS VoiceDesign in VoiceStudio; the recipe is in `docs/decisions.md` (2026-12-28). Send a whole speech, not single lines. Transcribe each take and check every word: this model changes words. `data-t` on each line is its start in the clip; `data-pose`, `data-cam` and `data-crowd` direct the picture (`caesar.css`, `reader.js`). `data-loud` on the audio is its loudness, ten digits a second: make it again with a new clip.

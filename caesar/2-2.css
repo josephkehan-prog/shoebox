@@ -1,0 +1,31 @@
+/* 2.2: what only this scene has. The camera, the poses and the voice are in caesar.css. */
+/* The person who speaks takes the pose of the line and moves with the voice; the others rest. */
+.fig { --loud: 0; --arm: 76deg; --arm2: 84deg; --lean: 0deg; --bow: 0deg; --step: 0px; }
+[data-by=calphurnia] .calphurnia, [data-by=caesar] .caesar, [data-by=decius] .decius { --loud: inherit; --arm: inherit; --arm2: inherit; --lean: inherit; --bow: inherit; --step: inherit; }
+
+:root { --dark: #0f0a18; }
+.art { --slit: #f2b98c; }
+[data-cam=his] { --x: -170px; --y: -20px; --zoom: 1.45; }
+[data-cam=hers] { --x: -560px; --y: -20px; --zoom: 1.45; }
+[data-cam=both] { --x: -330px; --y: -130px; --zoom: 1.4; }
+.stone { --slit: #a98d92; }
+/* The window shows her dream. */
+.dream, .gold { opacity: 0; } .dream { transform: translateY(40px); }
+[data-show=d1] .d1, [data-show=d2] .d2, [data-show=d3] .d3, [data-show=d4] .d4 { opacity: 1; transform: none; }
+.dead { transform: translateY(190px); } [data-show=d2] .dead { transform: none; }
+.streams path { stroke-dasharray: 1; stroke-dashoffset: 1; } [data-blood] .streams path { stroke-dashoffset: 0; }
+[data-gold] .gold { opacity: .8; }
+.kn { opacity: 0; } [data-kneel] .kn { opacity: 1; } [data-kneel] .st { opacity: 0; }
+.caesar { --bow: 2deg; } [data-turn] .caesar { --bow: -8deg; --lean: -3deg; }
+.decius { transform: translateX(-560px); --bow: 8deg; } [data-decius] .decius { transform: none; }
+[data-decius] .calphurnia.st { --bow: 16deg; --lean: 4deg; }
+/* Caesar's robe leaves its hook and comes to him. */
+[data-robe] .robe { transform: translate(-652px, 44px); }
+@media (prefers-reduced-motion: no-preference) {
+  .dream { transition: opacity .9s, transform 1.2s ease-out; } .dead { transition: transform 1.6s var(--d) cubic-bezier(.2, .8, .3, 1); }
+  [data-show=d3] .d3 { animation: ride 3.6s ease-in-out; }
+  .streams path { transition: stroke-dashoffset 2s ease-in; } .gold { transition: opacity 1.6s; }
+  .kn, .st { transition: opacity .35s; } .decius { transition: transform 1.8s cubic-bezier(.2, .7, .3, 1); }
+  .robe { transition: transform 1.6s cubic-bezier(.5, -.2, .3, 1.1); }
+}
+@keyframes ride { from { transform: translateX(-260px); } 50% { transform: translate(-60px, -14px); } }

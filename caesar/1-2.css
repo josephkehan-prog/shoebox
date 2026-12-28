@@ -1,0 +1,29 @@
+/* 1.2: what only this scene has. The camera, the poses and the voice are in caesar.css. */
+/* The person who speaks takes the pose of the line and moves with the voice; the others rest. */
+.fig { --loud: 0; --arm: 76deg; --arm2: 84deg; --lean: 0deg; --bow: 0deg; --step: 0px; }
+[data-by=caesar] .caesar, [data-by=soothsayer] .soothsayer, [data-by=cassius] .cassius { --loud: inherit; --arm: inherit; --arm2: inherit; --lean: inherit; --bow: inherit; --step: inherit; }
+
+:root { --dark: #17070b; }
+.art { --slit: #ffbf66; }
+[data-cam=left] { --x: -130px; --y: -20px; --zoom: 1.45; }
+[data-cam=right] { --x: -640px; --y: -40px; --zoom: 1.45; }
+[data-cam=mirror] { --x: -330px; --y: -70px; --zoom: 1.4; }
+[data-cam=under] { --x: -620px; --y: -275px; --zoom: 1.75; }
+.night, .stars, .colossus, .mirror, .ants { opacity: 0; }
+.two { opacity: 0; }
+[data-dusk] .two { opacity: 1; } [data-dusk] .one { opacity: 0; transform: translateX(-340px); }
+[data-dusk] .night { opacity: .62; }
+[data-show=stars] .stars { opacity: 1; }
+.colossus { transform: translateY(420px); } [data-show=giant] .colossus { opacity: .96; transform: none; }
+.mirror { transform: translateY(330px); } [data-show=mirror] .mirror { opacity: 1; transform: none; }
+.laurel { opacity: 0; } [data-crown] .laurel { opacity: 1; }
+.ants { transform: translateX(-120px); } [data-ants] .ants { opacity: 1; transform: translateX(60px); }
+.brutus { --bow: 6deg; } [data-turn] .brutus { --arm: -30deg; --bow: -10deg; --lean: 3deg; } [data-show=mirror] .brutus { --bow: -4deg; --lean: 6deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .one, .two { transition: opacity 1s, transform 1.6s ease-in; }
+  .laurel { transition: opacity 1.2s; }
+  .night, .stars { transition: opacity 1.8s; }
+  .colossus { transition: transform 2s cubic-bezier(.2, .7, .3, 1), opacity .8s; }
+  .mirror { transition: transform 1.2s cubic-bezier(.3, 1.2, .5, 1), opacity .5s; }
+  .ants { transition: transform 5s linear, opacity .6s; }
+}

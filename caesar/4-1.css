@@ -1,0 +1,31 @@
+/* 4.1 and 4.2: what only this scene has. The camera, the poses and the voice are in caesar.css. */
+/* The person who speaks takes the pose of the line and moves with the voice; the others rest. */
+.fig { --loud: 0; --arm: 76deg; --arm2: 84deg; --lean: 0deg; --bow: 0deg; --step: 0px; }
+[data-by=antony] .antony, [data-by=octavius] .octavius, [data-by=lepidus] .lepidus, [data-by=brutus] .brutus { --loud: inherit; --arm: inherit; --arm2: inherit; --lean: inherit; --bow: inherit; --step: inherit; }
+
+:root { --dark: #1a0b14; }
+.art { --slit: #ffbd6e; }
+[data-cam=near] { --x: -10px; --y: -20px; --zoom: 1.45; }
+[data-cam=list] { --x: -320px; --y: -60px; --zoom: 1.4; }
+[data-cam=right] { --x: -680px; --y: -20px; --zoom: 1.45; }
+/* A dot of ink, and a person is gone. */
+.dot { opacity: 0; transform: scale(3); transform-box: fill-box; transform-origin: center; }
+[data-dots="3"] .dot:is(.k1, .k4, .k6) { opacity: 1; transform: none; }
+[data-dots="3"] .soul:is(.k1, .k4, .k6) { opacity: .2; }
+[data-dots="4"] .dot:is(.k1, .k4, .k6, .k3) { opacity: 1; transform: none; }
+[data-dots="4"] .soul:is(.k1, .k4, .k6, .k3) { opacity: .2; }
+[data-dots="8"] .dot:is(.k0, .k1, .k2, .k3, .k4, .k5, .k6, .k7) { opacity: 1; transform: none; }
+[data-dots="8"] .soul:is(.k0, .k1, .k2, .k3, .k4, .k5, .k6, .k7) { opacity: .2; }
+.antony { --arm: 20deg; } .octavius { --arm2: 60deg; } .lepidus { --bow: 14deg; --lean: 4deg; }
+.blue, .camp, .pair, .steeds { opacity: 0; } .pair { transform: translateX(-420px); }
+[data-camp] :is(.camp, .pair) { opacity: 1; transform: none; } [data-camp] .blue { opacity: .6; } [data-camp] :is(.room, .three) { opacity: 0; }
+.lucilius { --bow: 6deg; }
+.steeds { transform: translateX(700px); } [data-horse] .steeds { opacity: 1; transform: none; }
+.shell { opacity: 0; } [data-hollow] .full { opacity: .06; } [data-hollow] .shell { opacity: 1; }
+[data-rear] .steed { transform: rotate(-20deg); } .steed { transform-origin: -90px -20px; }
+[data-droop="1"] .steed { transform: rotate(9deg) translateY(10px); } [data-droop="2"] .steed { transform: translateY(56px) rotate(15deg) scaleY(.82); }
+@media (prefers-reduced-motion: no-preference) {
+  .dot { transition: transform .35s cubic-bezier(.4, 0, 1, 1), opacity .1s; } .soul { transition: opacity .9s .3s, transform .9s; }
+  .blue, .room, .three, .camp { transition: opacity 1s; } .pair { transition: opacity .8s, transform 1.8s cubic-bezier(.2, .7, .3, 1); }
+  .steeds { transition: transform 1.6s cubic-bezier(.2, .7, .3, 1), opacity .5s; } .steed { transition: transform 1.1s cubic-bezier(.4, 0, .3, 1.2); } .full, .shell { transition: opacity .8s; }
+}

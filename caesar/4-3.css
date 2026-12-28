@@ -1,0 +1,37 @@
+/* 4.3: what only this scene has. The camera, the poses and the voice are in caesar.css. */
+/* The person who speaks takes the pose of the line and moves with the voice; the others rest. */
+.fig { --loud: 0; --arm: 76deg; --arm2: 84deg; --lean: 0deg; --bow: 0deg; --step: 0px; }
+[data-by=cassius] .cassius, [data-by=brutus] .brutus, [data-by=ghost] .ghost { --loud: inherit; --arm: inherit; --arm2: inherit; --lean: inherit; --bow: inherit; --step: inherit; }
+
+:root { --dark: #0c0916; }
+.art { --slit: #ffc372; }
+:is([data-show=hound], [data-show=ship], [data-alone]) { --slit: #a9c0da; }
+[data-cam=near] { --x: -80px; --y: -20px; --zoom: 1.45; }
+[data-cam=desk] { --x: -350px; --y: -150px; --zoom: 1.5; }
+[data-cam=ghost] { --x: -330px; --y: 0px; --zoom: 1.3; }
+.cold { opacity: 0; } [data-cold="0.3"] .cold { opacity: 0.3; } [data-cold="0.5"] .cold { opacity: 0.5; } [data-cold="0.6"] .cold { opacity: 0.6; } [data-cold="0.7"] .cold { opacity: 0.7; } [data-cold="0.8"] .cold { opacity: 0.8; }
+.memory, .hound, .moon, .ship, .spirit, .coins { opacity: 0; }
+[data-show=memory] .memory { opacity: .85; } .stab { transform: rotate(-70deg); } [data-show=memory] .stab { transform: rotate(6deg); }
+[data-show=coins] .coins { opacity: 1; } .coin { transform: translateY(-120px); } [data-show=coins] .coin { transform: translateY(240px); }
+[data-show=hound] :is(.hound, .moon) { opacity: 1; } [data-show=ship] .moon { opacity: .9; }
+:is([data-show=hound], [data-show=ship], [data-show=spirit]) .lamp { opacity: 0; }
+:is([data-show=hound], [data-show=ship]) :is(.desk, .cassius) { opacity: 0; }
+/* The tide lifts the ship, or leaves it on the rocks. */
+.ship { transform: translateY(60px); } [data-show=ship] .ship { opacity: 1; transform: none; }
+.hull { transform-origin: 800px 446px; } .water { transform: translateY(30px); } .rocks { transform: translateY(90px); }
+[data-tide="2"] .hull { transform: translateY(-34px); } [data-tide="2"] .water { transform: translateY(-14px); }
+[data-tide="0"] .hull { transform: translateY(44px); } [data-tide="0"] .water { transform: translateY(120px); } [data-tide="0"] .rocks { transform: none; }
+[data-wreck] .hull { transform: translateY(40px) rotate(17deg); }
+/* The candle burns low, and Caesar is there. */
+.flame { transform-origin: 800px 348px; } [data-dim="1"] .flame { transform: scale(.62); } [data-dim="2"] .flame { transform: scale(.34); }
+[data-dim="1"] .lamp { opacity: .55; }
+[data-alone] .cassius { opacity: 0; transform: translateX(-420px); }
+.rise { transform: translateY(340px); } [data-show=spirit] .spirit { opacity: .93; } [data-show=spirit] .rise { transform: none; } .spirit { --slit: #4c6c86; }
+.reach { transform: rotate(64deg); } [data-reach] .reach { transform: rotate(-12deg); }
+[data-back] .brutus { --arm: -30deg; --arm2: 60deg; --lean: -9deg; --bow: -10deg; --step: -30px; }
+@media (prefers-reduced-motion: no-preference) {
+  .cold, .moon, .lamp, .memory, .hound { transition: opacity 1.2s; } .stab { transition: transform .8s .4s cubic-bezier(.4, 0, .3, 1.3); }
+  .coin { transition: transform 1.5s var(--d) cubic-bezier(.4, 0, .9, .6); } .desk, .cassius { transition: opacity .8s, transform 1.6s ease-in; }
+  .ship { transition: opacity .8s, transform 1.2s; } .hull, .water, .rocks { transition: transform 2.2s ease-in-out; }
+  .flame { transition: transform 1.4s; } .spirit { transition: opacity 2s; } .rise { transition: transform 3.4s cubic-bezier(.2, .7, .3, 1); } .reach { transition: transform 1.8s ease-in-out; }
+}

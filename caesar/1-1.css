@@ -1,0 +1,33 @@
+/* 1.1: what only this scene has. The camera, the poses and the voice are in caesar.css. */
+/* The person who speaks takes the pose of the line and moves with the voice; the others rest. */
+.fig { --loud: 0; --arm: 76deg; --arm2: 84deg; --lean: 0deg; --bow: 0deg; --step: 0px; }
+[data-by=marullus] .marullus, [data-by=flavius] .flavius { --loud: inherit; --arm: inherit; --arm2: inherit; --lean: inherit; --bow: inherit; --step: inherit; }
+
+:root { --dark: #1c0b0a; }
+.art { --slit: #ffcf7c; }
+[data-cam=near] { --x: -140px; --y: -20px; --zoom: 1.45; }
+.flavius { --arm: 74deg; }
+/* The crowd is ashamed step by step, then goes home. */
+[data-shame] .wave { transform: translateY(180px); }
+[data-shame="1"] .people { transform: translateY(16px); } [data-shame="2"] .people { transform: translateY(44px); } [data-shame="3"] .people { transform: translateY(230px); }
+.petal { opacity: 0; transform: translateY(-160px); }
+[data-petals] .petal { opacity: 1; transform: translateY(330px) rotate(var(--r)); }
+/* Pompey's triumph, remembered: it crosses the sun. */
+.pompey { opacity: 0; transform: translateX(-900px); }
+[data-show=pompey] .pompey { opacity: .85; transform: none; }
+/* Caesar as a bird: the lost feathers keep him low. */
+.bird { opacity: 0; transform: translate(500px, -60px) scale(.5); }
+[data-show=bird] .bird { opacity: 1; transform: none; }
+[data-low] .bird { transform: translateY(70px) scale(.86); }
+[data-high] .bird { transform: translate(110px, 40px) scale(1.3); }
+.feather { opacity: 0; transform: translateY(-40px); }
+[data-pluck] .feather { opacity: 1; transform: translateY(170px) rotate(70deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .people { transition: transform 1.8s ease-in-out; }
+  .petal { transition: transform 3.4s var(--d) ease-in, opacity .4s var(--d); }
+  .pompey { transition: transform 2.8s cubic-bezier(.2, .6, .3, 1), opacity .8s; }
+  .bird { transition: transform 1.8s cubic-bezier(.3, .8, .3, 1), opacity .5s; }
+  .feather { transition: transform 2.6s calc(.4s + var(--d)) ease-in, opacity .3s calc(.4s + var(--d)); }
+  [data-show=bird] .flap { animation: flap .9s ease-in-out 3; }
+}
+@keyframes flap { 50% { transform: scaleY(.55); } }
