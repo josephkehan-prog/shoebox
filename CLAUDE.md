@@ -42,6 +42,6 @@ Two products share this repo. **Shoebox** is `scenes/` and the rules below. **Th
 - Read `docs/caesar-prd.md` first. Text, picture with voice, and theme only: add no study tasks.
 - Keep it in `caesar/`, never in `scenes/`: the tests treat every folder there as a Shoebox scene.
 - Quote the play exactly from Project Gutenberg text 1522 and store the scene in `caesar/text/`. Write the plain version ourselves; never copy the class book or another modern version.
-- The voice is Kokoro `bm_george`. Send a whole speech, not single lines. `data-t` on each line is its start in the clip.
+- Each character has a voice made by Qwen3-TTS VoiceDesign in VoiceStudio; the recipe is in `docs/decisions.md` (2026-12-28). Send a whole speech, not single lines. Transcribe each take and check every word: this model changes words. `data-t` on each line is its start in the clip.
 - This repo is public: keep out the class unit plan, lesson dates, and school, staff and student names.
 - The K-5 word, sentence and sight-word rules do not apply. The no-build, art and learning-claim rules do.
