@@ -7,7 +7,7 @@ Status: cut down by the owner, 2026-12-27. Act 3, Scene 2 is built as the first 
 A web page to read beside *Julius Caesar*, for grade 6. Each scene has three things:
 
 1. **Text.** A short passage in Shakespeare's words. A plain English version of each line shows on request.
-2. **Picture and voice.** A shadow theatre scene. Two British voices, one for Brutus and one for Antony, act the passage; the speaker moves with each line, the crowd reacts to the key lines, and the line being read lights up.
+2. **Picture and voice.** A shadow theatre scene. Two British voices, one for Brutus and one for Antony, act the passage, and the line being read lights up. The picture acts too: the speaker takes a pose for each line and moves with the loudness of the voice, the camera moves in and out, and the crowd changes its mind.
 3. **Theme.** Short notes beside the key lines, a few sentences on the theme, and one question.
 
 The reader can pop out into a small window, with the picture on top and the lines passing under it.
