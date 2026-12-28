@@ -119,3 +119,7 @@ Recipe: VoiceStudio, engine `mlx-audio`, model `qwen3-tts`, a whole speech at on
 - Antony: "A British stage actor in his thirties playing Mark Antony in a Shakespeare play. Warm, rich voice full of grief. He speaks to a crowd, starts quietly, and grows bitter and ironic, with natural pauses."
 
 The voice moves from take to take, so another seed is another person. The take the owner heard said "If it was so" for "If it were so"; a retake with a semicolon after "so" said every word. It was picked for the closest length and pitch range.
+
+## 2026-12-28: the Caesar picture acts
+
+The owner asked for stronger animation. Each line now directs a pose, a camera move and the mood of the crowd. The story it tells is the theme: the crowd cheers for Brutus, then Antony turns it round to look for him, while Caesar's wreath falls and the sky goes red. All of it waits for Play, ends with the speech and is off under reduced motion.
