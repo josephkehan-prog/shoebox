@@ -1,6 +1,6 @@
 # Julius Caesar reader's companion: product requirements
 
-Status: cut down by the owner, 2026-12-27. Act 3, Scene 2 is built as the first scene.
+Status: cut down by the owner, 2026-12-27. Act 3, Scenes 1 and 2 are built.
 
 ## What it is
 
@@ -24,7 +24,7 @@ One question runs through the play: is Brutus a hero or a traitor?
 | 2.1 | Ambition | "That lowliness is young ambition’s ladder," |
 | 2.2 | Ambition | "Your wisdom is consum’d in confidence." |
 | 2.3 | Leadership | "If thou read this, O Caesar, thou mayest live;" |
-| 3.1 | Ambition, Leadership | "But I am constant as the northern star," |
+| 3.1 (built) | Ambition, Leadership | "But I am constant as the northern star," |
 | 3.2 (built) | Rhetoric, Ambition | "For Brutus is an honourable man," |
 | 4.1 and 4.2 | Leadership | "But hollow men, like horses hot at hand," |
 | 4.3 | Leadership | "There is a tide in the affairs of men," |

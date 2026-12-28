@@ -123,3 +123,12 @@ The voice moves from take to take, so another seed is another person. The take t
 ## 2026-12-28: the Caesar picture acts
 
 The owner asked for stronger animation. Each line now directs a pose, a camera move and the mood of the crowd. The story it tells is the theme: the crowd cheers for Brutus, then Antony turns it round to look for him, while Caesar's wreath falls and the sky goes red. All of it waits for Play, ends with the speech and is off under reduced motion.
+
+## 2026-12-28: Caesar 3.1, its cast and its picture
+
+Three parts: Caesar's northern star speech, the killing, and Antony alone. Theme: leader or tyrant. The killing shows raised knives and a fall, with no blood. Same recipe as 3.2, with these voices and seeds (each take was transcribed and its pitch compared):
+
+- Caesar, seed 24: "A British stage actor in his sixties playing Julius Caesar in a Shakespeare play. Powerful, proud, commanding voice. He speaks slowly to the Senate, certain that he is greater than other men." His last words are cut from the same take, so that they stay his voice.
+- Casca, seed 12: "A British stage actor in his forties playing Casca in a Shakespeare play. Rough, fierce, low voice. He shouts as he strikes."
+- Cinna, seed 14: "A young British stage actor playing Cinna in a Shakespeare play. Bright, excited voice. He shouts in triumph to a crowd in the street."
+- Brutus, seed 22, and Antony, seed 23, with their descriptions from 3.2: these takes sit closest to their pitch there.

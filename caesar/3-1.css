@@ -1,0 +1,63 @@
+/* Act 3, Scene 1. Shared poses, camera and voice are in caesar.css; this file holds what only this scene has.
+   --go on each man is how far he can reach toward Caesar. */
+/* Cold moonlight, until the killing turns it warm. */
+:root { --dark: #0a0d18; }
+.art { --slit: #a9c0da; }
+:is([data-beat], [data-who=antony]) { --slit: #f0a044; }
+[data-cam=close] { --x: -400px; --y: -10px; --zoom: 1.5; }
+[data-cam=star] { --x: -250px; --y: 0px; --zoom: 1.25; }
+[data-cam=body] { --x: -270px; --y: -150px; --zoom: 1.4; }
+
+/* The men: hands hidden, closing in while Caesar talks. */
+.man { --arm: 76deg; --arm2: 84deg; --lean: 1deg; --bow: 4deg; --step: 0px; --loud: 0; --near: 0; transform: translateX(calc(var(--go) * var(--near))); }
+[data-near="1"] .man { --near: .2; } [data-near="2"] .man { --near: .42; --lean: 4deg; } [data-near="3"] .man { --near: .62; --lean: 6deg; }
+[data-beat=strike] .man { --near: 1; --arm: -72deg; --lean: 9deg; --bow: 0deg; }
+[data-beat=strike] .mb { --near: .1; --arm: 70deg; --lean: -3deg; }
+[data-beat=last] .man { --near: .15; --arm: 40deg; --lean: -4deg; }
+[data-beat=last] .mb { --near: .1; --arm: -66deg; --lean: 2deg; }
+[data-beat=fall] .man { --near: -.35; --arm: 50deg; --lean: -5deg; --bow: 12deg; }
+[data-beat=free] .man { --near: -.35; --arm: -84deg; --arm2: -120deg; --lean: -4deg; --bow: -10deg; }
+[data-beat=calm] .man { --near: -.35; --arm: 70deg; --lean: 0deg; }
+[data-beat=calm] .mb { --near: 0; --arm: -22deg; --arm2: -138deg; --lean: -3deg; --bow: -5deg; }
+[data-who=antony] .man { transform: translateX(-900px); opacity: 0; }
+
+/* Caesar: he turns to Brutus, then falls and stays down. */
+[data-beat=strike] .caesar { --lean: -9deg; --bow: -14deg; }
+[data-beat=last] .caesar { scale: -1 1; }
+:is([data-beat=fall], [data-beat=free], [data-beat=calm], [data-who=antony]) .caesar {
+  --arm: 78deg; --arm2: 84deg; --lean: 0deg; --bow: 0deg; --step: 0px; --loud: 0;
+  scale: -1 1; translate: -185px -10px; rotate: 86deg;
+}
+.lost { opacity: 0; transform: translate(-70px, -250px) rotate(-300deg); }
+:is([data-beat=fall], [data-beat=free], [data-beat=calm], [data-who=antony]) :is(.caesar .wreath, .star) { opacity: 0; }
+:is([data-beat=fall], [data-beat=free], [data-beat=calm], [data-who=antony]) .lost { opacity: 1; transform: none; }
+:is([data-beat=fall], [data-beat=free], [data-beat=calm], [data-who=antony]) .senate { transform: translateY(260px); }
+[data-cam=star] .star { transform: scale(1.55) rotate(90deg); }
+
+/* Antony kneels, then stands as Caesar's spirit rises behind him. */
+.kneel { opacity: 0; transform: translateX(-620px); }
+.stand { opacity: 0; transform: scaleY(.62); }
+[data-who=antony] .kneel { opacity: 1; transform: none; }
+:is([data-beat=spirit], [data-beat=dogs]) .kneel { opacity: 0; }
+:is([data-beat=spirit], [data-beat=dogs]) .stand { opacity: 1; transform: none; }
+.spirit { opacity: 0; transform: translateY(330px); --arm: 0deg; }
+:is([data-beat=spirit], [data-beat=dogs]) .spirit { opacity: .9; transform: none; }
+.dog { transform: translateX(-1500px); }
+[data-beat=dogs] .dog { transform: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .man { transition: transform 1.3s cubic-bezier(.4, .1, .3, 1), opacity 1.6s; }
+  [data-beat=strike] .man { transition: transform .45s var(--d) cubic-bezier(.3, 1.4, .5, 1); }
+  [data-who=antony] .man { transition: transform 2.6s ease-in, opacity 2.6s; }
+  [data-beat=strike] .man:not(.mb) .beat { animation: stab .75s calc(.45s + var(--d)) ease-in-out 3; }
+  .caesar { transition: scale .5s ease-in-out, rotate 1.25s cubic-bezier(.6, .04, .8, .5), translate 1.25s ease-in; }
+  .caesar .wreath { transition: opacity .3s .5s; }
+  .lost { transition: opacity .2s .5s, transform 1.5s .5s; transition-timing-function: ease, linear(0, .21 15%, .39 24%, .6 32%, 1 45%, .81 53%, .75 59%, .79 66%, 1 77%, .95 85%, 1); }
+  .senate { transition: transform 2.2s ease-in; }
+  .star { transition: transform 1.6s cubic-bezier(.3, 1.4, .5, 1), opacity 1.4s; }
+  .kneel { transition: transform 2.2s cubic-bezier(.2, .7, .3, 1), opacity .5s; }
+  .stand { transition: transform .9s cubic-bezier(.3, 1.3, .5, 1), opacity .3s; }
+  .spirit { transition: transform 3.2s cubic-bezier(.2, .7, .3, 1), opacity 2s; }
+  .dog { transition: transform 1.7s var(--d) cubic-bezier(.2, .6, .3, 1); }
+}
+@keyframes stab { 50% { transform: rotate(52deg); } }
