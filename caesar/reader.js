@@ -16,22 +16,22 @@ const moods = {
   rage: { frames: [{}, { transform: 'translate(8px, -30px) rotate(6deg)' }, {}], duration: 440, iterations: 9 },
 };
 
+// A line's data-* are its cues: they go on the scene, and the CSS does the rest.
 function act(li) {
   if (still.matches) return;
-  const lines = [...li.parentElement.querySelectorAll('[data-t]')], n = lines.indexOf(li);
-  Object.assign(scene.dataset, { pose: li.dataset.pose, cam: li.dataset.cam, crowd: li.dataset.crowd });
-  scene.toggleAttribute('data-fell', lines.slice(0, n + 1).some(l => l.matches('[data-fall]')));
-  // The sky reddens as Antony goes on.
-  scene.style.setProperty('--heat', scene.dataset.who === 'antony' ? .85 * n / (lines.length - 1) : 0);
-  const mood = moods[li.dataset.crowd];
-  if (mood) scene.querySelectorAll('.bob').forEach((b, i) => {
+  const { t, ...cues } = li.dataset;
+  for (const k of Object.keys(scene.dataset)) if (k !== 'who') delete scene.dataset[k];
+  Object.assign(scene.dataset, cues);
+  scene.style.setProperty('--heat', cues.heat ?? 0);   // the sky reddens
+  const mood = moods[cues.crowd];
+  if (mood) scene.querySelectorAll(cues.movers ?? '.bob').forEach((b, i) => {
     b.animate(mood.frames, { duration: mood.duration, iterations: mood.iterations, delay: i * 5 % 12 * 40, easing: 'ease-in-out' });
   });
 }
 
 // Back to the picture at rest.
 function rest() {
-  for (const k of ['who', 'pose', 'cam', 'crowd', 'fell']) delete scene.dataset[k];
+  for (const k of Object.keys(scene.dataset)) delete scene.dataset[k];
   scene.style.removeProperty('--heat');
 }
 
@@ -61,12 +61,12 @@ voices.forEach((v, i) => {
   v.ontimeupdate = v.onseeked = sync;
   v.onplay = () => {
     for (const o of voices) if (o !== v) o.pause();
-    const who = v.closest('section').id;
+    const part = v.closest('section');
     last = v;
     scene.classList.remove('go');
-    // Antony's first words: Brutus walks off.
-    if (who === 'antony' && v.currentTime < 1) { scene.getBoundingClientRect(); scene.classList.add('go'); }
-    scene.dataset.who = who;
+    // A part that opens with a move, such as Brutus walking off.
+    if ('enter' in part.dataset && v.currentTime < 1) { scene.getBoundingClientRect(); scene.classList.add('go'); }
+    scene.dataset.who = part.id;
     play.textContent = 'Pause';
     sync();
     follow(v);
