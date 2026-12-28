@@ -8,6 +8,7 @@
 [data-cam=his] { --x: -170px; --y: -20px; --zoom: 1.45; }
 [data-cam=hers] { --x: -560px; --y: -20px; --zoom: 1.45; }
 [data-cam=both] { --x: -330px; --y: -130px; --zoom: 1.4; }
+.stone { --slit: #a98d92; }
 /* The window shows her dream. */
 .dream, .gold { opacity: 0; } .dream { transform: translateY(40px); }
 [data-show=d1] .d1, [data-show=d2] .d2, [data-show=d3] .d3, [data-show=d4] .d4 { opacity: 1; transform: none; }
@@ -19,7 +20,7 @@
 .decius { transform: translateX(-560px); --bow: 8deg; } [data-decius] .decius { transform: none; }
 [data-decius] .calphurnia.st { --bow: 16deg; --lean: 4deg; }
 /* Caesar's robe leaves its hook and comes to him. */
-[data-robe] .robe { transform: translate(-655px, 74px) scale(1.02); }
+[data-robe] .robe { transform: translate(-652px, 44px); }
 @media (prefers-reduced-motion: no-preference) {
   .dream { transition: opacity .9s, transform 1.2s ease-out; } .dead { transition: transform 1.6s var(--d) cubic-bezier(.2, .8, .3, 1); }
   [data-show=d3] .d3 { animation: ride 3.6s ease-in-out; }

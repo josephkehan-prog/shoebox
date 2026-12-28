@@ -132,3 +132,31 @@ Three parts: Caesar's northern star speech, the killing, and Antony alone. Theme
 - Casca, seed 12: "A British stage actor in his forties playing Casca in a Shakespeare play. Rough, fierce, low voice. He shouts as he strikes."
 - Cinna, seed 14: "A young British stage actor playing Cinna in a Shakespeare play. Bright, excited voice. He shouts in triumph to a crowd in the street."
 - Brutus, seed 22, and Antony, seed 23, with their descriptions from 3.2: these takes sit closest to their pitch there.
+
+## 2026-12-28: all of the book, and a contents page
+
+The owner asked for "all of the book", with sound and picture. The other ten scenes of the plan are built the same way as 3.1 and 3.2. `/caesar/` is now the contents page, and 3.2 moved from `index.html` to `3-2.html`.
+
+- The people in the new scenes are one figure (`.fig`) with different hair. The line's `data-by` names the speaker: that figure takes the pose, and the others rest.
+- Two deaths in Act 5 are shown by a sword left standing and by the light going out.
+- In 4.1 the people who are to die are faces on a hanging list, and a red blot covers each one.
+- The standing swords lean and have a round pommel, because an upright sword with a straight guard looked like a Christian cross.
+
+Voices: the recipe of 3.1, at least ten takes for each part. Every take was transcribed. A take was used only if its words were right and its pitch fitted the character. Brutus, Antony and Caesar keep their descriptions; Brutus in the quarrel has "He is angry with an old friend. He starts low and controlled, and his anger grows." The new ones:
+
+- Marullus: "A British stage actor in his fifties playing an angry Roman official in a Shakespeare play. Strong, stern voice. He scolds a crowd in the street, and his anger grows."
+- Flavius: "A British stage actor in his forties playing a Roman official in a Shakespeare play. Low, cool, careful voice. He speaks quietly to a friend about a danger."
+- Soothsayer: "A very old British stage actor playing a soothsayer in a Shakespeare play. Thin, cracked, eerie voice. He calls out a warning, slowly."
+- Cassius: "A British stage actor in his forties playing Cassius in a Shakespeare play. Lean, quick, clever voice, intense and persuasive. He speaks closely to a friend, with bitterness under the surface."
+- Casca: "A British stage actor in his forties playing Casca in a Shakespeare play. Rough, low voice. He is frightened and out of breath in a terrible storm."
+- Calphurnia: "A British stage actress in her forties playing the wife of Julius Caesar in a Shakespeare play. Warm, worried voice. She pleads with her husband, afraid for his life."
+- Decius: "A British stage actor in his thirties playing a flatterer in a Shakespeare play. Smooth, charming voice. He smiles as he lies."
+- Artemidorus: "An older British stage actor playing a teacher in a Shakespeare play. Clear, urgent, hushed voice. He reads a secret letter aloud and is afraid."
+- Octavius: "A British stage actor in his thirties playing Octavius Caesar in a Shakespeare play. Low, cold, clipped male voice. He gives an order quietly."
+- Lepidus: "A British stage actor in his fifties playing Lepidus in a Shakespeare play. Soft, weak, obedient voice."
+- Ghost: "A British stage actor in his sixties playing the ghost of Julius Caesar in a Shakespeare play. Very slow, deep, hollow whispering voice."
+- Pindarus: "A young British stage actor in a Shakespeare play. He shouts bad news down from a hilltop during a battle, out of breath."
+- Titinius: "A British stage actor in his thirties in a Shakespeare play. He finds his friend dead and speaks in shock and grief."
+- Cato: "A British stage actor in his thirties playing a brave Roman soldier in a Shakespeare play. Strong, deep male voice. He shouts his name proudly in battle."
+
+Seeds: 1-1 marullus 29, 1-1 flavius 11, 1-2 caesar 16, 1-2 soothsayer 19, 1-2 cassius 15, 1-3 casca 20, 1-3 cassius 16, 2-1 brutus-alone 26, 2-1 brutus-plot 13, 2-2 calphurnia 18, 2-2 caesar 18, 2-2 decius 13, 2-3 artemidorus 40, 4-1 antony 12, 4-1 octavius 22, 4-1 lepidus 12, 4-1 brutus 15, 4-3 cassius-quarrel 18, 4-3 brutus-quarrel 21, 4-3 brutus-tide 20, 4-3 brutus-ghost 17, 4-3 ghost-ghost 11, 5-1 cassius 13, 5-1 brutus 15, 5-1 pindarus 15, 5-1 titinius 18, 5-5 cato 22, 5-5 brutus 18, 5-5 antony 18. The letter in 2.3 was sent with "Sinna" and "Simber": with the real spelling the voice said "Timber". The ghost has an echo. The transcriber hears "cull", "rived" and "upmost" as "call", "writhed" and "utmost" in most takes, so a person should listen to those three.

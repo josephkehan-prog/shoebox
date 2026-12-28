@@ -10,7 +10,7 @@
 [data-cam=left] { --x: -140px; --y: -40px; --zoom: 1.45; }
 .fly, .crow, .crows, :is([data-birds=crows], [data-birds=low]) .sit { opacity: 0; }
 [data-birds=fly] .fly { opacity: 1; } [data-birds=fly] .sit { opacity: 0; }
-.fly { transform: translateY(40px) scale(.9); } [data-birds=fly] .fly { transform: translate(260px, -190px) scale(.7); }
+.fly { transform: none; } [data-birds=fly] .fly { transform: translate(260px, -190px) scale(.7); }
 :is([data-birds=crows], [data-birds=low]) :is(.crow, .crows) { opacity: 1; } .crow { transform: translateY(-190px); } [data-birds=crows] .crow { transform: none; } [data-birds=low] .crow { transform: translateY(92px) scale(1.25); }
 [data-near="1"] .cassius { --step: 40px; } [data-near="1"] .brutus { --step: 40px; } [data-near="2"] .cassius { --step: 96px; --arm: 10deg; } [data-near="2"] .brutus { --step: 96px; --arm: 10deg; }
 [data-near] :is(.flag, .eagles) { opacity: 0; }
