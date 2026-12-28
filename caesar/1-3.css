@@ -1,0 +1,34 @@
+/* 1.3: what only this scene has. The camera, the poses and the voice are in caesar.css. */
+/* The person who speaks takes the pose of the line and moves with the voice; the others rest. */
+.fig { --loud: 0; --arm: 76deg; --arm2: 84deg; --lean: 0deg; --bow: 0deg; --step: 0px; }
+[data-by=casca] .casca, [data-by=cassius] .cassius { --loud: inherit; --arm: inherit; --arm2: inherit; --lean: inherit; --bow: inherit; --step: inherit; }
+
+:root { --dark: #071019; }
+.art { --slit: #b7d6cd; }
+[data-heat] { --slit: #ffb45c; }
+[data-cam=near] { --x: -40px; --y: -30px; --zoom: 1.45; }
+[data-cam=oak] { --x: 0px; --y: -90px; --zoom: 1.3; }
+.casca { --arm2: 40deg; } .cassius { opacity: 0; transform: translateX(-560px); }
+[data-two] .cassius { opacity: 1; transform: none; }
+.half { transform-origin: 0 0; } [data-show=oak] .l { transform: rotate(-24deg); } [data-show=oak] .r2 { transform: rotate(22deg); }
+.sea { transform: translateY(230px); } [data-show=sea] .sea { transform: translateY(20px); } [data-high] .sea { transform: translateY(-70px); }
+.drop { opacity: 0; } .bolt, .gods, .chain, .beasts, .mane { opacity: 0; }
+[data-show=gods] .gods { opacity: .92; } .left { transform: rotate(58deg); } [data-show=gods] .left { transform: rotate(-24deg); }
+[data-show=bolt] .bolt { opacity: 1; }
+.chain { transform: translateY(-160px); } [data-show=chain] .chain { opacity: 1; transform: none; }
+.cl { transform-origin: -292px 0; } .cr { transform-origin: 292px 0; }
+[data-snap] .cl { transform: rotate(48deg); } [data-snap] .cr { transform: rotate(-48deg); }
+[data-show=wolf] .beasts { opacity: 1; } .flock { opacity: 0; transform: translateX(-90px); } [data-flock] .flock { opacity: 1; transform: none; } [data-lion] .mane { opacity: 1; } [data-lion] .wolf { transform: scale(1.12); }
+@media (prefers-reduced-motion: no-preference) {
+  .casca, .cassius { transition: transform 1.8s cubic-bezier(.2, .7, .3, 1), opacity .6s; }
+  .half { transition: transform 1.1s .3s cubic-bezier(.5, 0, .4, 1.4); }
+  .sea { transition: transform 2s cubic-bezier(.3, .6, .3, 1); }
+  .clouds { transition: transform 2.4s ease-in-out; } [data-wind] .clouds { transform: translateX(70px); } [data-show=sea] .clouds, [data-show=fire] .clouds { transform: translateX(-50px); }
+  [data-show=fire] .drop, [data-show=bolt] .drop { animation: fall 1.5s var(--d) linear 3; }
+  .bolt { transition: opacity .5s ease-out; } .gods { transition: opacity .8s; } .left { transition: transform 1.2s cubic-bezier(.4, 0, .3, 1.5); }
+  .chain { transition: transform 1s cubic-bezier(.3, 1.3, .5, 1), opacity .5s; } .cl, .cr { transition: transform 1.2s cubic-bezier(.4, 0, .5, 1.3); }
+  .beasts, .flock, .mane { transition: opacity .8s, transform 1.4s ease-out; } .wolf { transition: transform 1s; }
+  [data-quake] .cam { animation: quake .24s linear 6; }
+}
+@keyframes fall { 0% { opacity: 0; transform: translateY(-60px); } 15%, 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(330px); } }
+@keyframes quake { 25% { translate: 7px 4px; } 75% { translate: -7px -3px; } }

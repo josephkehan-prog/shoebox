@@ -1,0 +1,31 @@
+/* 5.1 and 5.3: what only this scene has. The camera, the poses and the voice are in caesar.css. */
+/* The person who speaks takes the pose of the line and moves with the voice; the others rest. */
+.fig { --loud: 0; --arm: 76deg; --arm2: 84deg; --lean: 0deg; --bow: 0deg; --step: 0px; }
+[data-by=cassius] .cassius, [data-by=brutus] .brutus, [data-by=pindarus] .pindarus, [data-by=titinius] .titinius { --loud: inherit; --arm: inherit; --arm2: inherit; --lean: inherit; --bow: inherit; --step: inherit; }
+
+:root { --dark: #160810; }
+.art { --slit: #ffbd6a; }
+[data-cam=flag] { --x: -330px; --y: 0px; --zoom: 1.35; }
+[data-cam=both] { --x: -330px; --y: -60px; --zoom: 1.4; }
+[data-cam=left] { --x: -140px; --y: -40px; --zoom: 1.45; }
+.fly, .crow, .crows, :is([data-birds=crows], [data-birds=low]) .sit { opacity: 0; }
+[data-birds=fly] .fly { opacity: 1; } [data-birds=fly] .sit { opacity: 0; }
+.fly { transform: translateY(40px) scale(.9); } [data-birds=fly] .fly { transform: translate(260px, -190px) scale(.7); }
+:is([data-birds=crows], [data-birds=low]) :is(.crow, .crows) { opacity: 1; } .crow { transform: translateY(-190px); } [data-birds=crows] .crow { transform: none; } [data-birds=low] .crow { transform: translateY(92px) scale(1.25); }
+[data-near="1"] .cassius { --step: 40px; } [data-near="1"] .brutus { --step: 40px; } [data-near="2"] .cassius { --step: 96px; --arm: 10deg; } [data-near="2"] .brutus { --step: 96px; --arm: 10deg; }
+[data-near] :is(.flag, .eagles) { opacity: 0; }
+.ring, .hill, .spirit, .titinius, .stuck, .down1, .swords { opacity: 0; }
+[data-show=ring] :is(.ring) { opacity: 1; } [data-hill] .hill { opacity: 1; transform: none; } .hill { transform: translateY(260px); }
+:is([data-show=ring], [data-hill], [data-down], [data-end]) :is(.flag, .eagles) { opacity: 0; } :is([data-hill], [data-gone]) .brutus { opacity: 0; }
+.rider { transform: translateX(-260px); } [data-show=ring] .rider { transform: translateX(-70px); } [data-close] .rider { transform: none; }
+/* Cassius goes down; only his sword and his cloak are left. */
+[data-down] .up1, [data-end] .up1 { opacity: 0; } [data-down] .down1 { opacity: 1; } [data-end] .down1 { opacity: 0; } [data-end] .stuck { opacity: 1; }
+[data-end][data-gone] .titinius { opacity: 1; transform: none; } .titinius { transform: translateX(-420px); --arm: 30deg; }
+.rise { transform: translateY(360px); } [data-show=spirit] .spirit { opacity: .92; } [data-show=spirit] .rise { transform: none; }
+[data-swords] .swords { opacity: 1; } .turned { transform: translateY(-190px); } [data-swords="1"] .turned { transform: translateY(-60px); } [data-swords="2"] .turned { transform: translateY(34px); }
+@media (prefers-reduced-motion: no-preference) {
+  .sit, .ring, .up1, .down1, .stuck, .flag, .eagles, .swords { transition: opacity .7s; } .fly { transition: transform 3s ease-in, opacity .4s; }
+  .crow { transition: transform 1.8s var(--d) cubic-bezier(.3, .7, .3, 1), opacity .5s var(--d); } .hill { transition: transform 1.4s cubic-bezier(.2, .7, .3, 1), opacity .4s; }
+  .rider { transition: transform 1.8s var(--d) cubic-bezier(.3, .6, .3, 1); } .titinius, .brutus { transition: opacity .8s, transform 1.6s cubic-bezier(.2, .7, .3, 1); }
+  .spirit { transition: opacity 1.6s; } .rise { transition: transform 3s cubic-bezier(.2, .7, .3, 1); } .turned { transition: transform 1.2s var(--d) cubic-bezier(.5, 0, .3, 1.2); }
+}

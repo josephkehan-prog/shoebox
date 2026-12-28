@@ -1,0 +1,33 @@
+/* 5.4 and 5.5: what only this scene has. The camera, the poses and the voice are in caesar.css. */
+/* The person who speaks takes the pose of the line and moves with the voice; the others rest. */
+.fig { --loud: 0; --arm: 76deg; --arm2: 84deg; --lean: 0deg; --bow: 0deg; --step: 0px; }
+[data-by=cato] .cato, [data-by=brutus] .brutus, [data-by=antony] .antony { --loud: inherit; --arm: inherit; --arm2: inherit; --lean: inherit; --bow: inherit; --step: inherit; }
+
+:root { --dark: #0f0918; }
+.art { --slit: #ffbd7a; }
+[data-night] { --slit: #a9b8dc; }
+[data-cam=near] { --x: -340px; --y: -190px; --zoom: 1.5; }
+[data-cam=cato] { --x: -270px; --y: -20px; --zoom: 1.4; }
+[data-cam=left] { --x: 0px; --y: -20px; --zoom: 1.45; }
+[data-cam=bier] { --x: -330px; --y: -190px; --zoom: 1.45; }
+.night, .stars, .dawn, .last, .peace, .sword, .friends, .ghosts, .man1 { opacity: 0; }
+.cato { --arm: -60deg; } .spear { transform: rotate(var(--a)); }
+:is([data-act=last], [data-act=gone], [data-act=peace]) .war { opacity: 0; }
+[data-act=last] .last, [data-act=gone] .sword, [data-act=peace] .peace { opacity: 1; }
+[data-night] .stars { opacity: 1; } [data-night="1"] .night { opacity: .82; } [data-night="2"] .night { opacity: .95; }
+.disc { transform: translateY(0); } [data-night="1"] .disc { transform: translateY(190px); opacity: .96; } [data-night="2"] .disc { transform: translateY(330px); opacity: .8; }
+[data-ghost] .ghosts { opacity: .8; } .shade { transform: translateY(300px); } [data-ghost] .shade { transform: none; } [data-calm] .bend { transform: rotate(24deg); } [data-calm="2"] .ghosts { opacity: 0; }
+.friends { transform: translateY(40px); } [data-friends] .friends { opacity: 1; transform: none; }
+.friend { transform: translateY(60px); } [data-friends] .friend { transform: none; }
+.octavius, .soldier { --bow: 14deg; } .antony { --arm: 40deg; }
+/* Nature stands up: the sun comes back, with the shape of a man in it. */
+[data-act=peace] .disc { transform: translateY(150px); } [data-rise] .disc { transform: translateY(-20px); } [data-rise] .dawn { opacity: .4; }
+[data-man] .man1 { opacity: .9; } .man1 { transform: translateY(60px); } [data-man] .man1 { transform: none; }
+[data-act=peace] .night { opacity: .5; } [data-rise] .night { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .night, .stars, .dawn, .ghosts { transition: opacity 2s; } .war, .last, .peace, .sword { transition: opacity 1.1s; }
+  .disc { transition: transform 3.4s ease-in-out, opacity 2.4s; } .shade { transition: transform 2.4s cubic-bezier(.2, .7, .3, 1); } .bend { transition: transform 1.4s ease-in-out; }
+  .friends { transition: opacity 1s, transform 1s; } .friend { transition: transform 1.2s var(--d) cubic-bezier(.2, .8, .3, 1); } .man1 { transition: opacity 2s, transform 2.4s ease-out; }
+  [data-act=war] .torn { animation: flap 1.4s ease-in-out 3; }
+}
+@keyframes flap { 50% { transform: skewY(5deg) scaleX(.94); } }

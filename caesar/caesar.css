@@ -59,8 +59,6 @@ figure { margin: 0; } figcaption { font-size: .85em; }
 
 /* ---------- the picture: each line names a pose, a camera and a mood for the crowd (data-* on the line, copied to the scene) ---------- */
 .slit { fill: var(--slit, #f0a044); } .far { --slit: #a83a1c; }
-.brutus, [data-who=brutus] .antony { display: none; }
-[data-who=brutus] .brutus { display: inline; }
 .art {
   --arm: -24deg; --arm2: 82deg; --lean: 0deg; --bow: 0deg; --step: 0px;   /* the pose */
   --x: 0px; --y: 0px; --zoom: 1;                                         /* the camera */
@@ -83,12 +81,9 @@ figure { margin: 0; } figcaption { font-size: .85em; }
 .arm2 { transform: rotate(var(--arm2)); }
 .heat { opacity: var(--heat, 0); }
 .sun { transform: translateY(calc(var(--heat, 0) * 90px)); }
-[data-fall] .wreath { transform: translate(-134px, 64px) rotate(-372deg); }
 /* Hands: up at rest and when the crowd cheers or rages, down while it listens. */
 .wave.x, [data-who] .wave { transform: translateY(180px); }
 :is([data-crowd=cheer], [data-crowd=rage]) .wave { transform: none; }
-/* Antony's last line: the people on the right turn their backs on him to look for Brutus. */
-[data-crowd=rage] .r { transform: scaleX(-1); }
 
 @media (prefers-reduced-motion: no-preference) {
   .cam { transition: transform 1.7s cubic-bezier(.45, .05, .2, 1); }
@@ -97,10 +92,7 @@ figure { margin: 0; } figcaption { font-size: .85em; }
   .wave { transition: transform .7s var(--d) cubic-bezier(.3, 1.4, .5, 1); }
   .turn { transition: transform .5s ease-in-out; }
   .heat { transition: opacity 3s; } .sun { transition: transform 3s ease-out; }
-  .wreath { transition: transform 1.2s 1.2s ease-in; transition-timing-function: linear(0, .21 15%, .39 24%, .6 32%, 1 45%, .81 53%, .75 59%, .79 66%, 1 77%, .95 85%, 1); }
   /* The body moves with the loudness of the voice. */
   .nod { transform: rotate(calc(var(--loud) * -7deg)); }
   .beat { transform: rotate(calc(var(--loud) * -9deg)); }
-  .go .leave { animation: leave 7s ease-out backwards; }
 }
-@keyframes leave { from { transform: translateX(-560px); } }

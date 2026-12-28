@@ -1,0 +1,33 @@
+/* 2.1: what only this scene has. The camera, the poses and the voice are in caesar.css. */
+/* The person who speaks takes the pose of the line and moves with the voice; the others rest. */
+.fig { --loud: 0; --arm: 76deg; --arm2: 84deg; --lean: 0deg; --bow: 0deg; --step: 0px; }
+[data-by=brutus] .brutus { --loud: inherit; --arm: inherit; --arm2: inherit; --lean: inherit; --bow: inherit; --step: inherit; }
+
+:root { --dark: #080a1c; }
+.art { --slit: #b9c4e6; }
+[data-show=egg], [data-show=men] { --slit: #e8a25a; }
+[data-cam=near] { --x: -100px; --y: -20px; --zoom: 1.45; }
+[data-cam=high] { --x: -230px; --y: 0px; --zoom: 1.25; }
+[data-cam=prop] { --x: -500px; --y: -170px; --zoom: 1.45; }
+/* What Brutus imagines rises in front of the moon, one thing at a time. */
+.prop { opacity: 0; transform: translateY(420px); }
+[data-show=adder] .adder, [data-show=ladder] .ladder, [data-show=egg] .egg { opacity: 1; transform: none; }
+.climber { transform: translate(884px, 500px) rotate(8deg); }
+[data-climb="1"] .climber { transform: translate(926px, 372px) rotate(8deg); }
+:is([data-climb="2"], [data-climb="3"]) .climber { transform: translate(962px, 262px) rotate(8deg); }
+[data-climb="3"] .face { transform: scaleX(-1); }
+.crack, .glow { opacity: 0; }
+[data-hatch] .crack { opacity: 1; } [data-hatch] .glow { opacity: .75; }
+[data-hatch] .young { transform: translate(-24px, -30px) scale(1.06); }
+.young { transform-origin: 900px 380px; }
+/* The plotters come out of the dark, hooded. */
+.man { transform: translateX(-760px); --bow: 10deg; }
+[data-show=men] .man { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .prop { transition: transform 1.2s cubic-bezier(.2, .8, .3, 1), opacity .5s; }
+  .climber { transition: transform 2s ease-in-out; }
+  .face { transition: transform .5s; }
+  .crack, .glow { transition: opacity .8s; }
+  .young { transition: transform 1s cubic-bezier(.3, 1.8, .5, 1); }
+  .man { transition: transform 2s var(--d) cubic-bezier(.2, .7, .3, 1); }
+}

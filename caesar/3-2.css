@@ -1,0 +1,11 @@
+/* 3.2: what only this scene has. The camera, the poses and the voice are in caesar.css. */
+.brutus, [data-who=brutus] .antony { display: none; }
+[data-who=brutus] .brutus { display: inline; }
+[data-fall] .wreath { transform: translate(-134px, 64px) rotate(-372deg); }
+/* Antony's last line: the people on the right turn their backs on him to look for Brutus. */
+[data-crowd=rage] .r { transform: scaleX(-1); }
+@media (prefers-reduced-motion: no-preference) {
+  .wreath { transition: transform 1.2s 1.2s ease-in; transition-timing-function: linear(0, .21 15%, .39 24%, .6 32%, 1 45%, .81 53%, .75 59%, .79 66%, 1 77%, .95 85%, 1); }
+  .go .leave { animation: leave 7s ease-out backwards; }
+}
+@keyframes leave { from { transform: translateX(-560px); } }
