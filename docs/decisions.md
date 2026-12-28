@@ -160,3 +160,7 @@ Voices: the recipe of 3.1, at least ten takes for each part. Every take was tran
 - Cato: "A British stage actor in his thirties playing a brave Roman soldier in a Shakespeare play. Strong, deep male voice. He shouts his name proudly in battle."
 
 Seeds: 1-1 marullus 29, 1-1 flavius 11, 1-2 caesar 16, 1-2 soothsayer 19, 1-2 cassius 15, 1-3 casca 20, 1-3 cassius 16, 2-1 brutus-alone 26, 2-1 brutus-plot 13, 2-2 calphurnia 18, 2-2 caesar 18, 2-2 decius 13, 2-3 artemidorus 40, 4-1 antony 12, 4-1 octavius 22, 4-1 lepidus 12, 4-1 brutus 15, 4-3 cassius-quarrel 18, 4-3 brutus-quarrel 21, 4-3 brutus-tide 20, 4-3 brutus-ghost 17, 4-3 ghost-ghost 11, 5-1 cassius 13, 5-1 brutus 15, 5-1 pindarus 15, 5-1 titinius 18, 5-5 cato 22, 5-5 brutus 18, 5-5 antony 18. The letter in 2.3 was sent with "Sinna" and "Simber": with the real spelling the voice said "Timber". The ghost has an echo. The transcriber hears "cull", "rived" and "upmost" as "call", "writhed" and "utmost" in most takes, so a person should listen to those three.
+
+## 2026-12-28: a film of the twelve scenes
+
+The owner asked for the book as a movie. It is one video, 17 minutes, made from the same pages and clips: a title card for each scene, Shakespeare's lines as subtitles, a plain-English caption track, chapters, and a quiet score made by a script. The video is not in the repo (176 MB). Filming also showed four lines that lit up one to two seconds early (1.2, 2.1, 2.2, 3.1); their `data-t` is corrected.
